@@ -263,6 +263,27 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 .banner{background:rgba(198,64,60,.15);border:1px solid var(--cranberry);color:var(--paper);padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:12px}
 .pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:999px;background:var(--paper-2);color:var(--muted);margin-left:6px}
 .assignee-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+/* ---- 3D effects ---- */
+.perspective{perspective:1200px}
+body{perspective:1200px}
+main{perspective:1200px}
+.card-3d{transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s ease}
+.card-3d:hover{transform:rotateY(3deg) rotateX(2deg) translateZ(8px);box-shadow:0 20px 40px -10px rgba(0,0,0,.3)}
+.dish{transition:transform .2s ease,box-shadow .2s ease}
+.dish.card-3d:hover{transform:translateY(-2px) scale(1.01) rotateY(2deg) rotateX(1deg);box-shadow:0 8px 20px -4px rgba(0,0,0,.15)}
+.btn-3d{transform:translateZ(0);transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 8px rgba(0,0,0,.15)}
+.btn-3d:active{transform:translateY(2px) translateZ(0);box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.modal{transform:translateZ(0);animation:modalIn .25s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateZ(-20px)}to{opacity:1;transform:scale(1) translateZ(0)}}
+.table-oval{transform-style:preserve-3d;perspective:800px}
+.table-plate{transition:transform .2s ease,box-shadow .2s ease}
+.table-plate:hover{transform:translate(-50%,-50%) translateZ(12px) scale(1.1);box-shadow:0 12px 24px -4px rgba(0,0,0,.25)}
+.receipt{transform:translateZ(0);box-shadow:0 10px 30px -5px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.1)}
+.garland .bulb{transition:transform .3s ease}
+.garland .bulb.on{transform:scale(1.15);filter:brightness(1.3)}
+.depth-shadow{text-shadow:0 2px 4px rgba(0,0,0,.2)}
+.float{animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 </style>
 </head>
 <body>
@@ -337,11 +358,11 @@ const UNITS = {
 const UNIT_ORDER = ['g','kg','ml','l','pcs','taste'];
 const SYNONYMS = {
   'томаты':'помидоры','томат':'помидоры','помидор':'помидоры',
-  'зелёный горошек':'горошек','горошек консервированный':'горошек',
+  'зеленый горошек':'горошек','горошек консервированный':'горошек',
   'картошка':'картофель','картофелина':'картофель',
   'яйцо':'яйца','лук репчатый':'лук','лук репка':'лук',
   'майонез провансаль':'майонез','сметана 20%':'сметана',
-  'перец чёрный':'перец чёрный молотый',
+  'перец черный':'перец черный молотый',
 };
 const COLORS = ['#C6403C','#F2762E','#D9B45B','#5A8F4A','#6B8FB0','#8E6BAF','#C97A9B'];
 const EMOJI_LIST = ['🦌','🎄','❄️','⭐','🎅','🎁','🕯️','🥂'];
@@ -355,21 +376,21 @@ const PRESETS = [
     {name:'Консервы рыбные',qty:1,unit:'pcs'},{name:'Яйца',qty:5,unit:'pcs'},{name:'Сыр твёрдый',qty:150,unit:'g'},{name:'Лук',qty:1,unit:'pcs'},{name:'Майонез',qty:200,unit:'g'},{name:'Масло сливочное',qty:50,unit:'g'}]},
   {name:'Винегрет', category:'salads', servings:6, notes:'', ingredients:[
     {name:'Свёкла',qty:2,unit:'pcs'},{name:'Картофель',qty:300,unit:'g'},{name:'Морковь',qty:2,unit:'pcs'},{name:'Огурцы солёные',qty:150,unit:'g'},{name:'Горошек консервированный',qty:100,unit:'g'},{name:'Лук',qty:1,unit:'pcs'},{name:'Масло растительное',qty:3,unit:'pcs'}]},
-  {name:'Мясная нарезка', category:'snacks', servings:8, notes:'Сыр, колбасы, ветчина', ingredients:[
+  {name:'Мясная нарезка', category:'appetizers', servings:8, notes:'Сыр, колбасы, ветчина', ingredients:[
     {name:'Колбаса сервелат',qty:200,unit:'g'},{name:'Ветчина',qty:200,unit:'g'},{name:'Сыр твёрдый',qty:200,unit:'g'},{name:'Огурцы свежие',qty:2,unit:'pcs'}]},
-  {name:'Бутерброды с икрой', category:'snacks', servings:8, notes:'', ingredients:[
+  {name:'Бутерброды с икрой', category:'appetizers', servings:8, notes:'', ingredients:[
     {name:'Багет',qty:1,unit:'pcs'},{name:'Масло сливочное',qty:100,unit:'g'},{name:'Икра красная',qty:100,unit:'g'},{name:'Лимон',qty:1,unit:'pcs'}]},
-  {name:'Сырная тарелка', category:'snacks', servings:6, notes:'', ingredients:[
+  {name:'Сырная тарелка', category:'appetizers', servings:6, notes:'', ingredients:[
     {name:'Сыр бри',qty:150,unit:'g'},{name:'Сыр чеддер',qty:150,unit:'g'},{name:'Сыр с плесенью',qty:100,unit:'g'},{name:'Виноград',qty:200,unit:'g'},{name:'Орехи грецкие',qty:50,unit:'g'}]},
-  {name:'Утка с яблоками', category:'hot', servings:8, notes:'Запечь 2 часа при 180°C', ingredients:[
+  {name:'Утка с яблоками', category:'mains', servings:8, notes:'Запечь 2 часа при 180°C', ingredients:[
     {name:'Утка',qty:2,unit:'kg'},{name:'Яблоки',qty:4,unit:'pcs'},{name:'Мёд',qty:2,unit:'pcs'},{name:'Соль',qty:null,unit:'taste'},{name:'Перец чёрный молотый',qty:null,unit:'taste'}]},
-  {name:'Курица запечённая', category:'hot', servings:8, notes:'', ingredients:[
+  {name:'Курица запечённая', category:'mains', servings:8, notes:'', ingredients:[
     {name:'Курица',qty:1.5,unit:'kg'},{name:'Картофель',qty:1,unit:'kg'},{name:'Чеснок',qty:1,unit:'pcs'},{name:'Майонез',qty:100,unit:'g'},{name:'Соль',qty:null,unit:'taste'}]},
-  {name:'Мясо по-французски', category:'hot', servings:6, notes:'', ingredients:[
+  {name:'Мясо по-французски', category:'mains', servings:6, notes:'', ingredients:[
     {name:'Свинина',qty:600,unit:'g'},{name:'Картофель',qty:600,unit:'g'},{name:'Лук',qty:2,unit:'pcs'},{name:'Сыр твёрдый',qty:200,unit:'g'},{name:'Майонез',qty:150,unit:'g'}]},
-  {name:'Торт Наполеон', category:'dessert', servings:10, notes:'', ingredients:[
+  {name:'Торт Наполеон', category:'desserts', servings:10, notes:'', ingredients:[
     {name:'Мука',qty:400,unit:'g'},{name:'Масло сливочное',qty:400,unit:'g'},{name:'Яйца',qty:4,unit:'pcs'},{name:'Молоко',qty:1,unit:'l'},{name:'Сахар',qty:300,unit:'g'},{name:'Крахмал',qty:50,unit:'g'}]},
-  {name:'Мандарины', category:'dessert', servings:8, notes:'Без готовки', ingredients:[
+  {name:'Мандарины', category:'desserts', servings:8, notes:'Без готовки', ingredients:[
     {name:'Мандарины',qty:2,unit:'kg'}]},
   {name:'Шампанское', category:'drinks', servings:8, notes:'', ingredients:[
     {name:'Шампанское',qty:2,unit:'pcs'}]},
@@ -378,38 +399,6 @@ const PRESETS = [
   {name:'Чай с лимоном', category:'drinks', servings:8, notes:'', ingredients:[
     {name:'Чай чёрный',qty:10,unit:'g'},{name:'Лимон',qty:1,unit:'pcs'},{name:'Сахар',qty:100,unit:'g'}]},
 ];
-
-/* ============================== price catalog (Minsk, Dec 2026) ============================== */
-/* Ориентировочные розничные цены по Евроопт (edostavka.by) и Green, декабрь 2026.
-   Масса — за 1 кг, объём — за 1 л, штуки — за 1 шт (BYN). */
-const PRICE_CATALOG = {
-  'картофель':{p:1.40,fam:'mass'}, 'морковь':{p:1.40,fam:'mass'}, 'свекла':{p:1.50,fam:'mass'},
-  'лук':{p:2.10,fam:'mass'}, 'горошек':{p:7.00,fam:'mass'}, 'майонез':{p:11.00,fam:'mass'},
-  'колбаса вареная':{p:12.00,fam:'mass'}, 'сельдь соленая':{p:12.00,fam:'mass'},
-  'сыр твердый':{p:23.00,fam:'mass'}, 'масло сливочное':{p:27.00,fam:'mass'},
-  'огурцы соленые':{p:7.00,fam:'mass'}, 'колбаса сервелат':{p:21.50,fam:'mass'},
-  'ветчина':{p:17.00,fam:'mass'}, 'икра красная':{p:180.00,fam:'mass'},
-  'сыр бри':{p:82.00,fam:'mass'}, 'сыр чеддер':{p:27.00,fam:'mass'},
-  'сыр с плесенью':{p:70.00,fam:'mass'}, 'виноград':{p:7.00,fam:'mass'},
-  'орехи грецкие':{p:25.00,fam:'mass'}, 'утка':{p:14.00,fam:'mass'},
-  'курица':{p:7.00,fam:'mass'}, 'свинина':{p:16.00,fam:'mass'},
-  'мука':{p:1.70,fam:'mass'}, 'сахар':{p:2.90,fam:'mass'}, 'крахмал':{p:4.00,fam:'mass'},
-  'мандарины':{p:5.50,fam:'mass'}, 'клюква':{p:10.00,fam:'mass'}, 'чай черный':{p:250.00,fam:'mass'},
-  'молоко':{p:2.50,fam:'volume'}, 'вода':{p:0.70,fam:'volume'}, 'масло растительное':{p:6.00,fam:'volume'},
-  'яйца':{p:0.38,fam:'count'}, 'консервы рыбные':{p:3.50,fam:'count'},
-  'огурцы свежие':{p:1.50,fam:'count'}, 'багет':{p:1.80,fam:'count'},
-  'лимон':{p:0.90,fam:'count'}, 'яблоки':{p:0.50,fam:'count'},
-  'мед':{p:3.00,fam:'count'}, 'чеснок':{p:0.60,fam:'count'}, 'шампанское':{p:12.00,fam:'count'},
-};
-const PRICE_NOTE = 'Цены ориентировочные · Минск, декабрь 2026 · Евроопт/Green. Не оферта.';
-function fmtMoney(v){ return (Math.round(v*100)/100).toFixed(2).replace('.',','); }
-function priceFor(g){
-  const e = PRICE_CATALOG[g.name];
-  if(!e || e.fam !== g.family) return null;
-  const cost = (g.family === 'count') ? g.baseQty * e.p : (g.baseQty/1000) * e.p;
-  if(!isFinite(cost) || cost <= 0) return null;
-  return { cost, unit: g.family==='mass'?'кг':g.family==='volume'?'л':'шт' };
-}
 
 /* ============================== state ============================== */
 let state = null;        // current room doc
@@ -461,9 +450,16 @@ function loadRoom(code){
     return doc;
   }catch(e){ return null; }
 }
+const API_BASE = (location.hostname.includes('freebuff.site')||location.hostname.includes('github.io')) ? '' : '';
+function apiFetch(path, opts){
+  return fetch(API_BASE + path, Object.assign({headers:{'Content-Type':'application/json'}}, opts||{}));
+}
+async function saveRoomApi(doc){
+  try{ await apiFetch('/api/room/'+encodeURIComponent(doc.room.code), {method:'PUT', body:JSON.stringify({data:doc})}); }catch(e){}
+}
 function saveRoom(doc){
-  try{ localStorage.setItem(storageKey(doc.room.code), JSON.stringify(doc)); }
-  catch(e){ showToast('Не удалось сохранить: '+e.message); }
+  try{ localStorage.setItem(storageKey(doc.room.code), JSON.stringify(doc)); }catch(e){}
+  saveRoomApi(doc);
 }
 
 /* ============================== merge (LWW by dish) ============================== */
@@ -698,12 +694,16 @@ function renderTable(){
     const x = 50 + rx*Math.cos(angle);
     const y = 50 + ry*Math.sin(angle);
     const cat = CATEGORIES.find(c=>c.id===d.category)||{};
-    return `<div class="table-plate" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%)" onclick="openDishEditor('${d.id}')" title="${escapeHtml(d.name)}">
+    const safeId = escapeHtml(d.id);
+    return `<div class="table-plate card-3d" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%)" data-dish-id="${safeId}" title="${escapeHtml(d.name)}">
       <span class="picon">${cat.icon||'🍽'}</span>
       <span class="pname">${escapeHtml(d.name)}</span>
     </div>`;
   }).join('');
   slot.innerHTML = `<div class="table-wrap"><div class="table-oval">${plates}<div class="table-center">${escapeHtml(state.room.title||'')}</div></div></div>`;
+  slot.querySelectorAll('.table-plate').forEach(el=>{
+    el.addEventListener('click', ()=> openDishEditor(el.getAttribute('data-dish-id')));
+  });
 }
 
 function renderMenu(){
@@ -739,7 +739,7 @@ function renderMenu(){
 
 function renderDish(d){
   const div = document.createElement('div');
-  div.className = 'dish'+(openDishId===d.id?' open':'');
+  div.className = 'dish card-3d'+(openDishId===d.id?' open':'');
   div.dataset.id = d.id;
   const cat = CATEGORIES.find(c=>c.id===d.category);
   const assignee = (state.participants||[]).find(p=>p.id===d.assignee);
@@ -833,13 +833,6 @@ function renderShopping(){
       const left = document.createElement('span'); left.style.display='flex'; left.style.alignItems='center'; left.style.gap='6px'; left.style.flex='1'; left.style.minWidth='0';
       left.appendChild(nm);
       const right = document.createElement('span'); right.style.display='flex'; right.style.alignItems='center'; right.style.gap='6px';
-      const pr = priceFor(g);
-      if(pr){
-        const ps = document.createElement('span');
-        ps.textContent = '≈ '+fmtMoney(pr.cost)+' руб.';
-        ps.style.fontSize='11px'; ps.style.color='var(--muted)'; ps.style.whiteSpace='nowrap';
-        right.appendChild(ps);
-      }
       right.appendChild(q); right.appendChild(cb);
       line.appendChild(left); line.appendChild(right);
       // expand details
@@ -883,17 +876,8 @@ function renderShopping(){
   const total = document.createElement('div'); total.className='total';
   const npos = groups.length + agg.taste.length + agg.unknown.length;
   const boughtCount = groups.filter(g=>isBought(g.key)).length;
-  let totalCost = 0, pricedCount = 0;
-  groups.forEach(g=>{ const pr = priceFor(g); if(pr){ totalCost += pr.cost; pricedCount++; } });
-  total.innerHTML = `<span>Позиций: ${npos}</span><span>Куплено: ${boughtCount}</span>`+
-    (pricedCount ? `<span style="color:var(--cranberry);font-weight:600">≈ ${fmtMoney(totalCost)} руб.</span>` : '');
+  total.innerHTML = `<span>Позиций: ${npos}</span><span>Куплено: ${boughtCount}</span>`;
   body.appendChild(total);
-  if(pricedCount){
-    const pn = document.createElement('div');
-    pn.style.fontSize='10px'; pn.style.color='var(--muted)'; pn.style.marginTop='4px'; pn.style.lineHeight='1.3';
-    pn.textContent = PRICE_NOTE;
-    body.appendChild(pn);
-  }
   // actions
   const act = document.createElement('div'); act.className='actions';
   const copyBtn = document.createElement('button'); copyBtn.className='btn-sm'; copyBtn.textContent='Скопировать списком';
@@ -928,13 +912,10 @@ function copyShoppingList(){
   const agg = aggregate();
   const lines = [];
   Array.from(agg.groups.values()).sort((a,b)=>a.name.localeCompare(b.name,'ru')).forEach(g=>{
-    const pr = priceFor(g);
-    lines.push(`${g.name.toUpperCase()} — ${fmtQty(g.baseQty,g.family)}${pr?' ≈ '+fmtMoney(pr.cost)+' руб.':''}${isBought(g.key)?' (куплено)':''}`);
+    lines.push(`${g.name.toUpperCase()} — ${fmtQty(g.baseQty,g.family)}${isBought(g.key)?' (куплено)':''}`);
   });
   agg.taste.forEach(x=> lines.push(`${x.name.toUpperCase()} — по вкусу`));
   agg.unknown.forEach(x=> lines.push(`${x.name.toUpperCase()} — ? уточнить`));
-  let tc = 0; Array.from(agg.groups.values()).forEach(g=>{ const pr = priceFor(g); if(pr) tc += pr.cost; });
-  if(tc > 0){ lines.push(''); lines.push('ИТОГО ≈ '+fmtMoney(tc)+' руб. (ориентировочно, Минск дек 2026)'); }
   const txt = 'СПИСОК ПОКУПОК · '+state.room.title+'\n'+lines.join('\n');
   if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>showToast('Скопировано'));
   else { const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Скопировано'); }
@@ -970,8 +951,8 @@ function openEntryModal(){
   document.getElementById('m_enter').addEventListener('click',()=>{
     const name = document.getElementById('m_name').value.trim()||'Гость';
     const code = (document.getElementById('m_code').value.trim()||'OLIVIER-27').toUpperCase();
-    enterRoom(name, code);
     closeModal();
+    enterRoom(name, code).then(()=>{}).catch(()=>{});
   });
   document.querySelectorAll('[data-room]').forEach(b=> b.addEventListener('click', e=>{
     document.getElementById('m_code').value = e.target.dataset.room;
@@ -993,22 +974,54 @@ function listRooms(){
   return out;
 }
 
-function enterRoom(name, code){
+async function enterRoom(name, code){
   loadMe();
   if(!me){ me = { id:uid('p'), name, color:COLORS[Math.floor(Math.random()*COLORS.length)], emoji:EMOJI_LIST[Math.floor(Math.random()*EMOJI_LIST.length)] }; }
   else { me.name=name; }
   saveMe();
   currentRoomCode = code;
   let doc = loadRoom(code);
+  // try to fetch from backend
+  try{
+    const r = await apiFetch('/api/room/'+encodeURIComponent(code));
+    if(r.ok){
+      const j = await r.json();
+      if(j && j.data && validateIncoming(j.data)){
+        if(doc){ doc = mergeRooms(doc, j.data); }
+        else { doc = j.data; }
+      }
+    }
+  }catch(e){}
   if(!doc){ doc = defaultRoom(code, 'Ламповая посиделка'); }
   // ensure participant
   if(!doc.participants.find(p=>p.id===me.id)) doc.participants.push({id:me.id,name:me.name,color:me.color,emoji:me.emoji,lastSeen:Date.now()});
   else { const p=doc.participants.find(x=>x.id===me.id); p.name=me.name; p.color=me.color; p.emoji=me.emoji; p.lastSeen=Date.now(); }
   state = doc;
   saveRoom(state);
-  // presence heartbeat (avoid stacking intervals)
+  // presence heartbeat (avoid stacking intervals) - also syncs from backend
   if(window.__hb){ clearInterval(window.__hb); }
-  window.__hb = setInterval(()=>{ if(state){ const p=state.participants.find(x=>x.id===me.id); if(p){ p.lastSeen=Date.now(); saveRoom(state); } } },15000);
+  window.__hb = setInterval(async ()=>{ 
+    if(state){ 
+      const p=state.participants.find(x=>x.id===me.id); 
+      if(p){ p.lastSeen=Date.now(); saveRoom(state); }
+      // periodic sync from backend
+      try{
+        const r = await apiFetch('/api/room/'+encodeURIComponent(currentRoomCode));
+        if(r.ok){
+          const j = await r.json();
+          if(j && j.data && validateIncoming(j.data)){
+            const merged = mergeRooms(state, j.data);
+            if(JSON.stringify(merged) !== JSON.stringify(state)){
+              state = merged;
+              // re-ensure participant
+              if(!state.participants.find(p=>p.id===me.id)) state.participants.push({id:me.id,name:me.name,color:me.color,emoji:me.emoji,lastSeen:Date.now()});
+              renderAll();
+            }
+          }
+        }
+      }catch(e){}
+    } 
+  },15000);
   renderAll();
   showToast('Вы вошли в комнату '+code);
 }
@@ -1102,7 +1115,7 @@ function validateIncoming(incoming){
   if(!incoming.room.code || !incoming.room.title) return false;
   if(!Array.isArray(incoming.dishes)) return false;
   incoming.dishes = incoming.dishes.filter(d=> d && typeof d === 'object').map(d=>{
-    if(!d.id) d.id = uid('d');
+    if(!d.id || !/^[\w-]+$/.test(String(d.id))) d.id = uid('d');
     if(typeof d.name !== 'string') d.name = '';
     if(!Array.isArray(d.ingredients)) d.ingredients=[];
     return d;
@@ -1276,6 +1289,7 @@ window.addEventListener('storage', e=>{
   if(code !== currentRoomCode) return;
   if(!e.newValue) return;
   let incoming; try{ incoming=JSON.parse(e.newValue);}catch(err){return;}
+  if(!validateIncoming(incoming)) return;
   if(!state){ state=incoming; renderAll(); return; }
   // snapshot before merge
   const beforeMap = new Map((state.dishes||[]).map(d=>[d.id,{u:d.updatedAt,del:!!d.deleted}]));
@@ -1420,12 +1434,53 @@ function init(){
   if(!me || !currentRoomCode){
     // try restore last room
     const rooms = listRooms();
-    if(rooms.length){ enterRoom(me?me.name:'Гость', rooms[0]); }
+    if(rooms.length){ enterRoom(me?me.name:'Гость', rooms[0]).catch(()=>{}); }
     else { openEntryModal(); }
   }
   checkShareLink();
   selfTest();
 }
+
+/* ============================== autocomplete ============================== */
+const COMMON_INGREDIENTS = ['Мука','Сахар','Соль','Масло сливочное','Масло растительное','Яйца','Молоко','Сметана','Майонез','Лук','Чеснок','Морковь','Картофель','Капуста','Помидоры','Огурцы','Перец болгарский','Грибы','Курица','Говядина','Свинина','Рыба','Сыр','Творог','Рис','Гречка','Макароны','Хлеб','Лимон','Зелень','Укроп','Петрушка','Лавровый лист','Перец черный','Паприка','Томатная паста','Соевый соус','Уксус','Мёд','Ванилин'];
+function setupAutocomplete(input, list){
+  if(!input || input.__ac) return;
+  input.__ac = true;
+  let box = null;
+  input.addEventListener('input', function(){
+    const v = input.value.trim().toLowerCase();
+    if(box){ box.remove(); box=null; }
+    if(!v || v.length<2) return;
+    const matches = list.filter(x=>x.toLowerCase().includes(v)).slice(0,8);
+    if(!matches.length) return;
+    box = document.createElement('div');
+    box.style.cssText='position:absolute;z-index:100;background:#fff;border:1px solid #D9C9A3;border-radius:6px;max-height:200px;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:13px';
+    matches.forEach(m=>{
+      const item=document.createElement('div');
+      item.style.cssText='padding:6px 10px;cursor:pointer;color:#1E332C';
+      item.textContent=m;
+      item.addEventListener('mouseenter',()=>item.style.background='#F1E6CC');
+      item.addEventListener('mouseleave',()=>item.style.background='');
+      item.addEventListener('mousedown',e=>{e.preventDefault();input.value=m;box.remove();box=null;input.dispatchEvent(new Event('change'));});
+      box.appendChild(item);
+    });
+    const rect=input.getBoundingClientRect();
+    box.style.top=(rect.bottom+window.scrollY)+'px';
+    box.style.left=rect.left+'px';
+    box.style.width=rect.width+'px';
+    document.body.appendChild(box);
+  });
+  input.addEventListener('blur',()=>{setTimeout(()=>{if(box){box.remove();box=null;}},150);});
+}
+// Apply autocomplete to ingredient name inputs via delegation
+function initAutocomplete(){
+  document.addEventListener('focusin', function(e){
+    if(e.target && e.target.matches && e.target.matches('.ing-row input[type=text]')){
+      setupAutocomplete(e.target, COMMON_INGREDIENTS);
+    }
+  }, true);
+}
+initAutocomplete();
 
 init();
 </script>
