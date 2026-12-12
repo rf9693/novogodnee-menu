@@ -198,6 +198,15 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 .receipt.allbought .stamp{display:block}
 .receipt .actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 .receipt .btn-sm{font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.price-btn{background:none;border:0;padding:0;font:inherit;font-size:11px;color:var(--cranberry);white-space:nowrap;cursor:pointer;border-bottom:1px dotted currentColor}
+.price-btn:hover{color:var(--mandarin)}
+.price-scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+.price-group{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:8px 0 4px}
+.price-row{display:grid;grid-template-columns:1fr 88px auto;gap:8px;align-items:center;padding:3px 0;border-bottom:1px dotted var(--line)}
+.price-row-name{font-size:13px;color:var(--ink)}
+.modal .price-input{width:88px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:13px;text-align:right}
+.modal .price-input:focus{outline:2px solid var(--mandarin);outline-offset:-1px}
+.price-unit{font-size:11px;color:var(--muted);white-space:nowrap}
 .receipt .btn-sm:hover{background:var(--paper-2)}
 .receipt .guests{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px}
 .receipt .guests input{width:50px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:12px}
@@ -263,27 +272,6 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 .banner{background:rgba(198,64,60,.15);border:1px solid var(--cranberry);color:var(--paper);padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:12px}
 .pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:999px;background:var(--paper-2);color:var(--muted);margin-left:6px}
 .assignee-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
-/* ---- 3D effects ---- */
-.perspective{perspective:1200px}
-body{perspective:1200px}
-main{perspective:1200px}
-.card-3d{transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s ease}
-.card-3d:hover{transform:rotateY(3deg) rotateX(2deg) translateZ(8px);box-shadow:0 20px 40px -10px rgba(0,0,0,.3)}
-.dish{transition:transform .2s ease,box-shadow .2s ease}
-.dish.card-3d:hover{transform:translateY(-2px) scale(1.01) rotateY(2deg) rotateX(1deg);box-shadow:0 8px 20px -4px rgba(0,0,0,.15)}
-.btn-3d{transform:translateZ(0);transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 8px rgba(0,0,0,.15)}
-.btn-3d:active{transform:translateY(2px) translateZ(0);box-shadow:0 2px 4px rgba(0,0,0,.1)}
-.modal{transform:translateZ(0);animation:modalIn .25s ease}
-@keyframes modalIn{from{opacity:0;transform:scale(.95) translateZ(-20px)}to{opacity:1;transform:scale(1) translateZ(0)}}
-.table-oval{transform-style:preserve-3d;perspective:800px}
-.table-plate{transition:transform .2s ease,box-shadow .2s ease}
-.table-plate:hover{transform:translate(-50%,-50%) translateZ(12px) scale(1.1);box-shadow:0 12px 24px -4px rgba(0,0,0,.25)}
-.receipt{transform:translateZ(0);box-shadow:0 10px 30px -5px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.1)}
-.garland .bulb{transition:transform .3s ease}
-.garland .bulb.on{transform:scale(1.15);filter:brightness(1.3)}
-.depth-shadow{text-shadow:0 2px 4px rgba(0,0,0,.2)}
-.float{animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 </style>
 </head>
 <body>
@@ -358,11 +346,11 @@ const UNITS = {
 const UNIT_ORDER = ['g','kg','ml','l','pcs','taste'];
 const SYNONYMS = {
   'томаты':'помидоры','томат':'помидоры','помидор':'помидоры',
-  'зеленый горошек':'горошек','горошек консервированный':'горошек',
+  'зелёный горошек':'горошек','горошек консервированный':'горошек',
   'картошка':'картофель','картофелина':'картофель',
   'яйцо':'яйца','лук репчатый':'лук','лук репка':'лук',
   'майонез провансаль':'майонез','сметана 20%':'сметана',
-  'перец черный':'перец черный молотый',
+  'перец чёрный':'перец чёрный молотый',
 };
 const COLORS = ['#C6403C','#F2762E','#D9B45B','#5A8F4A','#6B8FB0','#8E6BAF','#C97A9B'];
 const EMOJI_LIST = ['🦌','🎄','❄️','⭐','🎅','🎁','🕯️','🥂'];
@@ -376,21 +364,21 @@ const PRESETS = [
     {name:'Консервы рыбные',qty:1,unit:'pcs'},{name:'Яйца',qty:5,unit:'pcs'},{name:'Сыр твёрдый',qty:150,unit:'g'},{name:'Лук',qty:1,unit:'pcs'},{name:'Майонез',qty:200,unit:'g'},{name:'Масло сливочное',qty:50,unit:'g'}]},
   {name:'Винегрет', category:'salads', servings:6, notes:'', ingredients:[
     {name:'Свёкла',qty:2,unit:'pcs'},{name:'Картофель',qty:300,unit:'g'},{name:'Морковь',qty:2,unit:'pcs'},{name:'Огурцы солёные',qty:150,unit:'g'},{name:'Горошек консервированный',qty:100,unit:'g'},{name:'Лук',qty:1,unit:'pcs'},{name:'Масло растительное',qty:3,unit:'pcs'}]},
-  {name:'Мясная нарезка', category:'appetizers', servings:8, notes:'Сыр, колбасы, ветчина', ingredients:[
+  {name:'Мясная нарезка', category:'snacks', servings:8, notes:'Сыр, колбасы, ветчина', ingredients:[
     {name:'Колбаса сервелат',qty:200,unit:'g'},{name:'Ветчина',qty:200,unit:'g'},{name:'Сыр твёрдый',qty:200,unit:'g'},{name:'Огурцы свежие',qty:2,unit:'pcs'}]},
-  {name:'Бутерброды с икрой', category:'appetizers', servings:8, notes:'', ingredients:[
+  {name:'Бутерброды с икрой', category:'snacks', servings:8, notes:'', ingredients:[
     {name:'Багет',qty:1,unit:'pcs'},{name:'Масло сливочное',qty:100,unit:'g'},{name:'Икра красная',qty:100,unit:'g'},{name:'Лимон',qty:1,unit:'pcs'}]},
-  {name:'Сырная тарелка', category:'appetizers', servings:6, notes:'', ingredients:[
+  {name:'Сырная тарелка', category:'snacks', servings:6, notes:'', ingredients:[
     {name:'Сыр бри',qty:150,unit:'g'},{name:'Сыр чеддер',qty:150,unit:'g'},{name:'Сыр с плесенью',qty:100,unit:'g'},{name:'Виноград',qty:200,unit:'g'},{name:'Орехи грецкие',qty:50,unit:'g'}]},
-  {name:'Утка с яблоками', category:'mains', servings:8, notes:'Запечь 2 часа при 180°C', ingredients:[
+  {name:'Утка с яблоками', category:'hot', servings:8, notes:'Запечь 2 часа при 180°C', ingredients:[
     {name:'Утка',qty:2,unit:'kg'},{name:'Яблоки',qty:4,unit:'pcs'},{name:'Мёд',qty:2,unit:'pcs'},{name:'Соль',qty:null,unit:'taste'},{name:'Перец чёрный молотый',qty:null,unit:'taste'}]},
-  {name:'Курица запечённая', category:'mains', servings:8, notes:'', ingredients:[
+  {name:'Курица запечённая', category:'hot', servings:8, notes:'', ingredients:[
     {name:'Курица',qty:1.5,unit:'kg'},{name:'Картофель',qty:1,unit:'kg'},{name:'Чеснок',qty:1,unit:'pcs'},{name:'Майонез',qty:100,unit:'g'},{name:'Соль',qty:null,unit:'taste'}]},
-  {name:'Мясо по-французски', category:'mains', servings:6, notes:'', ingredients:[
+  {name:'Мясо по-французски', category:'hot', servings:6, notes:'', ingredients:[
     {name:'Свинина',qty:600,unit:'g'},{name:'Картофель',qty:600,unit:'g'},{name:'Лук',qty:2,unit:'pcs'},{name:'Сыр твёрдый',qty:200,unit:'g'},{name:'Майонез',qty:150,unit:'g'}]},
-  {name:'Торт Наполеон', category:'desserts', servings:10, notes:'', ingredients:[
+  {name:'Торт Наполеон', category:'dessert', servings:10, notes:'', ingredients:[
     {name:'Мука',qty:400,unit:'g'},{name:'Масло сливочное',qty:400,unit:'g'},{name:'Яйца',qty:4,unit:'pcs'},{name:'Молоко',qty:1,unit:'l'},{name:'Сахар',qty:300,unit:'g'},{name:'Крахмал',qty:50,unit:'g'}]},
-  {name:'Мандарины', category:'desserts', servings:8, notes:'Без готовки', ingredients:[
+  {name:'Мандарины', category:'dessert', servings:8, notes:'Без готовки', ingredients:[
     {name:'Мандарины',qty:2,unit:'kg'}]},
   {name:'Шампанское', category:'drinks', servings:8, notes:'', ingredients:[
     {name:'Шампанское',qty:2,unit:'pcs'}]},
@@ -399,6 +387,129 @@ const PRESETS = [
   {name:'Чай с лимоном', category:'drinks', servings:8, notes:'', ingredients:[
     {name:'Чай чёрный',qty:10,unit:'g'},{name:'Лимон',qty:1,unit:'pcs'},{name:'Сахар',qty:100,unit:'g'}]},
 ];
+
+/* ============================== price catalog (Minsk, Dec 2026) ============================== */
+/* Ориентировочные розничные цены по Евроопт (edostavka.by) и Green, декабрь 2026.
+   Масса — за 1 кг, объём — за 1 л, штуки — за 1 шт (BYN). */
+const PRICE_CATALOG = {
+  'картофель':{p:1.10,fam:'mass'}, 'морковь':{p:0.89,fam:'mass'}, 'свекла':{p:1.00,fam:'mass'},
+  'лук':{p:2.35,fam:'mass'}, 'горошек':{p:7.00,fam:'mass'}, 'майонез':{p:7.50,fam:'mass'},
+  'колбаса вареная':{p:12.00,fam:'mass'}, 'сельдь соленая':{p:15.00,fam:'mass'},
+  'сыр твердый':{p:22.00,fam:'mass'}, 'масло сливочное':{p:26.80,fam:'mass'},
+  'огурцы соленые':{p:7.00,fam:'mass'}, 'колбаса сервелат':{p:21.50,fam:'mass'},
+  'ветчина':{p:17.00,fam:'mass'}, 'икра красная':{p:260.00,fam:'mass'},
+  'сыр бри':{p:72.00,fam:'mass'}, 'сыр чеддер':{p:27.00,fam:'mass'},
+  'сыр с плесенью':{p:85.00,fam:'mass'}, 'виноград':{p:7.00,fam:'mass'},
+  'орехи грецкие':{p:25.00,fam:'mass'}, 'утка':{p:15.00,fam:'mass'},
+  'курица':{p:7.09,fam:'mass'}, 'свинина':{p:18.30,fam:'mass'},
+  'мука':{p:1.71,fam:'mass'}, 'сахар':{p:3.06,fam:'mass'}, 'крахмал':{p:4.00,fam:'mass'},
+  'мандарины':{p:7.50,fam:'mass'}, 'клюква':{p:10.00,fam:'mass'}, 'чай черный':{p:250.00,fam:'mass'},
+  'молоко':{p:2.30,fam:'volume'}, 'вода':{p:0.70,fam:'volume'}, 'масло растительное':{p:6.50,fam:'volume'},
+  'яйца':{p:0.39,fam:'count'}, 'консервы рыбные':{p:3.90,fam:'count'},
+  'огурцы свежие':{p:0.70,fam:'count'}, 'багет':{p:1.80,fam:'count'},
+  'лимон':{p:0.90,fam:'count'}, 'яблоки':{p:0.70,fam:'count'},
+  'мед':{p:3.00,fam:'count'}, 'чеснок':{p:0.45,fam:'count'}, 'шампанское':{p:12.00,fam:'count'},
+};
+const PRICE_NOTE = 'Цены ориентировочные · Минск, декабрь 2026 · Евроопт/Green. Не оферта.';
+/* Свои цены: localStorage, ключ общий для всех комнат. */
+const PRICE_KEY = 'nymenu:prices';
+let priceOverrides = {};
+function loadPrices(){
+  try{
+    const raw = localStorage.getItem(PRICE_KEY);
+    const obj = raw ? JSON.parse(raw) : null;
+    priceOverrides = (obj && typeof obj === 'object') ? obj : {};
+  }catch(e){ priceOverrides = {}; }
+  return priceOverrides;
+}
+function savePrices(){
+  try{ localStorage.setItem(PRICE_KEY, JSON.stringify(priceOverrides)); return true; }
+  catch(e){ showToast('Не удалось сохранить цены: '+e.message); return false; }
+}
+function unitLabel(fam){ return fam==='mass'?'кг':fam==='volume'?'л':'шт'; }
+function customPrice(name){
+  if(!Object.prototype.hasOwnProperty.call(priceOverrides, name)) return null;
+  const v = Number(priceOverrides[name]);
+  return (isFinite(v) && v > 0) ? v : null;
+}
+function fmtMoney(v){ return (Math.round(v*100)/100).toFixed(2).replace('.',','); }
+function priceFor(g){
+  const base = PRICE_CATALOG[g.name];
+  const own = customPrice(g.name);
+  if(own == null && base && base.fam !== g.family) return null;
+  const p = own != null ? own : (base ? base.p : null);
+  if(p == null) return null;
+  const cost = (g.family === 'count') ? g.baseQty * p : (g.baseQty/1000) * p;
+  if(!isFinite(cost) || cost <= 0) return null;
+  return { cost, unit: unitLabel(g.family), own: own != null };
+}
+function openPriceModal(focusName){
+  if(!state){ openEntryModal(); return; }
+  loadPrices();
+  const agg = aggregate();
+  const mine = Array.from(agg.groups.values()).sort((a,b)=> a.name.localeCompare(b.name,'ru'));
+  const inList = new Set(mine.map(g=>g.name));
+  const others = Object.keys(PRICE_CATALOG).filter(n=>!inList.has(n)).sort((a,b)=> a.localeCompare(b,'ru'));
+  function row(name, fam){
+    const b = PRICE_CATALOG[name];
+    const cur = customPrice(name);
+    const val = cur != null ? cur : (b ? b.p : null);
+    return `<div class="price-row">
+      <span class="price-row-name">${escapeHtml(name)}${cur!=null?' <span style="color:var(--cranberry)">·</span>':''}</span>
+      <input class="price-input" data-name="${escapeHtml(name)}" type="text" inputmode="decimal" value="${val!=null?String(val):''}" placeholder="—">
+      <span class="price-unit">руб./${unitLabel(fam)}</span>
+    </div>`;
+  }
+  showModal(`
+    <h3 class="serif">Цены продуктов</h3>
+    <p>Цена за 1 кг, 1 л или 1 шт. Правки сохраняются в этом браузере и сразу меняют чек. Пустое поле — вернуть стандартную цену.</p>
+    <div class="price-scroll">
+      ${mine.length ? '<div class="price-group">В вашем списке</div>' + mine.map(g=>row(g.name, g.family)).join('') : '<div class="price-group">Продуктов пока нет</div>'}
+      <div class="price-group">Другие продукты</div>
+      ${others.map(n=>row(n, PRICE_CATALOG[n].fam)).join('')}
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="pr_reset">Сбросить всё</button>
+      <button class="btn ghost" id="pr_cancel">Отмена</button>
+      <button class="btn primary" id="pr_save">Сохранить</button>
+    </div>
+    <p style="font-size:10px;margin-top:10px">${escapeHtml(PRICE_NOTE)}</p>
+  `);
+  const inputs = Array.from(document.querySelectorAll('.modal .price-input'));
+  if(focusName){
+    const f = inputs.find(i=> i.dataset.name === focusName);
+    if(f) setTimeout(()=>{ try{ f.focus(); f.select(); }catch(e){} }, 50);
+  }
+  document.getElementById('pr_save').addEventListener('click', ()=>{
+    let changed = 0;
+    inputs.forEach(inp=>{
+      const name = inp.dataset.name;
+      const raw = inp.value.trim().replace(',','.');
+      const cat = PRICE_CATALOG[name];
+      const orig = cat ? cat.p : null;
+      const had = Object.prototype.hasOwnProperty.call(priceOverrides, name);
+      if(raw === ''){
+        if(had){ delete priceOverrides[name]; changed++; }
+        return;
+      }
+      const v = Math.round(Number(raw)*100)/100;
+      if(!isFinite(v) || v <= 0) return;
+      // цена равна стандартной — не храним лишнюю запись
+      if(orig != null && Math.abs(v - orig) < 0.001){
+        if(had){ delete priceOverrides[name]; changed++; }
+        return;
+      }
+      if(customPrice(name) !== v){ priceOverrides[name] = v; changed++; }
+    });
+    savePrices(); closeModal(); renderShopping();
+    showToast(changed ? 'Цены сохранены: '+changed : 'Цены не изменились');
+  });
+  document.getElementById('pr_reset').addEventListener('click', ()=>{
+    priceOverrides = {}; savePrices(); closeModal(); renderShopping();
+    showToast('Вернули стандартные цены');
+  });
+  document.getElementById('pr_cancel').addEventListener('click', closeModal);
+}
 
 /* ============================== state ============================== */
 let state = null;        // current room doc
@@ -450,16 +561,9 @@ function loadRoom(code){
     return doc;
   }catch(e){ return null; }
 }
-const API_BASE = (location.hostname.includes('freebuff.site')||location.hostname.includes('github.io')) ? '' : '';
-function apiFetch(path, opts){
-  return fetch(API_BASE + path, Object.assign({headers:{'Content-Type':'application/json'}}, opts||{}));
-}
-async function saveRoomApi(doc){
-  try{ await apiFetch('/api/room/'+encodeURIComponent(doc.room.code), {method:'PUT', body:JSON.stringify({data:doc})}); }catch(e){}
-}
 function saveRoom(doc){
-  try{ localStorage.setItem(storageKey(doc.room.code), JSON.stringify(doc)); }catch(e){}
-  saveRoomApi(doc);
+  try{ localStorage.setItem(storageKey(doc.room.code), JSON.stringify(doc)); }
+  catch(e){ showToast('Не удалось сохранить: '+e.message); }
 }
 
 /* ============================== merge (LWW by dish) ============================== */
@@ -694,16 +798,12 @@ function renderTable(){
     const x = 50 + rx*Math.cos(angle);
     const y = 50 + ry*Math.sin(angle);
     const cat = CATEGORIES.find(c=>c.id===d.category)||{};
-    const safeId = escapeHtml(d.id);
-    return `<div class="table-plate card-3d" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%)" data-dish-id="${safeId}" title="${escapeHtml(d.name)}">
+    return `<div class="table-plate" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%)" onclick="openDishEditor('${d.id}')" title="${escapeHtml(d.name)}">
       <span class="picon">${cat.icon||'🍽'}</span>
       <span class="pname">${escapeHtml(d.name)}</span>
     </div>`;
   }).join('');
   slot.innerHTML = `<div class="table-wrap"><div class="table-oval">${plates}<div class="table-center">${escapeHtml(state.room.title||'')}</div></div></div>`;
-  slot.querySelectorAll('.table-plate').forEach(el=>{
-    el.addEventListener('click', ()=> openDishEditor(el.getAttribute('data-dish-id')));
-  });
 }
 
 function renderMenu(){
@@ -739,7 +839,7 @@ function renderMenu(){
 
 function renderDish(d){
   const div = document.createElement('div');
-  div.className = 'dish card-3d'+(openDishId===d.id?' open':'');
+  div.className = 'dish'+(openDishId===d.id?' open':'');
   div.dataset.id = d.id;
   const cat = CATEGORIES.find(c=>c.id===d.category);
   const assignee = (state.participants||[]).find(p=>p.id===d.assignee);
@@ -809,6 +909,9 @@ function renderShopping(){
   const groups = Array.from(agg.groups.values()).sort((a,b)=> a.name.localeCompare(b.name,'ru'));
   if(groups.length===0 && agg.taste.length===0){
     const e = document.createElement('div'); e.className='empty-cat'; e.style.color='var(--muted)'; e.textContent='Добавьте блюда — здесь появится список покупок.'; body.appendChild(e);
+    const pe = document.createElement('button'); pe.className='btn-sm'; pe.style.marginTop='10px'; pe.textContent='Цены';
+    pe.addEventListener('click', ()=> openPriceModal());
+    body.appendChild(pe);
     updateReceiptClass(false);
     return;
   }
@@ -833,6 +936,14 @@ function renderShopping(){
       const left = document.createElement('span'); left.style.display='flex'; left.style.alignItems='center'; left.style.gap='6px'; left.style.flex='1'; left.style.minWidth='0';
       left.appendChild(nm);
       const right = document.createElement('span'); right.style.display='flex'; right.style.alignItems='center'; right.style.gap='6px';
+            const pr = priceFor(g);
+      const ps = document.createElement('button');
+      ps.type = 'button';
+      ps.className = 'price-btn';
+      ps.title = 'Изменить цену';
+      ps.textContent = pr ? ('≈ '+fmtMoney(pr.cost)+' руб.'+(pr.own?' ✎':'')) : '＋ цена';
+      ps.addEventListener('click', ()=> openPriceModal(g.name));
+      right.appendChild(ps);
       right.appendChild(q); right.appendChild(cb);
       line.appendChild(left); line.appendChild(right);
       // expand details
@@ -876,17 +987,29 @@ function renderShopping(){
   const total = document.createElement('div'); total.className='total';
   const npos = groups.length + agg.taste.length + agg.unknown.length;
   const boughtCount = groups.filter(g=>isBought(g.key)).length;
-  total.innerHTML = `<span>Позиций: ${npos}</span><span>Куплено: ${boughtCount}</span>`;
+  let totalCost = 0, pricedCount = 0;
+  groups.forEach(g=>{ const pr = priceFor(g); if(pr){ totalCost += pr.cost; pricedCount++; } });
+  total.innerHTML = `<span>Позиций: ${npos}</span><span>Куплено: ${boughtCount}</span>`+
+    (pricedCount ? `<span style="color:var(--cranberry);font-weight:600">≈ ${fmtMoney(totalCost)} руб.</span>` : '');
   body.appendChild(total);
+  if(pricedCount){
+    const ownCount = groups.filter(g=>{ const pr = priceFor(g); return pr && pr.own; }).length;
+    const pn = document.createElement('div');
+    pn.style.fontSize='10px'; pn.style.color='var(--muted)'; pn.style.marginTop='4px'; pn.style.lineHeight='1.3';
+    pn.textContent = PRICE_NOTE + (ownCount ? ' Своих цен: '+ownCount+'.' : '');
+    body.appendChild(pn);
+  }
   // actions
   const act = document.createElement('div'); act.className='actions';
   const copyBtn = document.createElement('button'); copyBtn.className='btn-sm'; copyBtn.textContent='Скопировать списком';
   copyBtn.addEventListener('click', copyShoppingList);
+  const priceBtn = document.createElement('button'); priceBtn.className='btn-sm'; priceBtn.textContent='Цены';
+  priceBtn.addEventListener('click', ()=> openPriceModal());
   const clearBtn = document.createElement('button'); clearBtn.className='btn-sm'; clearBtn.textContent='Сбросить отметки';
   clearBtn.addEventListener('click',()=> commit(s=>{
     Object.keys(s.purchased||{}).forEach(k=>{ s.purchased[k] = { bought:false, t: Date.now() }; });
   }));
-  act.appendChild(copyBtn); act.appendChild(clearBtn);
+  act.appendChild(copyBtn); act.appendChild(priceBtn); act.appendChild(clearBtn);
   body.appendChild(act);
   // stamp
   const allBought = groups.length>0 && groups.every(g=>isBought(g.key));
@@ -912,10 +1035,13 @@ function copyShoppingList(){
   const agg = aggregate();
   const lines = [];
   Array.from(agg.groups.values()).sort((a,b)=>a.name.localeCompare(b.name,'ru')).forEach(g=>{
-    lines.push(`${g.name.toUpperCase()} — ${fmtQty(g.baseQty,g.family)}${isBought(g.key)?' (куплено)':''}`);
+    const pr = priceFor(g);
+    lines.push(`${g.name.toUpperCase()} — ${fmtQty(g.baseQty,g.family)}${pr?' ≈ '+fmtMoney(pr.cost)+' руб.':''}${isBought(g.key)?' (куплено)':''}`);
   });
   agg.taste.forEach(x=> lines.push(`${x.name.toUpperCase()} — по вкусу`));
   agg.unknown.forEach(x=> lines.push(`${x.name.toUpperCase()} — ? уточнить`));
+  let tc = 0; Array.from(agg.groups.values()).forEach(g=>{ const pr = priceFor(g); if(pr) tc += pr.cost; });
+  if(tc > 0){ lines.push(''); lines.push('ИТОГО ≈ '+fmtMoney(tc)+' руб. (ориентировочно, Минск дек 2026; свои цены — в приложении)'); }
   const txt = 'СПИСОК ПОКУПОК · '+state.room.title+'\n'+lines.join('\n');
   if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>showToast('Скопировано'));
   else { const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Скопировано'); }
@@ -951,8 +1077,8 @@ function openEntryModal(){
   document.getElementById('m_enter').addEventListener('click',()=>{
     const name = document.getElementById('m_name').value.trim()||'Гость';
     const code = (document.getElementById('m_code').value.trim()||'OLIVIER-27').toUpperCase();
+    enterRoom(name, code);
     closeModal();
-    enterRoom(name, code).then(()=>{}).catch(()=>{});
   });
   document.querySelectorAll('[data-room]').forEach(b=> b.addEventListener('click', e=>{
     document.getElementById('m_code').value = e.target.dataset.room;
@@ -974,54 +1100,22 @@ function listRooms(){
   return out;
 }
 
-async function enterRoom(name, code){
+function enterRoom(name, code){
   loadMe();
   if(!me){ me = { id:uid('p'), name, color:COLORS[Math.floor(Math.random()*COLORS.length)], emoji:EMOJI_LIST[Math.floor(Math.random()*EMOJI_LIST.length)] }; }
   else { me.name=name; }
   saveMe();
   currentRoomCode = code;
   let doc = loadRoom(code);
-  // try to fetch from backend
-  try{
-    const r = await apiFetch('/api/room/'+encodeURIComponent(code));
-    if(r.ok){
-      const j = await r.json();
-      if(j && j.data && validateIncoming(j.data)){
-        if(doc){ doc = mergeRooms(doc, j.data); }
-        else { doc = j.data; }
-      }
-    }
-  }catch(e){}
   if(!doc){ doc = defaultRoom(code, 'Ламповая посиделка'); }
   // ensure participant
   if(!doc.participants.find(p=>p.id===me.id)) doc.participants.push({id:me.id,name:me.name,color:me.color,emoji:me.emoji,lastSeen:Date.now()});
   else { const p=doc.participants.find(x=>x.id===me.id); p.name=me.name; p.color=me.color; p.emoji=me.emoji; p.lastSeen=Date.now(); }
   state = doc;
   saveRoom(state);
-  // presence heartbeat (avoid stacking intervals) - also syncs from backend
+  // presence heartbeat (avoid stacking intervals)
   if(window.__hb){ clearInterval(window.__hb); }
-  window.__hb = setInterval(async ()=>{ 
-    if(state){ 
-      const p=state.participants.find(x=>x.id===me.id); 
-      if(p){ p.lastSeen=Date.now(); saveRoom(state); }
-      // periodic sync from backend
-      try{
-        const r = await apiFetch('/api/room/'+encodeURIComponent(currentRoomCode));
-        if(r.ok){
-          const j = await r.json();
-          if(j && j.data && validateIncoming(j.data)){
-            const merged = mergeRooms(state, j.data);
-            if(JSON.stringify(merged) !== JSON.stringify(state)){
-              state = merged;
-              // re-ensure participant
-              if(!state.participants.find(p=>p.id===me.id)) state.participants.push({id:me.id,name:me.name,color:me.color,emoji:me.emoji,lastSeen:Date.now()});
-              renderAll();
-            }
-          }
-        }
-      }catch(e){}
-    } 
-  },15000);
+  window.__hb = setInterval(()=>{ if(state){ const p=state.participants.find(x=>x.id===me.id); if(p){ p.lastSeen=Date.now(); saveRoom(state); } } },15000);
   renderAll();
   showToast('Вы вошли в комнату '+code);
 }
@@ -1115,7 +1209,7 @@ function validateIncoming(incoming){
   if(!incoming.room.code || !incoming.room.title) return false;
   if(!Array.isArray(incoming.dishes)) return false;
   incoming.dishes = incoming.dishes.filter(d=> d && typeof d === 'object').map(d=>{
-    if(!d.id || !/^[\w-]+$/.test(String(d.id))) d.id = uid('d');
+    if(!d.id) d.id = uid('d');
     if(typeof d.name !== 'string') d.name = '';
     if(!Array.isArray(d.ingredients)) d.ingredients=[];
     return d;
@@ -1284,12 +1378,12 @@ function showToast(msg){
 
 /* ============================== storage sync ============================== */
 window.addEventListener('storage', e=>{
+  if(e.key === PRICE_KEY){ loadPrices(); renderShopping(); return; }
   if(!e.key || !e.key.startsWith('nymenu:room:')) return;
   const code = e.key.replace('nymenu:room:','');
   if(code !== currentRoomCode) return;
   if(!e.newValue) return;
   let incoming; try{ incoming=JSON.parse(e.newValue);}catch(err){return;}
-  if(!validateIncoming(incoming)) return;
   if(!state){ state=incoming; renderAll(); return; }
   // snapshot before merge
   const beforeMap = new Map((state.dishes||[]).map(d=>[d.id,{u:d.updatedAt,del:!!d.deleted}]));
@@ -1386,6 +1480,17 @@ function selfTest(){
     console.assert(5 + 3 === 8, 'count sum');
     // guests factor
     console.assert((8/4) === 2, 'factor');
+    // price override (сохраняем загруженные свои цены)
+    const savedPrices = priceOverrides;
+    priceOverrides = {'картофель': 2};
+    const ov = priceFor({name:'картофель', family:'mass', baseQty:1000});
+    console.assert(ov && Math.abs(ov.cost-2) < 1e-9 && ov.own === true, 'price override');
+    const ov2 = priceFor({name:'картофель', family:'mass', baseQty:500});
+    console.assert(ov2 && Math.abs(ov2.cost-1) < 1e-9, 'price override half kg');
+    const ov3 = priceFor({name:'мандарины', family:'volume', baseQty:1000});
+    console.assert(ov3 === null, 'family mismatch without override');
+    priceOverrides = savedPrices;
+    console.assert(priceFor({name:'неизвестное', family:'mass', baseQty:1000}) === null, 'unknown price');
     // normalize
     console.assert(normalizeName('  Томаты  ') === 'помидоры', 'synonym');
     console.assert(normalizeName('Картошка') === 'картофель', 'synonym2');
@@ -1415,6 +1520,7 @@ function selfTest(){
 /* ============================== init ============================== */
 function init(){
   loadMe();
+  loadPrices();
   makeSnow();
   setupTabs();
   // bind
@@ -1434,53 +1540,12 @@ function init(){
   if(!me || !currentRoomCode){
     // try restore last room
     const rooms = listRooms();
-    if(rooms.length){ enterRoom(me?me.name:'Гость', rooms[0]).catch(()=>{}); }
+    if(rooms.length){ enterRoom(me?me.name:'Гость', rooms[0]); }
     else { openEntryModal(); }
   }
   checkShareLink();
   selfTest();
 }
-
-/* ============================== autocomplete ============================== */
-const COMMON_INGREDIENTS = ['Мука','Сахар','Соль','Масло сливочное','Масло растительное','Яйца','Молоко','Сметана','Майонез','Лук','Чеснок','Морковь','Картофель','Капуста','Помидоры','Огурцы','Перец болгарский','Грибы','Курица','Говядина','Свинина','Рыба','Сыр','Творог','Рис','Гречка','Макароны','Хлеб','Лимон','Зелень','Укроп','Петрушка','Лавровый лист','Перец черный','Паприка','Томатная паста','Соевый соус','Уксус','Мёд','Ванилин'];
-function setupAutocomplete(input, list){
-  if(!input || input.__ac) return;
-  input.__ac = true;
-  let box = null;
-  input.addEventListener('input', function(){
-    const v = input.value.trim().toLowerCase();
-    if(box){ box.remove(); box=null; }
-    if(!v || v.length<2) return;
-    const matches = list.filter(x=>x.toLowerCase().includes(v)).slice(0,8);
-    if(!matches.length) return;
-    box = document.createElement('div');
-    box.style.cssText='position:absolute;z-index:100;background:#fff;border:1px solid #D9C9A3;border-radius:6px;max-height:200px;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:13px';
-    matches.forEach(m=>{
-      const item=document.createElement('div');
-      item.style.cssText='padding:6px 10px;cursor:pointer;color:#1E332C';
-      item.textContent=m;
-      item.addEventListener('mouseenter',()=>item.style.background='#F1E6CC');
-      item.addEventListener('mouseleave',()=>item.style.background='');
-      item.addEventListener('mousedown',e=>{e.preventDefault();input.value=m;box.remove();box=null;input.dispatchEvent(new Event('change'));});
-      box.appendChild(item);
-    });
-    const rect=input.getBoundingClientRect();
-    box.style.top=(rect.bottom+window.scrollY)+'px';
-    box.style.left=rect.left+'px';
-    box.style.width=rect.width+'px';
-    document.body.appendChild(box);
-  });
-  input.addEventListener('blur',()=>{setTimeout(()=>{if(box){box.remove();box=null;}},150);});
-}
-// Apply autocomplete to ingredient name inputs via delegation
-function initAutocomplete(){
-  document.addEventListener('focusin', function(e){
-    if(e.target && e.target.matches && e.target.matches('.ing-row input[type=text]')){
-      setupAutocomplete(e.target, COMMON_INGREDIENTS);
-    }
-  }, true);
-}
-initAutocomplete();
 
 init();
 </script>
