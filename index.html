@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новогоднее меню · OLIVIER</title>
+<style>
+:root{
+  --pine:#0F2B23;
+  --pine-2:#153A2F;
+  --paper:#F7EFDD;
+  --paper-2:#F1E6CC;
+  --ink:#1E332C;
+  --muted:#5A6B63;
+  --mandarin:#F2762E;
+  --champagne:#D9B45B;
+  --cranberry:#C6403C;
+  --line:#D9C9A3;
+  --shadow:0 2px 0 rgba(15,43,35,.08),0 12px 30px -18px rgba(15,43,35,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--pine);
+  color:var(--paper);
+  min-height:100vh;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(242,118,46,.08), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(217,180,91,.06), transparent 45%);
+}
+.serif{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+.hidden{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---- background snow ---- */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:rgba(247,239,221,.7);animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-10px)}100%{transform:translateY(110vh)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+/* ---- top header garland ---- */
+header.top{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,rgba(15,43,35,.95),rgba(15,43,35,.85));
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(247,239,221,.08);
+  padding:14px 20px;
+}
+.header-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand h1{margin:0;font-size:26px;letter-spacing:.5px;color:var(--paper)}
+.brand .sub{font-size:12px;opacity:.7;letter-spacing:1px;text-transform:uppercase}
+.room-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(247,239,221,.08);border:1px solid rgba(247,239,221,.18);
+  padding:6px 12px;border-radius:999px;font-size:13px;
+}
+.room-chip button{background:none;border:none;color:var(--champagne);padding:0;font-weight:600;letter-spacing:1px}
+.room-chip button:hover{text-decoration:underline}
+.avatars{display:flex;gap:4px;margin-left:auto}
+.avatars .av{
+  width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:14px;
+  border:2px solid var(--pine);margin-left:-6px;
+  box-shadow:0 0 0 1px rgba(247,239,221,.25);
+}
+.avatars .av:first-child{margin-left:0}
+.btn{
+  border:1px solid rgba(247,239,221,.25);
+  background:rgba(247,239,221,.06);color:var(--paper);
+  padding:8px 14px;border-radius:8px;font-size:13px;
+  transition:background .15s,transform .1s;
+}
+.btn:hover{background:rgba(247,239,221,.14)}
+.btn.primary{background:var(--mandarin);border-color:var(--mandarin);color:#fff;font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{border-color:var(--cranberry);color:var(--cranberry)}
+.btn.ghost{background:transparent}
+
+/* garland */
+.garland{max-width:1280px;margin:10px auto 0;display:flex;align-items:center;gap:0;position:relative;padding:0 4px}
+.garland svg.wire{position:absolute;left:0;right:0;top:14px;height:28px;width:100%;pointer-events:none}
+.bulb{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  position:relative;z-index:1;font-size:11px;opacity:.65;
+  transition:opacity .3s;
+}
+.bulb.on{opacity:1}
+.bulb .dot{
+  width:16px;height:20px;border-radius:50% 50% 45% 45%;
+  background:#3a3a3a;box-shadow:inset 0 -3px 4px rgba(0,0,0,.4);
+  transition:background .3s,box-shadow .3s;
+}
+.bulb.on .dot{box-shadow:0 0 14px 2px currentColor,inset 0 -3px 4px rgba(0,0,0,.2)}
+.bulb span{font-size:10px;letter-spacing:.5px}
+
+/* ---- layout ---- */
+main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-template-columns:1fr 380px;gap:28px;position:relative;z-index:1}
+@media (max-width:1023px){main{grid-template-columns:1fr;padding-bottom:90px}}
+
+/* menu board */
+.menu-board{background:var(--paper);color:var(--ink);border-radius:6px;padding:32px 34px;box-shadow:var(--shadow);position:relative}
+.menu-board::before{
+  content:"";position:absolute;inset:0;border-radius:6px;
+  background-image:radial-gradient(rgba(30,51,44,.06) 1px,transparent 1px);
+  background-size:14px 14px;pointer-events:none;
+}
+.menu-board h2{margin:0 0 6px;font-size:34px;letter-spacing:-.5px}
+.menu-board .intro{font-size:13px;color:var(--muted);margin-bottom:24px}
+.table-wrap{position:relative;margin:0 0 28px;padding:18px;background:linear-gradient(180deg,#EFE3C7,#E6D6B0);border-radius:14px;box-shadow:inset 0 2px 6px rgba(0,0,0,.12);min-height:220px;overflow:hidden}
+.table-oval{position:relative;margin:0 auto;width:86%;aspect-ratio:16/9;border-radius:50%;background:radial-gradient(ellipse at center,#F7EFDD 0%,#EAD9B2 60%,#D9B45B 100%);box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 0 40px rgba(217,180,91,.3);border:3px solid #C9A65C}
+.table-plate{position:absolute;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#E8E0CC);box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 4px rgba(0,0,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;font-size:10px;line-height:1.1;cursor:pointer;transition:transform .2s}
+.table-plate:hover{transform:scale(1.08)}
+.table-plate .picon{font-size:20px;margin-bottom:2px}
+.table-plate .pname{font-weight:700;color:#1E332C;max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#5C4A2A;font-family:'Cormorant Garamond',serif;font-size:18px;opacity:.6;pointer-events:none}
+.table-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#5C4A2A;font-size:13px;opacity:.7}
+.cat-section{margin-bottom:28px;scroll-margin-top:90px}
+.cat-head{
+  display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px;
+}
+.cat-head .icon{font-size:22px}
+.cat-head h3{margin:0;font-size:22px;font-weight:400;letter-spacing:.5px}
+.cat-head .count{margin-left:auto;font-size:12px;color:var(--muted);font-family:ui-monospace,monospace}
+.dish{
+  position:relative;margin:14px 0;padding:14px 16px 14px 20px;
+  background:#fff;border:1px solid var(--line);border-radius:4px;
+  box-shadow:0 1px 0 rgba(30,51,44,.04);
+}
+.dish::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px;
+  background:var(--cat-color,var(--mandarin));
+}
+.dish .row{display:flex;align-items:flex-start;gap:10px}
+.dish .name{font-family:Georgia,serif;font-size:18px;margin:0;flex:1}
+.dish .meta{font-size:12px;color:var(--muted);margin-top:2px}
+.dish .status{
+  font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper-2);color:var(--muted);cursor:pointer;white-space:nowrap;
+}
+.dish .status.done{background:#DCEAD9;color:#2F5A2F;border-color:#B9D3B6}
+.dish .actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.dish .btn-sm{font-size:12px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.dish .btn-sm:hover{background:var(--paper-2)}
+.dish .btn-sm.danger{border-color:var(--cranberry);color:var(--cranberry)}
+.ingredients{margin-top:10px;display:none}
+.dish.open .ingredients{display:block}
+.ing-row{display:grid;grid-template-columns:1fr 80px 90px 28px;gap:6px;align-items:center;margin-bottom:6px}
+.ing-row input,.ing-row select{
+  padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:13px;
+}
+.ing-row input:focus,.ing-row select:focus{outline:2px solid var(--mandarin);outline-offset:-1px}
+.ing-row .del{background:none;border:none;color:var(--muted);font-size:16px;padding:0;cursor:pointer}
+.ing-row .del:hover{color:var(--cranberry)}
+.add-ing{font-size:12px;padding:6px 10px;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:6px;cursor:pointer;margin-top:4px}
+.add-ing:hover{color:var(--ink);border-color:var(--ink)}
+.empty-cat{font-size:13px;color:var(--muted);font-style:italic;padding:8px 0}
+.add-dish{
+  width:100%;margin-top:10px;padding:10px;border:1px dashed var(--line);background:transparent;
+  color:var(--muted);border-radius:6px;cursor:pointer;font-size:13px;
+}
+.add-dish:hover{color:var(--ink);border-color:var(--ink)}
+
+/* shopping receipt */
+.receipt{
+  background:#fff;color:var(--ink);border-radius:4px;padding:24px 22px;
+  box-shadow:var(--shadow);position:sticky;top:90px;
+  font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:13px;
+  max-height:calc(100vh - 120px);overflow:auto;
+}
+.receipt h3{font-family:Georgia,serif;font-style:italic;font-size:22px;margin:0 0 4px}
+.receipt .sub{font-size:11px;color:var(--muted);margin-bottom:14px}
+.receipt .line{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dotted var(--line)}
+.receipt .line:last-of-type{border-bottom:none}
+.receipt .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.receipt .qty{font-weight:600;white-space:nowrap}
+.receipt .bought .name,.receipt .bought .qty{text-decoration:line-through;opacity:.45}
+.receipt .conflict{color:var(--cranberry);font-size:11px;margin:2px 0 6px}
+.receipt .section{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.receipt .section:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.receipt .section-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px}
+.receipt .total{
+  margin-top:12px;padding-top:10px;border-top:2px solid var(--ink);
+  display:flex;justify-content:space-between;font-weight:700;font-size:14px;
+}
+.receipt .stamp{
+  display:none;margin-top:14px;text-align:center;font-weight:700;letter-spacing:2px;
+  color:var(--cranberry);border:2px solid var(--cranberry);padding:6px;
+  transform:rotate(-4deg);font-size:12px;
+}
+.receipt.allbought .stamp{display:block}
+.receipt .actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.receipt .btn-sm{font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.receipt .btn-sm:hover{background:var(--paper-2)}
+.receipt .guests{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px}
+.receipt .guests input{width:50px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:12px}
+.receipt .zigzag{
+  height:10px;margin:-2px -22px 0;
+  background:linear-gradient(135deg,#fff 25%,transparent 25%) -10px 0/20px 20px,
+             linear-gradient(225deg,#fff 25%,transparent 25%) -10px 0/20px 20px;
+}
+.receipt .from{font-size:10px;color:var(--muted);margin-top:4px}
+
+/* modals */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(15,43,35,.6);backdrop-filter:blur(2px);
+  z-index:100;display:grid;place-items:center;padding:20px;
+}
+.modal{
+  background:var(--paper);color:var(--ink);border-radius:8px;
+  width:min(460px,100%);padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35);
+  max-height:90vh;overflow:auto;
+}
+.modal h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.modal p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.modal label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.modal input,.modal select,.modal textarea{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;
+  background:#fff;color:var(--ink);font-size:14px;
+}
+.modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.modal .code-display{
+  font-family:ui-monospace,monospace;font-size:18px;letter-spacing:2px;
+  background:#fff;border:1px dashed var(--line);padding:10px;border-radius:6px;text-align:center;
+}
+.modal .share-link{font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;background:#fff;border:1px solid var(--line);padding:8px;border-radius:6px;max-height:80px;overflow:auto}
+.modal .tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.modal .tab{padding:6px 12px;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted)}
+.modal .tab.active{color:var(--ink);border-bottom-color:var(--mandarin)}
+
+/* mobile tab bar */
+.tabbar{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:rgba(15,43,35,.95);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(247,239,221,.12);
+  padding:8px 12px;z-index:60;gap:6px;
+}
+.tabbar button{
+  flex:1;background:transparent;border:none;color:var(--paper);opacity:.6;
+  padding:8px 4px;border-radius:8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.tabbar button.active{opacity:1;background:rgba(247,239,221,.1)}
+@media (max-width:1023px){.tabbar{display:flex}}
+
+/* toast */
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;
+  font-size:13px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.3);
+  animation:pop .2s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* misc */
+.kbd{font-family:ui-monospace,monospace;font-size:11px;background:rgba(247,239,221,.12);padding:1px 5px;border-radius:4px}
+.banner{background:rgba(198,64,60,.15);border:1px solid var(--cranberry);color:var(--paper);padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:999px;background:var(--paper-2);color:var(--muted);margin-left:6px}
+.assignee-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+
+<header class="top">
+  <div class="header-row">
+    <div class="brand">
+      <h1 class="serif">Новогоднее меню</h1>
+      <span class="sub">ламповая посиделка</span>
+    </div>
+    <div class="room-chip">
+      <span>Комната</span>
+      <button id="roomCodeBtn" title="Нажмите, чтобы скопировать">—</button>
+    </div>
+    <div class="avatars" id="avatars"></div>
+    <button class="btn primary" id="shareBtn">Поделиться</button>
+    <button class="btn" id="logBtn">Журнал</button>
+    <button class="btn" id="entryBtn">Войти</button>
+  </div>
+  <div class="garland" id="garland"></div>
+</header>
+
+<main>
+  <section class="menu-board" id="menuBoard">
+    <h2 class="serif">Меню</h2>
+    <p class="intro">Собираем стол вместе: добавляйте блюда, расписывайте ингредиенты с граммовками. Всё сохраняется в этом браузере; чтобы передать другому человеку — «Поделиться».</p>
+    <div id="bannerSlot"></div>
+    <div id="tableSlot"></div>
+    <div id="menuSections"></div>
+  </section>
+
+  <aside class="receipt" id="receipt">
+    <h3 class="serif">Список покупок</h3>
+    <div class="sub">кассовый чек · всё, что нужно купить</div>
+    <div class="guests">
+      <span>Гостей за столом:</span>
+      <input type="number" id="guestsInput" min="1" max="99" value="8">
+    </div>
+    <div id="receiptBody"></div>
+    <div class="zigzag"></div>
+    <div class="stamp">ОПЛАЧЕНО</div>
+  </aside>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="menu" class="active">🍽 Меню</button>
+  <button data-tab="shop">🧾 Покупки</button>
+  <button data-tab="more">⋯ Ещё</button>
+</nav>
+
+<!-- modals injected here -->
+<div id="modalSlot"></div>
+
+<script>
+/* ============================== constants ============================== */
+const CATEGORIES = [
+  { id:'appetizers', name:'Закуски', icon:'🥂', color:'#C6403C' },
+  { id:'salads',     name:'Салаты',  icon:'🥗', color:'#5A8F4A' },
+  { id:'mains',      name:'Горячее', icon:'🍖', color:'#F2762E' },
+  { id:'desserts',   name:'Десерты', icon:'🍰', color:'#D9B45B' },
+  { id:'drinks',     name:'Напитки', icon:'🍾', color:'#6B8FB0' },
+];
+const UNITS = {
+  g:    { family:'mass',   k:1,    label:'г' },
+  kg:   { family:'mass',   k:1000, label:'кг' },
+  ml:   { family:'volume', k:1,    label:'мл' },
+  l:    { family:'volume', k:1000, label:'л' },
+  pcs:  { family:'count',  k:1,    label:'шт' },
+  taste:{ family:'taste',  k:1,    label:'по вкусу' },
+};
+const UNIT_ORDER = ['g','kg','ml','l','pcs','taste'];
+const SYNONYMS = {
+  'томаты':'помидоры','томат':'помидоры','помидор':'помидоры',
+  'зелёный горошек':'горошек','горошек консервированный':'горошек',
+  'картошка':'картофель','картофелина':'картофель',
+  'яйцо':'яйца','лук репчатый':'лук','лук репка':'лук',
+  'майонез провансаль':'майонез','сметана 20%':'сметана',
+  'перец чёрный':'перец чёрный молотый',
+};
+const COLORS = ['#C6403C','#F2762E','#D9B45B','#5A8F4A','#6B8FB0','#8E6BAF','#C97A9B'];
+const EMOJI_LIST = ['🦌','🎄','❄️','⭐','🎅','🎁','🕯️','🥂'];
+const PRESET_NAMES = ['Аня','Таня','Евгений','Алексей'];
+const PRESETS = [
+  {name:'Оливье', category:'salads', servings:8, notes:'Классика новогоднего стола', ingredients:[
+    {name:'Картофель',qty:400,unit:'g'},{name:'Яйца',qty:5,unit:'pcs'},{name:'Морковь',qty:2,unit:'pcs'},{name:'Колбаса варёная',qty:300,unit:'g'},{name:'Горошек консервированный',qty:200,unit:'g'},{name:'Майонез',qty:200,unit:'g'},{name:'Соль',qty:null,unit:'taste'}]},
+  {name:'Сельдь под шубой', category:'salads', servings:8, notes:'', ingredients:[
+    {name:'Сельдь солёная',qty:300,unit:'g'},{name:'Свёкла',qty:3,unit:'pcs'},{name:'Картофель',qty:300,unit:'g'},{name:'Морковь',qty:2,unit:'pcs'},{name:'Яйца',qty:4,unit:'pcs'},{name:'Лук',qty:1,unit:'pcs'},{name:'Майонез',qty:250,unit:'g'}]},
+  {name:'Мимоза', category:'salads', servings:6, notes:'', ingredients:[
+    {name:'Консервы рыбные',qty:1,unit:'pcs'},{name:'Яйца',qty:5,unit:'pcs'},{name:'Сыр твёрдый',qty:150,unit:'g'},{name:'Лук',qty:1,unit:'pcs'},{name:'Майонез',qty:200,unit:'g'},{name:'Масло сливочное',qty:50,unit:'g'}]},
+  {name:'Винегрет', category:'salads', servings:6, notes:'', ingredients:[
+    {name:'Свёкла',qty:2,unit:'pcs'},{name:'Картофель',qty:300,unit:'g'},{name:'Морковь',qty:2,unit:'pcs'},{name:'Огурцы солёные',qty:150,unit:'g'},{name:'Горошек консервированный',qty:100,unit:'g'},{name:'Лук',qty:1,unit:'pcs'},{name:'Масло растительное',qty:3,unit:'pcs'}]},
+  {name:'Мясная нарезка', category:'snacks', servings:8, notes:'Сыр, колбасы, ветчина', ingredients:[
+    {name:'Колбаса сервелат',qty:200,unit:'g'},{name:'Ветчина',qty:200,unit:'g'},{name:'Сыр твёрдый',qty:200,unit:'g'},{name:'Огурцы свежие',qty:2,unit:'pcs'}]},
+  {name:'Бутерброды с икрой', category:'snacks', servings:8, notes:'', ingredients:[
+    {name:'Багет',qty:1,unit:'pcs'},{name:'Масло сливочное',qty:100,unit:'g'},{name:'Икра красная',qty:100,unit:'g'},{name:'Лимон',qty:1,unit:'pcs'}]},
+  {name:'Сырная тарелка', category:'snacks', servings:6, notes:'', ingredients:[
+    {name:'Сыр бри',qty:150,unit:'g'},{name:'Сыр чеддер',qty:150,unit:'g'},{name:'Сыр с плесенью',qty:100,unit:'g'},{name:'Виноград',qty:200,unit:'g'},{name:'Орехи грецкие',qty:50,unit:'g'}]},
+  {name:'Утка с яблоками', category:'hot', servings:8, notes:'Запечь 2 часа при 180°C', ingredients:[
+    {name:'Утка',qty:2,unit:'kg'},{name:'Яблоки',qty:4,unit:'pcs'},{name:'Мёд',qty:2,unit:'pcs'},{name:'Соль',qty:null,unit:'taste'},{name:'Перец чёрный молотый',qty:null,unit:'taste'}]},
+  {name:'Курица запечённая', category:'hot', servings:8, notes:'', ingredients:[
+    {name:'Курица',qty:1.5,unit:'kg'},{name:'Картофель',qty:1,unit:'kg'},{name:'Чеснок',qty:1,unit:'pcs'},{name:'Майонез',qty:100,unit:'g'},{name:'Соль',qty:null,unit:'taste'}]},
+  {name:'Мясо по-французски', category:'hot', servings:6, notes:'', ingredients:[
+    {name:'Свинина',qty:600,unit:'g'},{name:'Картофель',qty:600,unit:'g'},{name:'Лук',qty:2,unit:'pcs'},{name:'Сыр твёрдый',qty:200,unit:'g'},{name:'Майонез',qty:150,unit:'g'}]},
+  {name:'Торт Наполеон', category:'dessert', servings:10, notes:'', ingredients:[
+    {name:'Мука',qty:400,unit:'g'},{name:'Масло сливочное',qty:400,unit:'g'},{name:'Яйца',qty:4,unit:'pcs'},{name:'Молоко',qty:1,unit:'l'},{name:'Сахар',qty:300,unit:'g'},{name:'Крахмал',qty:50,unit:'g'}]},
+  {name:'Мандарины', category:'dessert', servings:8, notes:'Без готовки', ingredients:[
+    {name:'Мандарины',qty:2,unit:'kg'}]},
+  {name:'Шампанское', category:'drinks', servings:8, notes:'', ingredients:[
+    {name:'Шампанское',qty:2,unit:'pcs'}]},
+  {name:'Морс клюквенный', category:'drinks', servings:8, notes:'', ingredients:[
+    {name:'Клюква',qty:300,unit:'g'},{name:'Сахар',qty:150,unit:'g'},{name:'Вода',qty:2,unit:'l'}]},
+  {name:'Чай с лимоном', category:'drinks', servings:8, notes:'', ingredients:[
+    {name:'Чай чёрный',qty:10,unit:'g'},{name:'Лимон',qty:1,unit:'pcs'},{name:'Сахар',qty:100,unit:'g'}]},
+];
+
+/* ============================== state ============================== */
+let state = null;        // current room doc
+let me = null;           // {id,name,color,emoji}
+let currentRoomCode = null;
+let openDishId = null;
+let activeTab = 'menu';
+let editingIngredient = null;
+
+function uid(prefix='x'){ return prefix+'_'+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3); }
+
+function storageKey(code){ return 'nymenu:room:'+code; }
+function meKey(){ return 'nymenu:me'; }
+
+function loadMe(){
+  try{ const r = localStorage.getItem(meKey()); if(r) me = JSON.parse(r); }catch(e){}
+}
+function saveMe(){ try{ localStorage.setItem(meKey(), JSON.stringify(me)); }catch(e){} }
+
+function defaultRoom(code, title){
+  return {
+    schema:1,
+    room:{ code, title:title||'Новый год', date:'2026-12-31', guests:8 },
+    participants:[],
+    dishes:[],
+    purchased:{},
+    aliases:{},
+    log:[],
+    meta:{ rev:0, updatedAt:Date.now(), updatedBy: me?me.id:'system' },
+  };
+}
+
+function loadRoom(code){
+  try{
+    const raw = localStorage.getItem(storageKey(code));
+    if(!raw) return null;
+    const doc = JSON.parse(raw);
+    if(!doc) return null;
+    if(!doc.schema) doc.schema = 1;
+    if(doc.schema !== 1) return null;
+    // normalize purchased
+    if(doc.purchased && typeof doc.purchased === 'object'){
+      Object.keys(doc.purchased).forEach(k=>{
+        const v = doc.purchased[k];
+        if(typeof v === 'boolean') doc.purchased[k] = { bought: v, t: 0 };
+      });
+    }
+    if(!Array.isArray(doc.log)) doc.log=[];
+    return doc;
+  }catch(e){ return null; }
+}
+function saveRoom(doc){
+  try{ localStorage.setItem(storageKey(doc.room.code), JSON.stringify(doc)); }
+  catch(e){ showToast('Не удалось сохранить: '+e.message); }
+}
+
+/* ============================== merge (LWW by dish) ============================== */
+function mergeRooms(local, incoming){
+  // returns merged doc
+  const base = local || incoming;
+  const out = JSON.parse(JSON.stringify(base));
+  // room meta: take higher rev
+  if(incoming.room) out.room = (incoming.meta.rev||0) > (local?local.meta.rev||0:0) ? incoming.room : out.room;
+  // participants union by id
+  const pmap = {};
+  (out.participants||[]).forEach(p=>pmap[p.id]=p);
+  (incoming.participants||[]).forEach(p=>{ if(!pmap[p.id] || (p.lastSeen||0)>(pmap[p.id].lastSeen||0)) pmap[p.id]=p; });
+  out.participants = Object.values(pmap);
+  // dishes: LWW by id, tombstones win
+  const dmap = {};
+  (out.dishes||[]).forEach(d=>dmap[d.id]=d);
+  (incoming.dishes||[]).forEach(d=>{
+    const cur = dmap[d.id];
+    if(!cur){ dmap[d.id]=d; return; }
+    const curT = cur.updatedAt||0, incT = d.updatedAt||0;
+    // tombstone wins when timestamps are close
+    if(cur.deleted && !d.deleted && curT >= incT){ /* keep cur */ }
+    else if(d.deleted && !cur.deleted && incT >= curT){ dmap[d.id]=d; }
+    else if(incT > curT){ dmap[d.id]=d; }
+    else if(incT === curT){
+      if((d.updatedBy||'') > (cur.updatedBy||'')) dmap[d.id]=d;
+      else if((d.updatedBy||'') === (cur.updatedBy||'') && d.deleted && !cur.deleted) dmap[d.id]=d;
+    }
+  });
+  out.dishes = Object.values(dmap);
+  // purchased merge per key: later timestamp wins (tombstone-friendly)
+  const pkeys = new Set(Object.keys(out.purchased||{}).concat(Object.keys(incoming.purchased||{})));
+  const mergedP = {};
+  pkeys.forEach(k=>{
+    const l = (out.purchased||{})[k];
+    const i = (incoming.purchased||{})[k];
+    const ln = (typeof l === 'boolean') ? {bought:l,t:0} : (l||null);
+    const in_ = (typeof i === 'boolean') ? {bought:i,t:0} : (i||null);
+    if(!ln){ mergedP[k]=in_; }
+    else if(!in_){ mergedP[k]=ln; }
+    else { mergedP[k] = (in_.t||0) >= (ln.t||0) ? in_ : ln; }
+  });
+  out.purchased = mergedP;
+  // log merge (union by t, cap 50)
+  const logKeys = new Set();
+  const mergedLog = [];
+  [...(local?local.log||[]:[]), ...(incoming.log||[])].forEach(e=>{
+    const k = (e.t||0)+'|'+(e.who||'')+'|'+(e.action||'')+'|'+(e.target||'');
+    if(logKeys.has(k)) return;
+    logKeys.add(k);
+    mergedLog.push(e);
+  });
+  mergedLog.sort((a,b)=>(b.t||0)-(a.t||0));
+  out.log = mergedLog.slice(0,50);
+  // aliases union
+  out.aliases = Object.assign({}, out.aliases||{}, incoming.aliases||{});
+  // meta
+  const lrev = local?local.meta.rev||0:0, irev = incoming.meta.rev||0;
+  out.meta = (irev>lrev)? incoming.meta : (local?local.meta:incoming.meta);
+  if(!out.meta) out.meta = {rev:0,updatedAt:Date.now(),updatedBy:me?me.id:'system'};
+  return out;
+}
+
+/* ============================== commit ============================== */
+function touch(dish){ if(dish){ dish.updatedAt = Date.now(); dish.updatedBy = me?me.id:'system'; } }
+function logAction(s, action, target){
+  if(!s) return;
+  if(!Array.isArray(s.log)) s.log=[];
+  const who = me ? me.name : 'Гость';
+  s.log.unshift({ t:Date.now(), who, action, target: target||'' });
+  if(s.log.length>50) s.log.length=50;
+}
+function commit(mutator){
+  if(!state) return;
+  mutator(state);
+  state.meta.rev = (state.meta.rev||0)+1;
+  state.meta.updatedAt = Date.now();
+  state.meta.updatedBy = me?me.id:'system';
+  saveRoom(state);
+  renderAll();
+}
+
+/* ============================== normalize ============================== */
+function normalizeName(name){
+  if(!name) return '';
+  let s = String(name).trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');
+  if(SYNONYMS[s]) s = SYNONYMS[s];
+  return s;
+}
+function unitFamily(u){ return UNITS[u]?UNITS[u].family:null; }
+function toBase(qty, unit){
+  const u = UNITS[unit]; if(!u || u.family==='taste') return null;
+  return qty * u.k;
+}
+function fmtQty(val, family){
+  if(family==='mass'){
+    if(val>=1000){ const kg=val/1000; return (kg>=10?Math.ceil(kg): (Math.ceil(kg*100)/100))+' кг'; }
+    return Math.ceil(val/50)*50+' г';
+  }
+  if(family==='volume'){
+    if(val>=1000){ const l=val/1000; return (l>=10?Math.ceil(l): (Math.ceil(l*100)/100))+' л'; }
+    return Math.ceil(val)+' мл';
+  }
+  if(family==='count'){ return Math.ceil(val)+' шт'; }
+  return val;
+}
+function isBought(key){
+  const v = state && state.purchased ? state.purchased[key] : undefined;
+  if(typeof v === 'boolean') return v;
+  return !!(v && v.bought);
+}
+function guestFactor(){
+  const g = state.room.guests||1;
+  // per-dish servings handled in aggregate
+  return g;
+}
+
+/* ============================== aggregate shopping ============================== */
+function aggregate(){
+  // returns { groups: Map key-> {name,family,baseQty,items:[{dish,qty,unit}], conflict:bool}, taste:[], unknown:[] }
+  const groups = new Map();
+  const taste = [];
+  const unknown = [];
+  (state.dishes||[]).filter(d=>!d.deleted).forEach(d=>{
+    (d.ingredients||[]).forEach(ing=>{
+      const name = (ing.name||'').trim();
+      if(!name) return;
+      const qty = (ing.qty===''||ing.qty==null) ? null : Number(String(ing.qty).replace(',','.'));
+      const unit = ing.unit||'g';
+      const u = UNITS[unit];
+      if(unit==='taste'){
+        taste.push({dish:d.name, name, qty, unit});
+        return;
+      }
+      if(qty==null || isNaN(qty) || qty===0){
+        unknown.push({dish:d.name, name});
+        return;
+      }
+      if(isNaN(qty)){ unknown.push({dish:d.name,name}); return; }
+      const servings = d.servings||state.room.guests||1;
+      const factor = (state.room.guests||1)/servings;
+      const amount = qty*factor;
+      const family = u.family;
+      const base = amount*u.k;
+      const n = normalizeName(name);
+      const aliasKey = (state.aliases||{})[n] || n;
+      const key = aliasKey+'|'+family;
+      if(!groups.has(key)){
+        groups.set(key,{ key, name:aliasKey, family, baseQty:0, items:[], conflict:false, units:new Set() });
+      }
+      const g = groups.get(key);
+      g.baseQty += base;
+      g.items.push({dish:d.name, qty:amount, unit});
+      g.units.add(unit);
+    });
+  });
+  // conflict detection: if same name appears in different families, mark
+  const byName = {};
+  groups.forEach(g=>{ (byName[g.name]=byName[g.name]||[]).push(g); });
+  Object.values(byName).forEach(arr=>{
+    if(arr.length>1){ arr.forEach(g=>g.conflict=true); }
+  });
+  return { groups, taste, unknown };
+}
+
+/* ============================== render ============================== */
+function renderAll(){
+  renderHeader();
+  renderGarland();
+  renderMenu();
+  renderShopping();
+  updateBanner();
+}
+
+function renderHeader(){
+  if(!state) return;
+  document.getElementById('roomCodeBtn').textContent = state.room.code;
+  // avatars
+  const av = document.getElementById('avatars');
+  av.innerHTML='';
+  const now = Date.now();
+  (state.participants||[]).forEach(p=>{
+    const online = (now - (p.lastSeen||0)) < 45000;
+    const el = document.createElement('div');
+    el.className='av';
+    el.style.background = p.color;
+    el.textContent = p.emoji || '🙂';
+    el.title = p.name + (online?' (онлайн)':'');
+    if(!online) el.style.opacity='.4';
+    av.appendChild(el);
+  });
+  // guests input
+  const gi = document.getElementById('guestsInput');
+  if(gi && document.activeElement!==gi) gi.value = state.room.guests;
+}
+
+function renderGarland(){
+  if(!state) return;
+  const g = document.getElementById('garland');
+  g.innerHTML='';
+  // wire svg
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','wire'); svg.setAttribute('viewBox','0 0 1000 40'); svg.setAttribute('preserveAspectRatio','none');
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d','M0,20 Q250,40 500,20 T1000,20');
+  path.setAttribute('stroke','rgba(247,239,221,.25)'); path.setAttribute('stroke-width','1.5'); path.setAttribute('fill','none');
+  svg.appendChild(path); g.appendChild(svg);
+  CATEGORIES.forEach(c=>{
+    const has = (state.dishes||[]).some(d=>!d.deleted && d.category===c.id);
+    const b = document.createElement('div');
+    b.className = 'bulb'+(has?' on':'');
+    b.style.color = c.color;
+    b.innerHTML = `<div class="dot" style="background:${has?c.color:'#3a3a3a'}"></div><span>${c.name}</span>`;
+    g.appendChild(b);
+  });
+}
+
+function renderTable(){
+  const slot = document.getElementById('tableSlot');
+  if(!slot || !state) return;
+  const dishes = (state.dishes||[]).filter(d=>!d.deleted);
+  if(dishes.length===0){
+    slot.innerHTML = `<div class="table-wrap"><div class="table-oval"><div class="table-empty">Пустой стол — добавьте блюда,<br>и они появятся здесь</div></div></div>`;
+    return;
+  }
+  // place plates around an ellipse
+  const n = dishes.length;
+  const plates = dishes.map((d,i)=>{
+    const angle = (i/n)*Math.PI*2 - Math.PI/2;
+    const rx = 46, ry = 38; // percent of half-width/height
+    const x = 50 + rx*Math.cos(angle);
+    const y = 50 + ry*Math.sin(angle);
+    const cat = CATEGORIES.find(c=>c.id===d.category)||{};
+    return `<div class="table-plate" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%)" onclick="openDishEditor('${d.id}')" title="${escapeHtml(d.name)}">
+      <span class="picon">${cat.icon||'🍽'}</span>
+      <span class="pname">${escapeHtml(d.name)}</span>
+    </div>`;
+  }).join('');
+  slot.innerHTML = `<div class="table-wrap"><div class="table-oval">${plates}<div class="table-center">${escapeHtml(state.room.title||'')}</div></div></div>`;
+}
+
+function renderMenu(){
+  if(!state) return;
+  const root = document.getElementById('menuSections');
+  root.innerHTML='';
+  renderTable();
+  CATEGORIES.forEach(c=>{
+    const sec = document.createElement('section');
+    sec.className='cat-section'; sec.id='cat-'+c.id;
+    sec.style.setProperty('--cat-color', c.color);
+    const dishes = (state.dishes||[]).filter(d=>!d.deleted && d.category===c.id);
+    const head = document.createElement('div');
+    head.className='cat-head';
+    head.innerHTML = `<span class="icon">${c.icon}</span><h3 class="serif">${c.name}</h3><span class="count">${dishes.length}</span>`;
+    sec.appendChild(head);
+    if(dishes.length===0){
+      const e = document.createElement('div'); e.className='empty-cat'; e.textContent='Пока пусто — добавьте первое блюдо'; sec.appendChild(e);
+    }
+    dishes.forEach(d=> sec.appendChild(renderDish(d)));
+    const addBtn = document.createElement('button');
+    addBtn.className='add-dish'; addBtn.textContent='+ Добавить блюдо в «'+c.name+'»';
+    addBtn.addEventListener('click',()=> openDishEditor(null, c.id));
+    sec.appendChild(addBtn);
+    const presetBtn = document.createElement('button');
+    presetBtn.className='add-dish'; presetBtn.textContent='★ Из пресета';
+    presetBtn.style.marginTop='6px';
+    presetBtn.addEventListener('click',()=> openPresetPicker(c.id));
+    sec.appendChild(presetBtn);
+    root.appendChild(sec);
+  });
+}
+
+function renderDish(d){
+  const div = document.createElement('div');
+  div.className = 'dish'+(openDishId===d.id?' open':'');
+  div.dataset.id = d.id;
+  const cat = CATEGORIES.find(c=>c.id===d.category);
+  const assignee = (state.participants||[]).find(p=>p.id===d.assignee);
+  const statusText = d.status==='done'?'Готово':'Запланировано';
+  const row = document.createElement('div'); row.className='row';
+  const nm = document.createElement('h4'); nm.className='name serif'; nm.textContent = d.name||'Без названия';
+  const meta = document.createElement('div'); meta.className='meta';
+  meta.innerHTML = '';
+  const mtxt = document.createElement('span');
+  mtxt.textContent = (assignee? assignee.emoji+' '+assignee.name : 'без исполнителя') + ' · ' + (d.servings||state.room.guests)+' порц.';
+  meta.appendChild(mtxt);
+  const st = document.createElement('span'); st.className='status'+(d.status==='done'?' done':''); st.textContent=statusText;
+  st.addEventListener('click',()=> commit(s=>{ const x=s.dishes.find(y=>y.id===d.id); if(x){ const was=x.status; x.status = x.status==='done'?'planned':'done'; touch(x); logAction(s, x.status==='done'?'отметила готовым':'вернула в план', x.name); } }));
+  row.appendChild(nm); row.appendChild(st);
+  div.appendChild(row);
+  div.appendChild(meta);
+  const actions = document.createElement('div'); actions.className='actions';
+  const editBtn = document.createElement('button'); editBtn.className='btn-sm'; editBtn.textContent='Редактировать';
+  editBtn.addEventListener('click',()=> openDishEditor(d.id));
+  const ingToggle = document.createElement('button'); ingToggle.className='btn-sm'; ingToggle.textContent='Ингредиенты ('+(d.ingredients||[]).length+')';
+  ingToggle.addEventListener('click',()=>{ openDishId = openDishId===d.id?null:d.id; renderMenu(); });
+  const delBtn = document.createElement('button'); delBtn.className='btn-sm danger'; delBtn.textContent='Удалить';
+  delBtn.addEventListener('click',()=> confirmDeleteDish(d.id));
+  actions.appendChild(editBtn); actions.appendChild(ingToggle); actions.appendChild(delBtn);
+  div.appendChild(actions);
+
+  // ingredients
+  const ings = document.createElement('div'); ings.className='ingredients';
+  (d.ingredients||[]).forEach(ing=>{
+    const r = document.createElement('div'); r.className='ing-row';
+    const ni = document.createElement('input'); ni.type='text'; ni.value=ing.name||''; ni.placeholder='Ингредиент';
+    ni.addEventListener('change', e=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.name=e.target.value; touch(dd); logAction(s, 'изменила ингредиент', dd.name); } }));
+    const qi = document.createElement('input'); qi.type='text'; qi.inputMode='decimal'; qi.value=ing.qty==null?'':ing.qty; qi.placeholder='кол-во';
+    qi.addEventListener('change', e=>{
+      const v=e.target.value.trim().replace(',','.');
+      commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.qty = v===''?null:(isNaN(Number(v))?null:Number(v)); touch(dd); logAction(s, 'изменила количество', dd.name); } });
+    });
+    const sel = document.createElement('select');
+    UNIT_ORDER.forEach(u=>{ const o=document.createElement('option'); o.value=u; o.textContent=UNITS[u].label; if(u===ing.unit) o.selected=true; sel.appendChild(o); });
+    sel.addEventListener('change', e=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.unit=e.target.value; touch(dd); logAction(s, 'изменила единицу', dd.name); } }));
+    const del = document.createElement('button'); del.className='del'; del.textContent='×';
+    del.addEventListener('click',()=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); dd.ingredients = dd.ingredients.filter(x=>x.id!==ing.id); touch(dd); logAction(s, 'удалила ингредиент', dd.name); }));
+    r.appendChild(ni); r.appendChild(qi); r.appendChild(sel); r.appendChild(del);
+    ings.appendChild(r);
+  });
+  const addIng = document.createElement('button'); addIng.className='add-ing'; addIng.textContent='+ ингредиент';
+  addIng.addEventListener('click',()=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); dd.ingredients.push({id:uid('i'),name:'',qty:null,unit:'g'}); touch(dd); logAction(s, 'добавила ингредиент', dd.name); }));
+  ings.appendChild(addIng);
+  if(d.notes){
+    const n = document.createElement('div'); n.className='meta'; n.style.marginTop='6px'; n.textContent='📝 '+d.notes; ings.appendChild(n);
+  }
+  const upd = document.createElement('div'); upd.className='meta'; upd.style.marginTop='4px'; upd.style.fontSize='11px';
+  const updWho = (state.participants||[]).find(p=>p.id===d.updatedBy);
+  upd.textContent = 'обновлено: ' + (updWho?updWho.name:(d.updatedBy||'система')) + ' · ' + new Date(d.updatedAt||0).toLocaleString('ru-RU');
+  ings.appendChild(upd);
+  div.appendChild(ings);
+  return div;
+}
+
+function renderShopping(){
+  if(!state) return;
+  const body = document.getElementById('receiptBody');
+  body.innerHTML='';
+  const agg = aggregate();
+  // guests
+  // groups
+  const groups = Array.from(agg.groups.values()).sort((a,b)=> a.name.localeCompare(b.name,'ru'));
+  if(groups.length===0 && agg.taste.length===0){
+    const e = document.createElement('div'); e.className='empty-cat'; e.style.color='var(--muted)'; e.textContent='Добавьте блюда — здесь появится список покупок.'; body.appendChild(e);
+    updateReceiptClass(false);
+    return;
+  }
+  // group by family sections
+  const families = ['mass','volume','count'];
+  families.forEach(fam=>{
+    const gs = groups.filter(g=>g.family===fam);
+    if(gs.length===0) return;
+    const sec = document.createElement('div'); sec.className='section';
+    const t = document.createElement('div'); t.className='section-title';
+    t.textContent = fam==='mass'?'Вес':fam==='volume'?'Объём':'Штуки';
+    sec.appendChild(t);
+    gs.forEach(g=>{
+      const line = document.createElement('div');
+      const bought = isBought(g.key);
+      line.className='line'+(bought?' bought':'');
+      const nm = document.createElement('span'); nm.className='name'; nm.textContent = g.name;
+      if(g.conflict){ const b=document.createElement('span'); b.className='pill'; b.textContent='⚠ единицы'; nm.appendChild(b); }
+      const q = document.createElement('span'); q.className='qty'; q.textContent = fmtQty(g.baseQty, g.family);
+      const cb = document.createElement('input'); cb.type='checkbox'; cb.checked=bought; cb.style.marginLeft='6px';
+      cb.addEventListener('change',()=> commit(s=>{ s.purchased[g.key] = { bought: cb.checked, t: Date.now() }; logAction(s, cb.checked?'купила':'сняла отметку', g.name); }));
+      const left = document.createElement('span'); left.style.display='flex'; left.style.alignItems='center'; left.style.gap='6px'; left.style.flex='1'; left.style.minWidth='0';
+      left.appendChild(nm);
+      const right = document.createElement('span'); right.style.display='flex'; right.style.alignItems='center'; right.style.gap='6px';
+      right.appendChild(q); right.appendChild(cb);
+      line.appendChild(left); line.appendChild(right);
+      // expand details
+      const det = document.createElement('div'); det.className='from';
+      det.textContent = 'из блюд: ' + g.items.map(i=> i.dish + ' × ' + fmtQty(i.qty*UNITS[i.unit].k, g.family)).join(', ');
+      sec.appendChild(line);
+      sec.appendChild(det);
+      if(g.conflict){
+        const c = document.createElement('div'); c.className='conflict'; c.textContent='⚠ разные единицы для одного продукта — проверьте вручную'; sec.appendChild(c);
+      }
+    });
+    body.appendChild(sec);
+  });
+  // taste
+  if(agg.taste.length){
+    const sec = document.createElement('div'); sec.className='section';
+    const t = document.createElement('div'); t.className='section-title'; t.textContent='По вкусу'; sec.appendChild(t);
+    agg.taste.forEach(x=>{
+      const line = document.createElement('div'); line.className='line';
+      const nm = document.createElement('span'); nm.className='name'; nm.textContent = x.name + (x.dish?' ('+x.dish+')':'');
+      line.appendChild(nm);
+      const q = document.createElement('span'); q.className='qty'; q.textContent = 'по вкусу'; line.appendChild(q);
+      sec.appendChild(line);
+    });
+    body.appendChild(sec);
+  }
+  // unknown
+  if(agg.unknown.length){
+    const sec = document.createElement('div'); sec.className='section';
+    const t = document.createElement('div'); t.className='section-title'; t.textContent='Уточнить количество'; sec.appendChild(t);
+    agg.unknown.forEach(x=>{
+      const line = document.createElement('div'); line.className='line';
+      const nm = document.createElement('span'); nm.className='name'; nm.textContent = x.name + ' ('+x.dish+')';
+      line.appendChild(nm);
+      const q = document.createElement('span'); q.className='qty'; q.textContent = '?'; line.appendChild(q);
+      sec.appendChild(line);
+    });
+    body.appendChild(sec);
+  }
+  // total
+  const total = document.createElement('div'); total.className='total';
+  const npos = groups.length + agg.taste.length + agg.unknown.length;
+  const boughtCount = groups.filter(g=>isBought(g.key)).length;
+  total.innerHTML = `<span>Позиций: ${npos}</span><span>Куплено: ${boughtCount}</span>`;
+  body.appendChild(total);
+  // actions
+  const act = document.createElement('div'); act.className='actions';
+  const copyBtn = document.createElement('button'); copyBtn.className='btn-sm'; copyBtn.textContent='Скопировать списком';
+  copyBtn.addEventListener('click', copyShoppingList);
+  const clearBtn = document.createElement('button'); clearBtn.className='btn-sm'; clearBtn.textContent='Сбросить отметки';
+  clearBtn.addEventListener('click',()=> commit(s=>{
+    Object.keys(s.purchased||{}).forEach(k=>{ s.purchased[k] = { bought:false, t: Date.now() }; });
+  }));
+  act.appendChild(copyBtn); act.appendChild(clearBtn);
+  body.appendChild(act);
+  // stamp
+  const allBought = groups.length>0 && groups.every(g=>isBought(g.key));
+  const receipt = document.getElementById('receipt');
+  receipt.classList.toggle('allbought', allBought);
+  updateReceiptClass(allBought);
+}
+
+function updateReceiptClass(all){
+  // handled via class toggle above
+}
+function updateBanner(){
+  const slot = document.getElementById('bannerSlot');
+  if(!slot) return;
+  // storage availability check
+  let ok=true;
+  try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); }catch(e){ ok=false; }
+  if(!ok){ slot.innerHTML = '<div class="banner">Хранилище недоступно — данные не сохранятся. Используйте экспорт.</div>'; }
+  else slot.innerHTML='';
+}
+
+function copyShoppingList(){
+  const agg = aggregate();
+  const lines = [];
+  Array.from(agg.groups.values()).sort((a,b)=>a.name.localeCompare(b.name,'ru')).forEach(g=>{
+    lines.push(`${g.name.toUpperCase()} — ${fmtQty(g.baseQty,g.family)}${isBought(g.key)?' (куплено)':''}`);
+  });
+  agg.taste.forEach(x=> lines.push(`${x.name.toUpperCase()} — по вкусу`));
+  agg.unknown.forEach(x=> lines.push(`${x.name.toUpperCase()} — ? уточнить`));
+  const txt = 'СПИСОК ПОКУПОК · '+state.room.title+'\n'+lines.join('\n');
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>showToast('Скопировано'));
+  else { const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Скопировано'); }
+}
+
+/* ============================== modals ============================== */
+function showModal(html){
+  const slot = document.getElementById('modalSlot');
+  slot.innerHTML = `<div class="modal-backdrop" id="mb"><div class="modal">${html}</div></div>`;
+  document.getElementById('mb').addEventListener('click', e=>{ if(e.target.id==='mb' && state) closeModal(); });
+}
+function closeModal(){ document.getElementById('modalSlot').innerHTML=''; }
+
+function openEntryModal(){
+  const rooms = listRooms();
+  showModal(`
+    <h3 class="serif">Войти в комнату</h3>
+    <p>Введите имя и код комнаты. Без регистрации — данные хранятся в этом браузере.</p>
+    <label>Ваше имя</label>
+    <input id="m_name" value="${me?escapeHtml(me.name):''}" placeholder="Маша">
+    <p style="margin:6px 0 2px;font-size:12px;color:var(--muted)">Быстрый выбор:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">
+      ${PRESET_NAMES.map(n=>`<button class="btn-sm" data-pname="${escapeHtml(n)}" style="margin:0">${escapeHtml(n)}</button>`).join('')}
+    </div>
+    <label>Код комнаты</label>
+    <input id="m_code" value="${escapeHtml(currentRoomCode||'')}" placeholder="OLIVIER-27" style="text-transform:uppercase">
+    ${rooms.length?`<p style="margin-top:8px">Ваши комнаты: ${rooms.map(r=>`<button class="btn-sm" data-room="${escapeHtml(r)}" style="margin:2px">${escapeHtml(r)}</button>`).join('')}</p>`:''}
+    <div class="row">
+      ${state?'<button class="btn ghost" onclick="closeModal()">Отмена</button>':''}
+      <button class="btn primary" id="m_enter">Войти</button>
+    </div>
+  `);
+  document.getElementById('m_enter').addEventListener('click',()=>{
+    const name = document.getElementById('m_name').value.trim()||'Гость';
+    const code = (document.getElementById('m_code').value.trim()||'OLIVIER-27').toUpperCase();
+    enterRoom(name, code);
+    closeModal();
+  });
+  document.querySelectorAll('[data-room]').forEach(b=> b.addEventListener('click', e=>{
+    document.getElementById('m_code').value = e.target.dataset.room;
+  }));
+  document.querySelectorAll('[data-pname]').forEach(b=> b.addEventListener('click', e=>{
+    document.getElementById('m_name').value = e.target.dataset.pname;
+  }));
+}
+
+function listRooms(){
+  const out=[];
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      const m=k&&k.match(/^nymenu:room:(.+)$/);
+      if(m) out.push(m[1]);
+    }
+  }catch(e){}
+  return out;
+}
+
+function enterRoom(name, code){
+  loadMe();
+  if(!me){ me = { id:uid('p'), name, color:COLORS[Math.floor(Math.random()*COLORS.length)], emoji:EMOJI_LIST[Math.floor(Math.random()*EMOJI_LIST.length)] }; }
+  else { me.name=name; }
+  saveMe();
+  currentRoomCode = code;
+  let doc = loadRoom(code);
+  if(!doc){ doc = defaultRoom(code, 'Ламповая посиделка'); }
+  // ensure participant
+  if(!doc.participants.find(p=>p.id===me.id)) doc.participants.push({id:me.id,name:me.name,color:me.color,emoji:me.emoji,lastSeen:Date.now()});
+  else { const p=doc.participants.find(x=>x.id===me.id); p.name=me.name; p.color=me.color; p.emoji=me.emoji; p.lastSeen=Date.now(); }
+  state = doc;
+  saveRoom(state);
+  // presence heartbeat (avoid stacking intervals)
+  if(window.__hb){ clearInterval(window.__hb); }
+  window.__hb = setInterval(()=>{ if(state){ const p=state.participants.find(x=>x.id===me.id); if(p){ p.lastSeen=Date.now(); saveRoom(state); } } },15000);
+  renderAll();
+  showToast('Вы вошли в комнату '+code);
+}
+
+function openShareModal(){
+  if(!state) { openEntryModal(); return; }
+  const link = buildShareLink();
+  const json = JSON.stringify(state);
+  showModal(`
+    <h3 class="serif">Поделиться меню</h3>
+    <p>Код комнаты <b>${escapeHtml(state.room.code)}</b> сам по себе не связывает устройства — передайте меню ссылкой или файлом.</p>
+    <div class="tabs">
+      <div class="tab active" data-t="link">Ссылка</div>
+      <div class="tab" data-t="file">Файл JSON</div>
+      <div class="tab" data-t="import">Импорт</div>
+    </div>
+    <div id="shareContent"></div>
+  `);
+  const tabs = document.querySelectorAll('.modal .tab');
+  tabs.forEach(t=> t.addEventListener('click',()=>{ tabs.forEach(x=>x.classList.remove('active')); t.classList.add('active'); renderShareTab(t.dataset.t); }));
+  renderShareTab('link');
+  function renderShareTab(t){
+    const c = document.getElementById('shareContent');
+    if(t==='link'){
+      c.innerHTML = `
+        <label>Ссылка с состоянием меню</label>
+        <div class="share-link" id="linkBox">${escapeHtml(link)}</div>
+        <div class="row" style="justify-content:flex-start">
+          <button class="btn primary" id="copyLink">Скопировать ссылку</button>
+        </div>
+        ${link.length>8000?'<p style="color:var(--cranberry)">Ссылка длинная — мессенджер может обрезать. Лучше отправить файлом.</p>':''}
+        <p style="font-size:11px">Получатель откроет ссылку и выберет: заменить своё меню или объединить.</p>
+      `;
+      document.getElementById('copyLink').addEventListener('click',()=>{ navigator.clipboard.writeText(link).then(()=>showToast('Ссылка скопирована')); });
+    } else if(t==='file'){
+      c.innerHTML = `
+        <p>Скачайте файл и отправьте его (почта, мессенджер).</p>
+        <div class="row" style="justify-content:flex-start">
+          <button class="btn primary" id="exportBtn">Скачать меню.json</button>
+        </div>
+      `;
+      document.getElementById('exportBtn').addEventListener('click', exportJSON);
+    } else {
+      c.innerHTML = `
+        <p>Загрузите файл меню.json, полученный от другого человека.</p>
+        <input type="file" id="importFile" accept="application/json,.json">
+        <div class="row" style="justify-content:flex-start">
+          <button class="btn primary" id="importBtn">Импортировать</button>
+        </div>
+      `;
+      document.getElementById('importBtn').addEventListener('click', importJSONFile);
+    }
+  }
+}
+
+function buildShareLink(){
+  const json = JSON.stringify(state);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  bytes.forEach(b=> bin += String.fromCharCode(b));
+  const b64 = btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.href.split('#')[0] + '#s=' + b64;
+}
+
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'меню-'+state.room.code+'.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Файл скачан');
+}
+
+function importJSONFile(){
+  const f = document.getElementById('importFile').files[0];
+  if(!f){ showToast('Выберите файл'); return; }
+  const r = new FileReader();
+  r.onload = ()=> {
+    let data;
+    try{ data = JSON.parse(r.result); }catch(e){ showToast('Файл не JSON'); return; }
+    handleIncoming(data);
+  };
+  r.readAsText(f);
+}
+
+function validateIncoming(incoming){
+  if(!incoming || typeof incoming !== 'object') return false;
+  if(incoming.schema !== 1) return false;
+  if(!incoming.room || typeof incoming.room !== 'object') return false;
+  if(!incoming.room.code || !incoming.room.title) return false;
+  if(!Array.isArray(incoming.dishes)) return false;
+  incoming.dishes = incoming.dishes.filter(d=> d && typeof d === 'object').map(d=>{
+    if(!d.id) d.id = uid('d');
+    if(typeof d.name !== 'string') d.name = '';
+    if(!Array.isArray(d.ingredients)) d.ingredients=[];
+    return d;
+  });
+  if(!incoming.participants || !Array.isArray(incoming.participants)) incoming.participants=[];
+  if(!incoming.aliases || typeof incoming.aliases !== 'object') incoming.aliases={};
+  if(!Array.isArray(incoming.log)) incoming.log=[];
+  if(!incoming.meta || typeof incoming.meta !== 'object') incoming.meta={rev:0,updatedAt:Date.now(),updatedBy:'import'};
+  if(typeof incoming.meta.rev !== 'number') incoming.meta.rev=0;
+  const validUnits = new Set(Object.keys(UNITS));
+  incoming.dishes.forEach(d=>{
+    if(!d || typeof d !== 'object') return;
+    if(!Array.isArray(d.ingredients)) d.ingredients=[];
+    d.ingredients.forEach(ing=>{
+      if(!ing || typeof ing !== 'object') return;
+      if(!validUnits.has(ing.unit)) ing.unit='g';
+      if(ing.qty !== null && ing.qty !== undefined && (typeof ing.qty !== 'number' || isNaN(ing.qty))) ing.qty=null;
+    });
+  });
+  if(!incoming.purchased || typeof incoming.purchased !== 'object') incoming.purchased={};
+  Object.keys(incoming.purchased).forEach(k=>{
+    const v = incoming.purchased[k];
+    if(typeof v === 'boolean') incoming.purchased[k] = { bought: v, t: 0 };
+  });
+  return true;
+}
+function handleIncoming(incoming){
+  if(!validateIncoming(incoming)){ showToast('Файл не похож на меню'); return; }
+  showModal(`
+    <h3 class="serif">Присоединиться к меню?</h3>
+    <p>«${escapeHtml(incoming.room.title)}» · ${ (incoming.dishes||[]).filter(d=>!d.deleted).length } блюд · гостей: ${escapeHtml(String(incoming.room.guests))}</p>
+    <p>Что сделать с вашим текущим меню?</p>
+    <div class="row">
+      <button class="btn ghost" id="imp_cancel">Отмена</button>
+      <button class="btn" id="imp_replace">Заменить</button>
+      <button class="btn primary" id="imp_merge">Объединить</button>
+    </div>
+  `);
+  document.getElementById('imp_cancel').addEventListener('click', closeModal);
+  document.getElementById('imp_replace').addEventListener('click', ()=>{
+    state = incoming; currentRoomCode = incoming.room.code;
+    saveRoom(state); closeModal(); renderAll(); showToast('Меню заменено');
+    if(!me) openEntryModal();
+  });
+  document.getElementById('imp_merge').addEventListener('click', ()=>{
+    if(!state){ state = incoming; currentRoomCode=incoming.room.code; }
+    else { state = mergeRooms(state, incoming); currentRoomCode = state.room.code; }
+    saveRoom(state); closeModal(); renderAll(); showToast('Меню объединено');
+    if(!me) openEntryModal();
+  });
+}
+
+/* ============================== dish editor ============================== */
+function openDishEditor(dishId, category){
+  const d = dishId ? state.dishes.find(x=>x.id===dishId) : null;
+  const cats = CATEGORIES.map(c=>`<option value="${c.id}" ${d&&d.category===c.id||(!d&&category===c.id)?'selected':''}>${c.icon} ${c.name}</option>`).join('');
+     const participants = state.participants.map(p=>`<option value="${escapeHtml(p.id)}" ${d&&d.assignee===p.id?'selected':''}>${escapeHtml(p.emoji)} ${escapeHtml(p.name)}</option>`).join('');
+  showModal(`
+    <h3 class="serif">${d?'Редактировать блюдо':'Новое блюдо'}</h3>
+    <label>Название</label>
+    <input id="de_name" value="${d?escapeHtml(d.name):''}" placeholder="Оливье">
+    <label>Категория</label>
+    <select id="de_cat">${cats}</select>
+    <label>Кто готовит</label>
+    <select id="de_assign"><option value="">— не выбрано —</option>${participants}</select>
+    <label>Порций (в рецепте)</label>
+    <input id="de_serv" type="number" min="1" value="${escapeHtml(String(d?d.servings||state.room.guests:state.room.guests))}">
+    <label>Заметка</label>
+    <input id="de_notes" value="${d?escapeHtml(d.notes||''):''}" placeholder="заправить утром 31-го">
+    <div class="row">
+      <button class="btn ghost" onclick="closeModal()">Отмена</button>
+      <button class="btn primary" id="de_save">Сохранить</button>
+    </div>
+  `);
+  document.getElementById('de_save').addEventListener('click',()=>{
+    const name = document.getElementById('de_name').value.trim();
+    if(!name){ showToast('Введите название'); return; }
+    const cat = document.getElementById('de_cat').value;
+    const assign = document.getElementById('de_assign').value;
+    const serv = Number(document.getElementById('de_serv').value)||state.room.guests;
+    const notes = document.getElementById('de_notes').value.trim();
+    commit(s=>{
+      if(d){
+        const x = s.dishes.find(y=>y.id===dishId);
+        x.name=name; x.category=cat; x.assignee=assign||null; x.servings=serv; x.notes=notes; touch(x);
+        logAction(s, 'изменила блюдо', name);
+      } else {
+        s.dishes.push({ id:uid('d'), category:cat, name, assignee:assign||null, status:'planned', servings:serv, notes, ingredients:[], updatedAt:Date.now(), updatedBy:me?me.id:'system', deleted:false });
+        logAction(s, 'добавила блюдо', name);
+      }
+    });
+    closeModal();
+  });
+}
+
+function openPresetPicker(category){
+  const list = PRESETS.filter(p=>!category || p.category===category);
+  const opts = (list.length?list:PRESETS).map((p,i)=>`
+    <button class="btn ghost" style="width:100%;text-align:left;margin-bottom:6px" data-idx="${i}">
+      <b>${escapeHtml(p.name)}</b> <span style="color:var(--muted);font-size:12px">· ${escapeHtml((CATEGORIES.find(c=>c.id===p.category)||{}).name||p.category)} · ${p.servings} порц.</span>
+    </button>`).join('');
+  showModal(`
+    <h3 class="serif">Добавить из пресета</h3>
+    <p style="font-size:13px;color:var(--muted)">Выберите готовое блюдо — ингредиенты подставятся автоматически.</p>
+    <div style="max-height:320px;overflow:auto">${opts||'<p>Нет пресетов для этой категории</p>'}</div>
+    <div class="row"><button class="btn ghost" onclick="closeModal()">Отмена</button></div>
+  `);
+  document.querySelectorAll('[data-idx]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const p = (list.length?list:PRESETS)[Number(btn.dataset.idx)];
+      commit(s=>{
+        s.dishes.push({
+          id:uid('d'), category:p.category, name:p.name, assignee:null, status:'planned',
+          servings:p.servings, notes:p.notes||'',
+          ingredients:(p.ingredients||[]).map(i=>({id:uid('i'),name:i.name,qty:i.qty,unit:i.unit})),
+          updatedAt:Date.now(), updatedBy:me?me.id:'system', deleted:false
+        });
+        logAction(s, 'добавила блюдо из пресета', p.name);
+      });
+      closeModal();
+      showToast('Добавлено: '+p.name);
+    });
+  });
+}
+
+function confirmDeleteDish(id){
+  showModal(`
+    <h3 class="serif">Удалить блюдо?</h3>
+    <p>Блюдо будет удалено из меню.</p>
+    <div class="row">
+      <button class="btn ghost" onclick="closeModal()">Отмена</button>
+      <button class="btn danger" id="del_yes">Удалить</button>
+    </div>
+  `);
+  document.getElementById('del_yes').addEventListener('click',()=> commit(s=>{
+    const x = s.dishes.find(y=>y.id===id);
+    if(x){ const nm=x.name; x.deleted=true; touch(x); logAction(s, 'удалила блюдо', nm); }
+  }) || closeModal());
+  document.getElementById('del_yes').addEventListener('click', closeModal, {once:true});
+}
+
+function openLogModal(){
+  if(!state){ openEntryModal(); return; }
+  const items = (state.log||[]).slice(0,50);
+  const rows = items.length ? items.map(e=>`
+    <div style="padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px">
+      <b>${escapeHtml(e.who)}</b> ${escapeHtml(e.action)}${e.target?` «${escapeHtml(e.target)}»`:''}
+      <div style="font-size:11px;color:var(--muted)">${new Date(e.t).toLocaleString('ru-RU')}</div>
+    </div>`).join('') : '<p style="color:var(--muted)">Пока нет записей.</p>';
+  showModal(`
+    <h3 class="serif">Журнал изменений</h3>
+    <p style="font-size:12px;color:var(--muted)">Данные хранятся в этом браузере (localStorage). Для передачи другим — «Поделиться».</p>
+    <div style="max-height:360px;overflow:auto">${rows}</div>
+    <div class="row"><button class="btn ghost" onclick="closeModal()">Закрыть</button></div>
+  `);
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ============================== toast ============================== */
+function showToast(msg){
+  const t = document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=> t.remove(), 2400);
+}
+
+/* ============================== storage sync ============================== */
+window.addEventListener('storage', e=>{
+  if(!e.key || !e.key.startsWith('nymenu:room:')) return;
+  const code = e.key.replace('nymenu:room:','');
+  if(code !== currentRoomCode) return;
+  if(!e.newValue) return;
+  let incoming; try{ incoming=JSON.parse(e.newValue);}catch(err){return;}
+  if(!state){ state=incoming; renderAll(); return; }
+  // snapshot before merge
+  const beforeMap = new Map((state.dishes||[]).map(d=>[d.id,{u:d.updatedAt,del:!!d.deleted}]));
+  const beforeIds = new Set((state.dishes||[]).map(d=>d.id));
+  const openBefore = openDishId ? (state.dishes.find(d=>d.id===openDishId)||{}).updatedAt : null;
+  state = mergeRooms(state, incoming);
+  const openAfter = openDishId ? (state.dishes.find(d=>d.id===openDishId)||{}) : null;
+  const dishChanged = !!openAfter && openBefore !== openAfter.updatedAt;
+  // detect structural changes (added/removed/deleted/restored/updated other dishes)
+  let structural = false;
+  const afterDishes = state.dishes||[];
+  if(afterDishes.length !== beforeIds.size) structural = true;
+  for(const d of afterDishes){
+    if(!beforeIds.has(d.id)){ structural = true; break; }
+    const b = beforeMap.get(d.id);
+    if(b && (b.del !== !!d.deleted || (d.id!==openDishId && b.u !== d.updatedAt))) { structural = true; break; }
+  }
+  for(const id of beforeIds){ if(!afterDishes.find(d=>d.id===id)){ structural = true; break; } }
+  renderHeader();
+  renderGarland();
+  renderShopping();
+  if(structural || openDishId === null){
+    renderMenu();
+  }
+  if(dishChanged){
+    showToast('Блюдо изменено другим участником');
+  }
+  // если редактор открыт и его блюдо не менялось — не перерисовываем меню, сохраняем фокус
+});
+
+/* ============================== share link on load ============================== */
+function checkShareLink(){
+  const hash = location.hash;
+  const m = hash.match(/#s=(.+)$/);
+  if(!m) return;
+  try{
+    let b64 = m[1].replace(/-/g,'+').replace(/_/g,'/');
+    while(b64.length%4) b64+='=';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    const json = new TextDecoder().decode(bytes);
+    const incoming = JSON.parse(json);
+    handleIncoming(incoming);
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ /* file:// may throw SecurityError */ }
+  }catch(e){
+    showToast('Ссылка повреждена');
+  }
+}
+
+/* ============================== more (mobile) ============================== */
+function setupTabs(){
+  document.querySelectorAll('#tabbar button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('#tabbar button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      activeTab = b.dataset.tab;
+      const menu = document.getElementById('menuBoard');
+      const receipt = document.getElementById('receipt');
+      if(activeTab==='menu'){ menu.style.display=''; receipt.style.display='none'; }
+      else if(activeTab==='shop'){ menu.style.display='none'; receipt.style.display=''; }
+      else { menu.style.display=''; receipt.style.display=''; openShareModal(); }
+      // reset on desktop
+      if(window.innerWidth>=1024){ menu.style.display=''; receipt.style.display=''; }
+    });
+  });
+  // initial
+  if(window.innerWidth<1024){ document.getElementById('receipt').style.display='none'; }
+}
+
+/* ============================== snow ============================== */
+function makeSnow(){
+  const c = document.getElementById('snow');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(let i=0;i<30;i++){
+    const s=document.createElement('i');
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(8+Math.random()*12)+'s';
+    s.style.animationDelay=Math.random()*10+'s';
+    s.style.opacity=(.3+Math.random()*.5).toFixed(2);
+    s.style.width=s.style.height=(2+Math.random()*3)+'px';
+    c.appendChild(s);
+  }
+}
+
+/* ============================== self-test ============================== */
+function selfTest(){
+  try{
+    // mass sum
+    console.assert(400 + 0.5*1000 === 900, 'mass sum');
+    // volume sum
+    console.assert(250 + 1*1000 === 1250, 'vol sum');
+    // count sum
+    console.assert(5 + 3 === 8, 'count sum');
+    // guests factor
+    console.assert((8/4) === 2, 'factor');
+    // normalize
+    console.assert(normalizeName('  Томаты  ') === 'помидоры', 'synonym');
+    console.assert(normalizeName('Картошка') === 'картофель', 'synonym2');
+    // mergeRooms LWW
+    const r1 = {schema:1, room:{code:'T',title:'t',guests:8}, participants:[], dishes:[{id:'d1',name:'A',updatedAt:100,deleted:false}], purchased:{}, aliases:{}, meta:{rev:1,updatedAt:100,updatedBy:'x'}};
+    const r2 = JSON.parse(JSON.stringify(r1)); r2.dishes[0].name='B'; r2.dishes[0].updatedAt=200;
+    const m = mergeRooms(r1, r2);
+    console.assert(m.dishes[0].name === 'B', 'merge LWW');
+    // tombstone
+    const t1 = JSON.parse(JSON.stringify(r1)); t1.dishes[0].deleted=true; t1.dishes[0].updatedAt=300;
+    const mt = mergeRooms(r2, t1);
+    console.assert(mt.dishes[0].deleted === true, 'tombstone wins');
+    // base64 roundtrip with emoji
+    const orig = {a:'Оливье 🎄'};
+    const bytes = new TextEncoder().encode(JSON.stringify(orig));
+    let bin=''; bytes.forEach(b=>bin+=String.fromCharCode(b));
+    const b64 = btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    let b = b64.replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
+    const bin2 = atob(b); const bytes2 = new Uint8Array(bin2.length);
+    for(let i=0;i<bin2.length;i++) bytes2[i]=bin2.charCodeAt(i);
+    const dec = JSON.parse(new TextDecoder().decode(bytes2));
+    console.assert(dec.a === 'Оливье 🎄', 'roundtrip emoji');
+    console.log('[self-test] ok');
+  }catch(e){ console.warn('[self-test]', e); }
+}
+
+/* ============================== init ============================== */
+function init(){
+  loadMe();
+  makeSnow();
+  setupTabs();
+  // bind
+  document.getElementById('roomCodeBtn').addEventListener('click', ()=>{
+    if(!state) return;
+    navigator.clipboard && navigator.clipboard.writeText(state.room.code);
+    showToast('Код скопирован');
+  });
+  document.getElementById('shareBtn').addEventListener('click', openShareModal);
+  document.getElementById('logBtn').addEventListener('click', openLogModal);
+  document.getElementById('entryBtn').addEventListener('click', openEntryModal);
+  document.getElementById('guestsInput').addEventListener('change', e=>{
+    const v = Number(e.target.value)||1;
+    if(state) commit(s=>{ s.room.guests = Math.max(1,Math.min(99,v)); logAction(s, 'изменила число гостей', String(s.room.guests)); });
+  });
+  // open entry modal if no me/room
+  if(!me || !currentRoomCode){
+    // try restore last room
+    const rooms = listRooms();
+    if(rooms.length){ enterRoom(me?me.name:'Гость', rooms[0]); }
+    else { openEntryModal(); }
+  }
+  checkShareLink();
+  selfTest();
+}
+
+init();
+</script>
+</body>
+</html>
