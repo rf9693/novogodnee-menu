@@ -367,7 +367,7 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
       <span class="sub">семейный стол</span>
     </div>
     <div class="room-chip">
-      <span>Комната</span>
+      <span>Стол</span>
       <button id="roomCodeBtn" title="Название, гости и участники">—</button>
     </div>
     <nav class="views" id="views" aria-label="Разделы">
@@ -377,7 +377,7 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
     <div class="avatars" id="avatars"></div>
     <button class="btn primary" id="shareBtn">Поделиться</button>
     <button class="btn" id="logBtn">Журнал</button><!-- восстановлено 2026-12-14 -->
-    <button class="btn" id="entryBtn">Войти</button>
+    <button class="btn" id="entryBtn">Моё имя</button>
   </div>
   <div class="garland" id="garland"></div>
 </header>
@@ -499,6 +499,7 @@ const PRESETS = (window.NY_PRESETS && window.NY_PRESETS.length) ? window.NY_PRES
 /* ============================== state ============================== */
 let state = null;        // current room doc
 let me = null;           // {id,name,color,emoji}
+const TABLE_CODE = 'OLIVIER-27'; // стол один на всех, код никто не вводит
 let currentRoomCode = null;
 let openDishId = null;
 let activeTab = 'menu';
@@ -904,7 +905,7 @@ function renderAll(){
 
 function renderHeader(){
   if(!state) return;
-  document.getElementById('roomCodeBtn').textContent = state.room.code;
+  document.getElementById('roomCodeBtn').textContent = state.room.title || 'Наш стол';
   // avatars
   const av = document.getElementById('avatars');
   av.innerHTML='';
@@ -1238,33 +1239,25 @@ function showModal(html){
 function closeModal(){ document.getElementById('modalSlot').innerHTML=''; }
 
 function openEntryModal(){
-  const rooms = listRooms();
   showModal(`
-    <h3 class="serif">Войти в комнату</h3>
-    <p>${CLOUD.db ? 'Введите имя. Код — это название общего стола: оставьте <b>OLIVIER-27</b>, чтобы сесть за общий стол, или введите код, который дали друзья.' : 'Введите имя и код комнаты. Без регистрации — данные хранятся в этом браузере.'}</p>
+    <h3 class="serif">Как вас зовут?</h3>
+    <p>Имя нужно, чтобы все видели, кто что добавил. Без регистрации.</p>
     <label>Ваше имя</label>
     <input id="m_name" value="${me?escapeHtml(me.name):''}" placeholder="Маша">
     <p style="margin:6px 0 2px;font-size:12px;color:var(--muted)">Быстрый выбор:</p>
     <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">
       ${PRESET_NAMES.map(n=>`<button class="btn-sm" data-pname="${escapeHtml(n)}" style="margin:0">${escapeHtml(n)}</button>`).join('')}
     </div>
-    <label>Код комнаты</label>
-    <input id="m_code" value="${escapeHtml(currentRoomCode||'')}" placeholder="OLIVIER-27" style="text-transform:uppercase">
-    ${rooms.length?`<p style="margin-top:8px">Ваши комнаты: ${rooms.map(r=>`<button class="btn-sm" data-room="${escapeHtml(r)}" style="margin:2px">${escapeHtml(r)}</button>`).join('')}</p>`:''}
     <div class="row">
       ${state?'<button class="btn ghost" onclick="closeModal()">Отмена</button>':''}
-      <button class="btn primary" id="m_enter">Войти</button>
+      <button class="btn primary" id="m_enter">За стол</button>
     </div>
   `);
   document.getElementById('m_enter').addEventListener('click',()=>{
     const name = document.getElementById('m_name').value.trim()||'Гость';
-    const code = (document.getElementById('m_code').value.trim()||'OLIVIER-27').toUpperCase();
-    enterRoom(name, code);
+    enterRoom(name, TABLE_CODE);
     closeModal();
   });
-  document.querySelectorAll('[data-room]').forEach(b=> b.addEventListener('click', e=>{
-    document.getElementById('m_code').value = e.target.dataset.room;
-  }));
   document.querySelectorAll('[data-pname]').forEach(b=> b.addEventListener('click', e=>{
     document.getElementById('m_name').value = e.target.dataset.pname;
   }));
@@ -1287,6 +1280,7 @@ function enterRoom(name, code){
   if(!me){ me = { id:uid('p'), name, color:COLORS[Math.floor(Math.random()*COLORS.length)], emoji:EMOJI_LIST[Math.floor(Math.random()*EMOJI_LIST.length)], updatedAt:Date.now() }; }
   else if(me.name!==name){ me.name=name; me.updatedAt=Date.now(); }
   saveMe();
+  code = TABLE_CODE;
   currentRoomCode = code;
   let doc = loadRoom(code);
   if(!doc){ doc = defaultRoom(code, 'Ламповая посиделка'); }
@@ -1307,7 +1301,7 @@ function enterRoom(name, code){
   if(window.__hb){ clearInterval(window.__hb); }
   window.__hb = setInterval(()=>{ if(state){ const p=state.participants.find(x=>x.id===me.id); if(p){ p.lastSeen=Date.now(); saveRoom(state); } } },15000);
   renderAll();
-  showToast('Вы вошли в комнату '+code);
+  showToast('Привет, '+me.name+'! Вы за общим столом');
 }
 
 function openShareModal(){
@@ -1317,8 +1311,8 @@ function openShareModal(){
   showModal(`
     <h3 class="serif">Поделиться меню</h3>
     ${CLOUD.db
-      ? `<p><b>Стол уже общий.</b> Меню хранится на сервере: все, кому открыт этот сайт, видят его и могут править. Отправьте друзьям ссылку на эту страницу и попросите войти с кодом <b>${escapeHtml(state.room.code)}</b>.</p>`
-      : `<p>Код комнаты <b>${escapeHtml(state.room.code)}</b> сам по себе не связывает устройства — передайте меню ссылкой или файлом.</p>`}
+      ? `<p><b>Стол уже общий.</b> Меню хранится на сервере: все, кому открыт этот сайт, видят его и могут править. Просто отправьте друзьям ссылку на эту страницу.</p>`
+      : `<p>Общая база ещё не подключена — передайте меню ссылкой или файлом.</p>`}
     <div class="tabs">
       <div class="tab active" data-t="link">Ссылка</div>
       <div class="tab" data-t="file">Файл JSON</div>
@@ -1443,12 +1437,12 @@ function handleIncoming(incoming){
   `);
   document.getElementById('imp_cancel').addEventListener('click', closeModal);
   document.getElementById('imp_replace').addEventListener('click', ()=>{
-    state = incoming; currentRoomCode = incoming.room.code;
+    incoming.room = Object.assign({}, incoming.room, { code:TABLE_CODE }); state = incoming; currentRoomCode = TABLE_CODE;
     saveRoom(state); cloudJoin(currentRoomCode); closeModal(); renderAll(); showToast('Меню заменено');
     if(!me) openEntryModal();
   });
   document.getElementById('imp_merge').addEventListener('click', ()=>{
-    if(!state){ state = incoming; currentRoomCode=incoming.room.code; }
+    if(!state){ incoming.room = Object.assign({}, incoming.room, { code:TABLE_CODE }); state = incoming; currentRoomCode=TABLE_CODE; }
     else { state = mergeRooms(state, incoming); currentRoomCode = state.room.code; }
     syncMe(); saveRoom(state); closeModal(); renderAll(); showToast('Меню объединено');
     if(!me) openEntryModal();
@@ -1626,7 +1620,7 @@ function openRoomModal(){
   const people = state.participants.filter(p=>!p.deleted);
   showModal(`
     <h3 class="serif">Наш стол</h3>
-    <p style="font-size:12px;color:var(--muted)">Это может менять любой участник. Код комнаты: <b>${escapeHtml(r.code)}</b> <button class="btn-sm" id="rm_copy" style="margin:0 0 0 4px">скопировать</button></p>
+    <p style="font-size:12px;color:var(--muted)">Это может менять любой участник.</p>
     <label>Название</label>
     <input id="rm_title" value="${escapeHtml(r.title||'')}" maxlength="60">
     <label>Гостей за столом</label>
@@ -1644,7 +1638,6 @@ function openRoomModal(){
     </div>
   `);
   const removed = new Set();
-  document.getElementById('rm_copy').addEventListener('click', ()=>{ navigator.clipboard && navigator.clipboard.writeText(r.code); showToast('Код скопирован'); });
   document.querySelectorAll('[data-pdel]').forEach(b=> b.addEventListener('click', ()=>{ removed.add(b.dataset.pdel); b.closest('.rm-p').remove(); }));
   const addNew = ()=>{
     const inp = document.getElementById('rm_newp'); const v = inp.value.trim(); if(!v) return;
@@ -2065,9 +2058,8 @@ function init(){
   // open entry modal if no me/room
   if(!me || !currentRoomCode){
     // try restore last room
-    const rooms = listRooms();
-    if(rooms.length){ enterRoom(me?me.name:'Гость', rooms[0]); }
-    else { openEntryModal(); }
+    enterRoom(me?me.name:'Гость', TABLE_CODE);
+    if(!me || me.name==='Гость') openEntryModal();
   }
   checkShareLink();
   selfTest();
