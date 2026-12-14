@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Общий стол: читать и править может любой, у кого есть ссылка на сайт.
+    // Удалять документы нельзя никому — блюда только помечаются удалёнными, поэтому ничего не пропадает.
+    match /rooms/{room}/{part}/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['v'])
+                            && request.resource.data.v is string
+                            && request.resource.data.v.size() < 400000;
+      allow delete: if false;
+    }
+  }
+}

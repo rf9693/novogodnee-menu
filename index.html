@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Новогоднее меню · OLIVIER</title>
+<meta name="claude:search" content="новогоднее меню, список покупок, цены Минск Евроопт, рецепты на Новый год, 3D-стол, развлечения">
 <style>
 :root{
   --pine:#0F2B23;
@@ -63,11 +64,13 @@ header.top{
 }
 .room-chip button{background:none;border:none;color:var(--champagne);padding:0;font-weight:600;letter-spacing:1px}
 .room-chip button:hover{text-decoration:underline}
-.avatars{display:flex;gap:4px;margin-left:auto}
+.avatars{display:flex;gap:0;margin-left:auto;cursor:pointer}
+.avatars .av.more{background:rgba(247,239,221,.15);color:var(--paper);font:600 11px system-ui}
+@media (max-width:1360px){.brand .sub{display:none}}
 .avatars .av{
   width:30px;height:30px;border-radius:50%;
   display:grid;place-items:center;font-size:14px;
-  border:2px solid var(--pine);margin-left:-6px;
+  border:2px solid var(--pine);margin-left:-8px;
   box-shadow:0 0 0 1px rgba(247,239,221,.25);
 }
 .avatars .av:first-child{margin-left:0}
@@ -101,8 +104,8 @@ header.top{
 .bulb span{font-size:10px;letter-spacing:.5px}
 
 /* ---- layout ---- */
-main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-template-columns:1fr 380px;gap:28px;position:relative;z-index:1}
-@media (max-width:1023px){main{grid-template-columns:1fr;padding-bottom:90px}}
+main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;position:relative;z-index:1}
+@media (max-width:1023px){main{grid-template-columns:minmax(0,1fr);padding-bottom:90px}}
 
 /* menu board */
 .menu-board{background:var(--paper);color:var(--ink);border-radius:6px;padding:32px 34px;box-shadow:var(--shadow);position:relative}
@@ -113,14 +116,6 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 }
 .menu-board h2{margin:0 0 6px;font-size:34px;letter-spacing:-.5px}
 .menu-board .intro{font-size:13px;color:var(--muted);margin-bottom:24px}
-.table-wrap{position:relative;margin:0 0 28px;padding:18px;background:linear-gradient(180deg,#EFE3C7,#E6D6B0);border-radius:14px;box-shadow:inset 0 2px 6px rgba(0,0,0,.12);min-height:220px;overflow:hidden}
-.table-oval{position:relative;margin:0 auto;width:86%;aspect-ratio:16/9;border-radius:50%;background:radial-gradient(ellipse at center,#F7EFDD 0%,#EAD9B2 60%,#D9B45B 100%);box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 0 40px rgba(217,180,91,.3);border:3px solid #C9A65C}
-.table-plate{position:absolute;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#E8E0CC);box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 4px rgba(0,0,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;font-size:10px;line-height:1.1;cursor:pointer;transition:transform .2s}
-.table-plate:hover{transform:scale(1.08)}
-.table-plate .picon{font-size:20px;margin-bottom:2px}
-.table-plate .pname{font-weight:700;color:#1E332C;max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.table-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#5C4A2A;font-family:'Cormorant Garamond',serif;font-size:18px;opacity:.6;pointer-events:none}
-.table-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#5C4A2A;font-size:13px;opacity:.7}
 .cat-section{margin-bottom:28px;scroll-margin-top:90px}
 .cat-head{
   display:flex;align-items:center;gap:12px;
@@ -139,7 +134,7 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
   background:var(--cat-color,var(--mandarin));
 }
 .dish .row{display:flex;align-items:flex-start;gap:10px}
-.dish .name{font-family:Georgia,serif;font-size:18px;margin:0;flex:1}
+.dish .name{font-family:Georgia,serif;font-size:18px;margin:0;flex:1;min-width:0;overflow-wrap:break-word;hyphens:auto}
 .dish .meta{font-size:12px;color:var(--muted);margin-top:2px}
 .dish .status{
   font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);
@@ -155,10 +150,18 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 .ing-row{display:grid;grid-template-columns:1fr 80px 90px 28px;gap:6px;align-items:center;margin-bottom:6px}
 .ing-row input,.ing-row select{
   padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:13px;
+  min-width:0;width:100%;box-sizing:border-box;
 }
 .ing-row input:focus,.ing-row select:focus{outline:2px solid var(--mandarin);outline-offset:-1px}
 .ing-row .del{background:none;border:none;color:var(--muted);font-size:16px;padding:0;cursor:pointer}
 .ing-row .del:hover{color:var(--cranberry)}
+/* телефон: название блюда на всю ширину, статус под ним; строка ингредиента — название сверху, количество и единица под ним */
+@media (max-width:560px){
+  .dish .row{flex-wrap:wrap;gap:6px 10px}
+  .dish .name{flex:1 1 100%;font-size:17px;line-height:1.25}
+  .ing-row{grid-template-columns:1fr 1fr 28px;row-gap:4px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+  .ing-row > :first-child{grid-column:1 / -1}
+}
 .add-ing{font-size:12px;padding:6px 10px;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:6px;cursor:pointer;margin-top:4px}
 .add-ing:hover{color:var(--ink);border-color:var(--ink)}
 .empty-cat{font-size:13px;color:var(--muted);font-style:italic;padding:8px 0}
@@ -185,7 +188,11 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 .receipt .conflict{color:var(--cranberry);font-size:11px;margin:2px 0 6px}
 .receipt .section{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .receipt .section:first-of-type{border-top:none;margin-top:0;padding-top:0}
-.receipt .section-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px}
+.receipt .section-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.receipt .section-title .ico{font-size:14px;letter-spacing:0}
+.receipt .section-title .cnt{margin-left:auto;letter-spacing:0}
+.receipt .section.done .section-title{color:#2F5A2F}
+.receipt .section.done .section-title .cnt::after{content:" ✓"}
 .receipt .total{
   margin-top:12px;padding-top:10px;border-top:2px solid var(--ink);
   display:flex;justify-content:space-between;font-weight:700;font-size:14px;
@@ -198,16 +205,6 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 .receipt.allbought .stamp{display:block}
 .receipt .actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 .receipt .btn-sm{font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
-.price-btn{background:none;border:0;padding:0;font:inherit;font-size:11px;color:var(--cranberry);white-space:nowrap;cursor:pointer;border-bottom:1px dotted currentColor}
-.price-btn:hover{color:var(--mandarin)}
-.price-scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
-.price-group{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:8px 0 4px}
-.price-row{display:grid;grid-template-columns:1fr 88px auto;gap:8px;align-items:center;padding:3px 0;border-bottom:1px dotted var(--line)}
-.price-row-name{font-size:13px;color:var(--ink)}
-.modal .price-input{width:88px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:13px;text-align:right}
-.modal .price-input:focus{outline:2px solid var(--mandarin);outline-offset:-1px}
-.price-unit{font-size:11px;color:var(--muted);white-space:nowrap}
-.modal .price-search{margin-bottom:8px}
 .receipt .btn-sm:hover{background:var(--paper-2)}
 .receipt .guests{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px}
 .receipt .guests input{width:50px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:12px}
@@ -216,7 +213,53 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
   background:linear-gradient(135deg,#fff 25%,transparent 25%) -10px 0/20px 20px,
              linear-gradient(225deg,#fff 25%,transparent 25%) -10px 0/20px 20px;
 }
+.cloud-pill{display:inline-flex;align-items:center;margin-left:8px;padding:3px 9px;border-radius:999px;font-size:12px;line-height:1.3;background:rgba(247,239,221,.12);color:#F7EFDD;border:1px solid rgba(247,239,221,.25);white-space:nowrap;cursor:help}
+.cloud-pill[data-st="ro"],.cloud-pill[data-st="full"],.cloud-pill[data-st="slow"]{background:rgba(198,64,60,.25);border-color:rgba(198,64,60,.6)}
+@media (max-width:560px){ .cloud-pill{font-size:11px;padding:2px 7px;margin-left:4px} }
 .receipt .from{font-size:10px;color:var(--muted);margin-top:4px}
+.receipt .price{font-size:11px;line-height:1.2;font-family:inherit;color:var(--muted);background:none;border:0;border-bottom:1px dotted var(--line);padding:0 1px;cursor:pointer;white-space:nowrap}
+.receipt .price:hover{color:var(--ink)}
+.receipt .price.user{color:#2F5A2F;font-weight:600}
+.receipt .price.none{color:var(--cranberry)}
+.receipt .section-title .ssum{margin-left:8px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--ink)}
+.receipt .money{margin-top:10px;padding:10px 12px;background:var(--paper-2);border-radius:6px;font-size:13px}
+.receipt .money .m-row{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.receipt .money .m-row b{font-size:15px}
+.receipt .money .m-miss{color:var(--cranberry);font-size:11px;margin-top:4px}
+.receipt .money .m-src{color:var(--muted);font-size:10px;margin-top:6px;line-height:1.35}
+.price-src{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.45}
+.price-src .ps-h{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:4px}
+.price-src a{color:#9A3D12}
+.catalog-cta{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--mandarin);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;text-align:left;font-family:inherit}
+.catalog-cta:hover{background:var(--paper-2)}
+.catalog-cta .cc-ico{font-size:26px}
+.catalog-cta b{display:block;font-family:Georgia,serif;font-size:17px}
+.catalog-cta small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.catalog-cta .cc-go{margin-left:auto;color:#9A3D12;font-weight:600;font-size:13px;white-space:nowrap}
+.modal.wide{width:min(1040px,100%);padding:22px}
+.pc-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.pc-head p{margin-bottom:10px}
+.pc-x{flex:none;padding:4px 10px}
+#pc_q{margin-bottom:10px}
+.pc-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pc-chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-family:inherit;cursor:pointer}
+.pc-chips button.on{background:var(--pine);border-color:var(--pine);color:var(--paper)}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pc-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--cat-color,var(--mandarin));border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pc-card.set{--cat-color:var(--pine)}
+.pc-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+.pc-price{font-weight:700;color:var(--ink);font-size:13px;white-space:nowrap}
+.pc-card h4{margin:0;font-family:Georgia,serif;font-size:18px;line-height:1.2;overflow-wrap:break-word}
+.pc-meta{font-size:12px;color:var(--muted)}
+.pc-notes{font-size:12px;font-style:italic;color:var(--ink)}
+.pc-card details{font-size:12px}
+.pc-card summary{cursor:pointer;color:#9A3D12}
+.pc-ings{list-style:none;margin:6px 0 0;padding:0;font-size:12px}
+.pc-ings li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dotted var(--line)}
+.pc-card .pc-add{margin-top:auto;width:100%}
+.pc-card .pc-add[disabled]{opacity:.5;cursor:default}
+.pc-empty{grid-column:1/-1;color:var(--muted)}
+@media (max-width:560px){.modal.wide{padding:16px}.pc-grid{grid-template-columns:1fr}.catalog-cta .cc-go{display:none}}
 
 /* modals */
 .modal-backdrop{
@@ -235,6 +278,13 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
   width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;
   background:#fff;color:var(--ink);font-size:14px;
 }
+/* кнопки в окнах: тёмный текст на «бумаге» (раньше текст сливался с фоном) */
+.modal .btn{color:var(--ink);border-color:var(--line);background:#fff}
+.modal .btn:hover{background:var(--paper-2)}
+.modal .btn.ghost{background:transparent}
+.modal .btn.ghost:hover{background:#fff}
+.modal .btn.primary{background:var(--mandarin);border-color:var(--mandarin);color:#fff}
+.modal .btn.danger{color:var(--cranberry);border-color:var(--cranberry);background:#fff}
 .modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .modal .code-display{
   font-family:ui-monospace,monospace;font-size:18px;letter-spacing:2px;
@@ -272,8 +322,40 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 .kbd{font-family:ui-monospace,monospace;font-size:11px;background:rgba(247,239,221,.12);padding:1px 5px;border-radius:4px}
 .banner{background:rgba(198,64,60,.15);border:1px solid var(--cranberry);color:var(--paper);padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:12px}
 .pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:999px;background:var(--paper-2);color:var(--muted);margin-left:6px}
+/* «стол»: стили оригинала потеряны, это минимальное восстановление 2026-12-14 */
+.table-wrap{margin:0 0 24px}
+.table-oval{position:relative;height:240px;border-radius:50%;background:radial-gradient(ellipse at center,#fff 0%,var(--paper-2) 70%);border:2px solid var(--line)}
+.table-plate{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:6px;border-radius:50%;background:#fff;border:1px solid var(--line);cursor:pointer;font-size:11px;text-align:center}
+.table-plate .picon{font-size:18px}
+.table-plate .pname{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Georgia,serif;font-style:italic;color:var(--muted)}
+.table-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px}
 .assignee-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+
+/* ---- живой 3D-стол (table3d.js) ---- */
+.t3d{position:relative;height:clamp(340px,52vw,500px);margin:0 -10px 26px;border-radius:10px;overflow:hidden;background:#0b2019;box-shadow:0 18px 40px -22px rgba(15,43,35,.7),inset 0 0 0 1px rgba(217,180,91,.25);isolation:isolate}
+.t3d-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.t3d-canvas:active{cursor:grabbing}
+.t3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.t3d-label{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;
+  font:600 11px/1.2 system-ui,sans-serif;color:var(--paper);background:rgba(11,32,25,.78);border:1px solid var(--c,#F2762E);
+  border-left-width:3px;padding:3px 7px;border-radius:4px;transition:opacity .25s,background .15s;backdrop-filter:blur(3px)}
+.t3d-label.hot,.t3d-label:hover{background:var(--c,#F2762E);color:#fff}
+.t3d-label.done{border-style:solid;opacity:.92}
+.receipt .pill.more{background:#FBE3D3;color:#9A3D12;border-color:#F2B48C}
+.t3d-label.dot{width:12px;height:12px;min-width:0;padding:0;border:2px solid rgba(247,239,221,.85);border-radius:50%;background:var(--c,#F2762E);font-size:0;color:transparent;box-shadow:0 0 0 3px rgba(11,32,25,.45);overflow:visible}
+.t3d-label.dot::before{content:"";position:absolute;inset:-10px}
+.t3d-compact .t3d-label:not(.dot){max-width:96px}
+.t3d-empty{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);color:var(--paper);font-family:Georgia,serif;font-style:italic;font-size:17px;text-align:center;background:rgba(11,32,25,.6);padding:10px 16px;border-radius:8px;pointer-events:none}
+.t3d-caption{position:absolute;left:14px;bottom:12px;color:var(--champagne);font:italic 15px Georgia,serif;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.t3d-hint{position:absolute;right:14px;bottom:12px;color:rgba(247,239,221,.55);font-size:11px;pointer-events:none}
+.t3d-bar{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.t3d-bar button{background:rgba(11,32,25,.7);color:var(--paper);border:1px solid rgba(247,239,221,.25);border-radius:999px;padding:5px 11px;font-size:12px;backdrop-filter:blur(4px)}
+.t3d-bar button:hover{background:rgba(247,239,221,.15)}
+.t3d-bar button.on{background:var(--mandarin);border-color:var(--mandarin)}
+@media (max-width:700px){.t3d{margin:0 -6px 20px;height:360px}.t3d-hint{display:none}.t3d-label{font-size:10px;max-width:110px;padding:2px 5px}}
 </style>
+<link rel="stylesheet" href="fun.css">
 </head>
 <body>
 <div class="snow" id="snow"></div>
@@ -282,15 +364,19 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
   <div class="header-row">
     <div class="brand">
       <h1 class="serif">Новогоднее меню</h1>
-      <span class="sub">ламповая посиделка</span>
+      <span class="sub">семейный стол</span>
     </div>
     <div class="room-chip">
       <span>Комната</span>
-      <button id="roomCodeBtn" title="Нажмите, чтобы скопировать">—</button>
+      <button id="roomCodeBtn" title="Название, гости и участники">—</button>
     </div>
+    <nav class="views" id="views" aria-label="Разделы">
+      <button type="button" data-view="table" class="on">🍽 Стол и покупки</button>
+      <button type="button" data-view="fun">🎉 Развлечения</button>
+    </nav>
     <div class="avatars" id="avatars"></div>
     <button class="btn primary" id="shareBtn">Поделиться</button>
-    <button class="btn" id="logBtn">Журнал</button>
+    <button class="btn" id="logBtn">Журнал</button><!-- восстановлено 2026-12-14 -->
     <button class="btn" id="entryBtn">Войти</button>
   </div>
   <div class="garland" id="garland"></div>
@@ -299,9 +385,10 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 <main>
   <section class="menu-board" id="menuBoard">
     <h2 class="serif">Меню</h2>
-    <p class="intro">Собираем стол вместе: добавляйте блюда, расписывайте ингредиенты с граммовками. Всё сохраняется в этом браузере; чтобы передать другому человеку — «Поделиться».</p>
+    <p class="intro" id="introText">Собираем стол вместе: добавляйте блюда, расписывайте ингредиенты с граммовками. Всё сохраняется в этом браузере; чтобы передать другому человеку — «Поделиться».</p>
+    <button type="button" class="catalog-cta" id="catalogBtn"><span class="cc-ico">📖</span><span><b>Каталог новогодних блюд</b><small id="catalogSub">Рецепты с составом, готовые наборы и цены Евроопта</small></span><span class="cc-go">Открыть →</span></button>
     <div id="bannerSlot"></div>
-    <div id="tableSlot"></div>
+    <div id="tableSlot"></div><!-- восстановлено 2026-12-14 -->
     <div id="menuSections"></div>
   </section>
 
@@ -318,16 +405,27 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
   </aside>
 </main>
 
+<div id="funView" aria-label="Развлечения"></div>
+
 <nav class="tabbar" id="tabbar">
   <button data-tab="menu" class="active">🍽 Меню</button>
   <button data-tab="shop">🧾 Покупки</button>
+  <button data-tab="fun">🎉 Развлечения</button>
   <button data-tab="more">⋯ Ещё</button>
 </nav>
 
 <!-- modals injected here -->
 <div id="modalSlot"></div>
 
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="table3d.js"></script>
+<script src="prices.js"></script>
+<script src="presets.js"></script>
+<script src="firebase-config.js"></script>
+<script src="fun.js"></script>
 <script>
+
 /* ============================== constants ============================== */
 const CATEGORIES = [
   { id:'appetizers', name:'Закуски', icon:'🥂', color:'#C6403C' },
@@ -345,74 +443,50 @@ const UNITS = {
   taste:{ family:'taste',  k:1,    label:'по вкусу' },
 };
 const UNIT_ORDER = ['g','kg','ml','l','pcs','taste'];
-/* Ключи — уже нормализованные (строчные, без ё). */
 const SYNONYMS = {
-  'томаты':'помидоры','томат':'помидоры','помидор':'помидоры','помидоры черри':'помидоры',
-  'зеленый горошек':'горошек','горошек зеленый':'горошек','горошек консервированный':'горошек','горох':'горошек',
-  'кукуруза консервированная':'кукуруза','кукуруза сладкая':'кукуруза','кукуруза в зернах':'кукуруза',
+  'томаты':'помидоры','томат':'помидоры','помидор':'помидоры',
+  'зелёный горошек':'горошек','горошек консервированный':'горошек',
   'картошка':'картофель','картофелина':'картофель',
-  'яйцо':'яйца','яйца куриные':'яйца','перепелиное яйцо':'перепелиные яйца',
-  'лук репчатый':'лук','лук репка':'лук','лук красный':'лук',
-  'майонез провансаль':'майонез','сметана 20%':'сметана','сметана 15%':'сметана','сметана 25%':'сметана',
-  'перец черный':'перец черный молотый','перец молотый':'перец черный молотый',
-  'колбаса докторская':'колбаса вареная','докторская колбаса':'колбаса вареная','колбаса молочная':'колбаса вареная',
-  'сервелат':'колбаса сервелат','салями':'колбаса сервелат','колбаса полукопченая':'колбаса сервелат','колбаса копченая':'колбаса сервелат',
-  'сосиски молочные':'сосиски','сосиска':'сосиски','сарделька':'сардельки',
-  'сыр':'сыр твердый','сыр российский':'сыр твердый','сыр гауда':'сыр полутвердый','гауда':'сыр полутвердый','сыр голландский':'сыр полутвердый',
-  'сыр моцарелла':'моцарелла','сыр фета':'фета','сыр пармезан':'пармезан',
-  'камамбер':'сыр камамбер','бри':'сыр бри',
-  'селедка':'сельдь соленая','сельдь':'сельдь соленая','сельдь слабосоленая':'сельдь соленая',
-  'форель слабосоленая':'форель','лосось слабосоленый':'лосось','семга':'лосось','семга слабосоленая':'лосось',
-  'скумбрия холодного копчения':'скумбрия копченая',
-  'тунец консервированный':'тунец','консервы тунец':'тунец',
-  'огурцы':'огурцы свежие','огурцы маринованные':'огурцы соленые',
-  'помидоры свежие':'помидоры','перец сладкий':'перец болгарский',
-  'шампиньоны свежие':'шампиньоны','грибы шампиньоны':'шампиньоны',
-  'сливочное масло':'масло сливочное','растительное масло':'масло растительное','масло подсолнечное':'масло растительное',
-  'сахарный песок':'сахар','сахар песок':'сахар',
-  'хлеб белый':'хлеб','хлеб черный':'хлеб','батон нарезной':'батон',
-  'вода питьевая':'вода','вода минеральная':'вода',
-  'сок апельсиновый':'сок','сок яблочный':'сок','сок томатный':'сок',
-  'виноград кишмиш':'виноград',
-  'куриная грудка':'курица','куриное филе':'курица','тушка курицы':'курица',
-  'шея свиная':'свиная шея','фарш свиной':'фарш','фарш говяжий':'фарш','фарш мясной':'фарш',
-  'креветки замороженные':'креветки',
-  'капуста белокочанная':'капуста','капуста белая':'капуста',
-  'морковь свежая':'морковь','свекла свежая':'свекла',
-  'зелень петрушки':'петрушка','зелень укропа':'укроп',
-  'творог 5%':'творог','творог 9%':'творог',
-  'сливки 20%':'сливки','сливки 10%':'сливки',
-  'кетчуп томатный':'кетчуп','паста томатная':'томатная паста',
-  'оливки без косточки':'оливки','маслины без косточки':'маслины',
-  'мед цветочный':'мед','мед натуральный':'мед',
+  'яйцо':'яйца','лук репчатый':'лук','лук репка':'лук',
+  'майонез провансаль':'майонез','сметана 20%':'сметана',
+  'перец чёрный':'перец чёрный молотый','перец молотый':'перец чёрный молотый',
+  'яблоко':'яблоки','огурец':'огурцы','огурец свежий':'огурцы свежие','огурец соленый':'огурцы соленые','огурцы маринованные':'огурцы соленые',
+  'лимоны':'лимон','мандарин':'мандарины','апельсин':'апельсины','морковка':'морковь','луковица':'лук','лук белый':'лук',
+  'свекла вареная':'свекла',
+  'сливочное масло':'масло сливочное','растительное масло':'масло растительное','подсолнечное масло':'масло растительное','масло подсолнечное':'масло растительное',
+  'сахар-песок':'сахар','сахарный песок':'сахар','мука пшеничная':'мука','соль поваренная':'соль',
+  'селедка':'сельдь соленая','сельдь':'сельдь соленая','селедка соленая':'сельдь соленая',
+  'сыр':'сыр твердый','сыр твердый':'сыр твердый','яйцо куриное':'яйца','яйца куриные':'яйца',
 };
+// имена нормализуются (ё→е) до поиска в словаре — приводим так же ключи и значения
+Object.keys(SYNONYMS).forEach(k=>{ const v=SYNONYMS[k].replace(/ё/g,'е'); delete SYNONYMS[k]; SYNONYMS[k.replace(/ё/g,'е')]=v; });
 const COLORS = ['#C6403C','#F2762E','#D9B45B','#5A8F4A','#6B8FB0','#8E6BAF','#C97A9B'];
 const EMOJI_LIST = ['🦌','🎄','❄️','⭐','🎅','🎁','🕯️','🥂'];
 const PRESET_NAMES = ['Аня','Таня','Евгений','Алексей'];
-const PRESETS = [
+const PRESETS = (window.NY_PRESETS && window.NY_PRESETS.length) ? window.NY_PRESETS : [
   {name:'Оливье', category:'salads', servings:8, notes:'Классика новогоднего стола', ingredients:[
-    {name:'Картофель',qty:400,unit:'g'},{name:'Яйца',qty:5,unit:'pcs'},{name:'Морковь',qty:200,unit:'g'},{name:'Колбаса варёная',qty:300,unit:'g'},{name:'Горошек консервированный',qty:200,unit:'g'},{name:'Майонез',qty:200,unit:'g'},{name:'Соль',qty:null,unit:'taste'}]},
+    {name:'Картофель',qty:400,unit:'g'},{name:'Яйца',qty:5,unit:'pcs'},{name:'Морковь',qty:2,unit:'pcs'},{name:'Колбаса варёная',qty:300,unit:'g'},{name:'Горошек консервированный',qty:200,unit:'g'},{name:'Майонез',qty:200,unit:'g'},{name:'Соль',qty:null,unit:'taste'}]},
   {name:'Сельдь под шубой', category:'salads', servings:8, notes:'', ingredients:[
-    {name:'Сельдь солёная',qty:300,unit:'g'},{name:'Свёкла',qty:600,unit:'g'},{name:'Картофель',qty:300,unit:'g'},{name:'Морковь',qty:200,unit:'g'},{name:'Яйца',qty:4,unit:'pcs'},{name:'Лук',qty:150,unit:'g'},{name:'Майонез',qty:250,unit:'g'}]},
+    {name:'Сельдь солёная',qty:300,unit:'g'},{name:'Свёкла',qty:3,unit:'pcs'},{name:'Картофель',qty:300,unit:'g'},{name:'Морковь',qty:2,unit:'pcs'},{name:'Яйца',qty:4,unit:'pcs'},{name:'Лук',qty:1,unit:'pcs'},{name:'Майонез',qty:250,unit:'g'}]},
   {name:'Мимоза', category:'salads', servings:6, notes:'', ingredients:[
     {name:'Консервы рыбные',qty:1,unit:'pcs'},{name:'Яйца',qty:5,unit:'pcs'},{name:'Сыр твёрдый',qty:150,unit:'g'},{name:'Лук',qty:1,unit:'pcs'},{name:'Майонез',qty:200,unit:'g'},{name:'Масло сливочное',qty:50,unit:'g'}]},
   {name:'Винегрет', category:'salads', servings:6, notes:'', ingredients:[
-    {name:'Свёкла',qty:400,unit:'g'},{name:'Картофель',qty:300,unit:'g'},{name:'Морковь',qty:200,unit:'g'},{name:'Огурцы солёные',qty:150,unit:'g'},{name:'Горошек консервированный',qty:100,unit:'g'},{name:'Лук',qty:150,unit:'g'},{name:'Масло растительное',qty:50,unit:'ml'}]},
-      {name:'Мясная нарезка', category:'appetizers', servings:8, notes:'Сыр, колбасы, ветчина', ingredients:[
-    {name:'Колбаса сервелат',qty:200,unit:'g'},{name:'Ветчина',qty:200,unit:'g'},{name:'Сыр твёрдый',qty:200,unit:'g'},{name:'Огурцы свежие',qty:200,unit:'g'}]},
-  {name:'Бутерброды с икрой', category:'appetizers', servings:8, notes:'', ingredients:[
+    {name:'Свёкла',qty:2,unit:'pcs'},{name:'Картофель',qty:300,unit:'g'},{name:'Морковь',qty:2,unit:'pcs'},{name:'Огурцы солёные',qty:150,unit:'g'},{name:'Горошек консервированный',qty:100,unit:'g'},{name:'Лук',qty:1,unit:'pcs'},{name:'Масло растительное',qty:50,unit:'ml'}]},
+  {name:'Мясная нарезка', category:'snacks', servings:8, notes:'Сыр, колбасы, ветчина', ingredients:[
+    {name:'Колбаса сервелат',qty:200,unit:'g'},{name:'Ветчина',qty:200,unit:'g'},{name:'Сыр твёрдый',qty:200,unit:'g'},{name:'Огурцы свежие',qty:2,unit:'pcs'}]},
+  {name:'Бутерброды с икрой', category:'snacks', servings:8, notes:'', ingredients:[
     {name:'Багет',qty:1,unit:'pcs'},{name:'Масло сливочное',qty:100,unit:'g'},{name:'Икра красная',qty:100,unit:'g'},{name:'Лимон',qty:1,unit:'pcs'}]},
-  {name:'Сырная тарелка', category:'appetizers', servings:6, notes:'', ingredients:[
+  {name:'Сырная тарелка', category:'snacks', servings:6, notes:'', ingredients:[
     {name:'Сыр бри',qty:150,unit:'g'},{name:'Сыр чеддер',qty:150,unit:'g'},{name:'Сыр с плесенью',qty:100,unit:'g'},{name:'Виноград',qty:200,unit:'g'},{name:'Орехи грецкие',qty:50,unit:'g'}]},
-  {name:'Утка с яблоками', category:'mains', servings:8, notes:'Запечь 2 часа при 180°C', ingredients:[
-    {name:'Утка',qty:2,unit:'kg'},{name:'Яблоки',qty:800,unit:'g'},{name:'Мёд',qty:40,unit:'g'},{name:'Соль',qty:null,unit:'taste'},{name:'Перец чёрный молотый',qty:null,unit:'taste'}]},
-  {name:'Курица запечённая', category:'mains', servings:8, notes:'', ingredients:[
-    {name:'Курица',qty:1.5,unit:'kg'},{name:'Картофель',qty:1,unit:'kg'},{name:'Чеснок',qty:3,unit:'pcs'},{name:'Майонез',qty:100,unit:'g'},{name:'Соль',qty:null,unit:'taste'}]},
-  {name:'Мясо по-французски', category:'mains', servings:6, notes:'', ingredients:[
-    {name:'Свинина',qty:600,unit:'g'},{name:'Картофель',qty:600,unit:'g'},{name:'Лук',qty:300,unit:'g'},{name:'Сыр твёрдый',qty:200,unit:'g'},{name:'Майонез',qty:150,unit:'g'}]},
-  {name:'Торт Наполеон', category:'desserts', servings:10, notes:'', ingredients:[
+  {name:'Утка с яблоками', category:'hot', servings:8, notes:'Запечь 2 часа при 180°C', ingredients:[
+    {name:'Утка',qty:2,unit:'kg'},{name:'Яблоки',qty:4,unit:'pcs'},{name:'Мёд',qty:50,unit:'g'},{name:'Соль',qty:null,unit:'taste'},{name:'Перец чёрный молотый',qty:null,unit:'taste'}]},
+  {name:'Курица запечённая', category:'hot', servings:8, notes:'', ingredients:[
+    {name:'Курица',qty:1.5,unit:'kg'},{name:'Картофель',qty:1,unit:'kg'},{name:'Чеснок',qty:1,unit:'pcs'},{name:'Майонез',qty:100,unit:'g'},{name:'Соль',qty:null,unit:'taste'}]},
+  {name:'Мясо по-французски', category:'hot', servings:6, notes:'', ingredients:[
+    {name:'Свинина',qty:600,unit:'g'},{name:'Картофель',qty:600,unit:'g'},{name:'Лук',qty:2,unit:'pcs'},{name:'Сыр твёрдый',qty:200,unit:'g'},{name:'Майонез',qty:150,unit:'g'}]},
+  {name:'Торт Наполеон', category:'dessert', servings:10, notes:'', ingredients:[
     {name:'Мука',qty:400,unit:'g'},{name:'Масло сливочное',qty:400,unit:'g'},{name:'Яйца',qty:4,unit:'pcs'},{name:'Молоко',qty:1,unit:'l'},{name:'Сахар',qty:300,unit:'g'},{name:'Крахмал',qty:50,unit:'g'}]},
-  {name:'Мандарины', category:'desserts', servings:8, notes:'Без готовки', ingredients:[
+  {name:'Мандарины', category:'dessert', servings:8, notes:'Без готовки', ingredients:[
     {name:'Мандарины',qty:2,unit:'kg'}]},
   {name:'Шампанское', category:'drinks', servings:8, notes:'', ingredients:[
     {name:'Шампанское',qty:2,unit:'pcs'}]},
@@ -422,213 +496,6 @@ const PRESETS = [
     {name:'Чай чёрный',qty:10,unit:'g'},{name:'Лимон',qty:1,unit:'pcs'},{name:'Сахар',qty:100,unit:'g'}]},
 ];
 
-/* ============================== price catalog (Minsk, Dec 2026) ============================== */
-/* Ориентировочные розничные цены по Евроопт (edostavka.by) и Green, декабрь 2026.
-   Масса — за 1 кг, объём — за 1 л, штуки — за 1 шт (BYN). */
-const PRICE_CATALOG = {
-  /* овощи, зелень, грибы */
-  'картофель':{p:1.10,fam:'mass'}, 'морковь':{p:0.89,fam:'mass'}, 'свекла':{p:1.00,fam:'mass'},
-  'лук':{p:2.35,fam:'mass'}, 'капуста':{p:1.15,fam:'mass'}, 'помидоры':{p:6.69,fam:'mass'},
-  'огурцы свежие':{p:6.27,fam:'mass'}, 'огурцы соленые':{p:7.00,fam:'mass'}, 'перец болгарский':{p:8.50,fam:'mass'},
-  'кабачки':{p:3.50,fam:'mass'}, 'баклажаны':{p:6.50,fam:'mass'}, 'редис':{p:4.50,fam:'mass'},
-  'тыква':{p:2.50,fam:'mass'}, 'шампиньоны':{p:11.30,fam:'mass'}, 'грибы':{p:11.30,fam:'mass'},
-  'зелень':{p:40.00,fam:'mass'}, 'петрушка':{p:40.00,fam:'mass'}, 'укроп':{p:40.00,fam:'mass'},
-  'лук зеленый':{p:30.00,fam:'mass'}, 'салат':{p:25.00,fam:'mass'}, 'шпинат':{p:15.00,fam:'mass'},
-  'руккола':{p:45.00,fam:'mass'},
-  /* фрукты, ягоды, орехи */
-  'яблоки':{p:3.20,fam:'mass'}, 'груши':{p:6.00,fam:'mass'}, 'апельсины':{p:6.50,fam:'mass'},
-  'бананы':{p:3.60,fam:'mass'}, 'мандарины':{p:7.50,fam:'mass'}, 'виноград':{p:7.00,fam:'mass'},
-  'клюква':{p:10.00,fam:'mass'}, 'грейпфрут':{p:5.50,fam:'mass'},
-  'орехи грецкие':{p:25.00,fam:'mass'}, 'миндаль':{p:30.00,fam:'mass'}, 'фундук':{p:28.00,fam:'mass'},
-  'кешью':{p:32.00,fam:'mass'}, 'арахис':{p:15.00,fam:'mass'}, 'изюм':{p:12.00,fam:'mass'},
-  'курага':{p:14.00,fam:'mass'}, 'чернослив':{p:14.00,fam:'mass'}, 'финики':{p:15.00,fam:'mass'},
-  'семечки':{p:10.00,fam:'mass'},
-  /* мясо, птица, колбасы */
-  'курица':{p:7.09,fam:'mass'}, 'утка':{p:15.00,fam:'mass'}, 'индейка':{p:13.00,fam:'mass'},
-  'кролик':{p:20.00,fam:'mass'}, 'свинина':{p:18.30,fam:'mass'}, 'говядина':{p:31.50,fam:'mass'},
-  'фарш':{p:12.50,fam:'mass'}, 'печень':{p:6.00,fam:'mass'}, 'язык':{p:32.79,fam:'mass'},
-  'сало':{p:12.00,fam:'mass'}, 'бекон':{p:40.00,fam:'mass'}, 'ветчина':{p:20.00,fam:'mass'},
-  'колбаса вареная':{p:12.00,fam:'mass'}, 'колбаса сервелат':{p:21.50,fam:'mass'},
-  'сосиски':{p:12.30,fam:'mass'}, 'сардельки':{p:11.50,fam:'mass'},
-  'грудинка':{p:24.50,fam:'mass'}, 'карбонад':{p:22.00,fam:'mass'}, 'свиная шея':{p:24.50,fam:'mass'},
-  /* рыба, морепродукты, консервы */
-  'сельдь соленая':{p:15.00,fam:'mass'}, 'скумбрия':{p:20.49,fam:'mass'}, 'скумбрия копченая':{p:33.00,fam:'mass'},
-  'форель':{p:28.89,fam:'mass'}, 'лосось':{p:35.00,fam:'mass'}, 'треска':{p:22.00,fam:'mass'},
-  'минтай':{p:12.49,fam:'mass'}, 'хек':{p:13.89,fam:'mass'}, 'карп':{p:21.80,fam:'mass'},
-  'креветки':{p:18.89,fam:'mass'}, 'кальмары':{p:12.00,fam:'mass'}, 'мидии':{p:10.00,fam:'mass'},
-  'икра красная':{p:260.00,fam:'mass'}, 'икра мойвы':{p:33.28,fam:'mass'},
-  'консервы рыбные':{p:3.90,fam:'count'}, 'шпроты':{p:5.90,fam:'count'}, 'тунец':{p:7.69,fam:'count'},
-  'сайра':{p:3.50,fam:'count'}, 'скумбрия консервированная':{p:6.50,fam:'count'},
-  /* молочное, сыры */
-  'молоко':{p:2.30,fam:'volume'}, 'сливки':{p:8.00,fam:'volume'}, 'кефир':{p:2.20,fam:'volume'},
-  'ряженка':{p:2.60,fam:'volume'}, 'сметана':{p:10.00,fam:'mass'}, 'творог':{p:10.95,fam:'mass'},
-  'сыр твердый':{p:22.00,fam:'mass'}, 'сыр полутвердый':{p:20.00,fam:'mass'}, 'сыр мягкий':{p:23.00,fam:'mass'},
-  'моцарелла':{p:18.36,fam:'mass'}, 'пармезан':{p:45.00,fam:'mass'}, 'фета':{p:23.16,fam:'mass'},
-  'брынза':{p:15.00,fam:'mass'}, 'рикотта':{p:20.00,fam:'mass'}, 'сыр сливочный':{p:20.00,fam:'mass'},
-  'маскарпоне':{p:25.00,fam:'mass'}, 'сыр бри':{p:72.00,fam:'mass'}, 'сыр камамбер':{p:72.00,fam:'mass'},
-  'сыр с плесенью':{p:85.00,fam:'mass'}, 'сыр чеддер':{p:27.00,fam:'mass'},
-  'масло сливочное':{p:26.80,fam:'mass'}, 'маргарин':{p:8.00,fam:'mass'}, 'йогурт':{p:8.00,fam:'mass'},
-  'яйца':{p:0.39,fam:'count'}, 'перепелиные яйца':{p:0.40,fam:'count'},
-  /* бакалея, соусы, специи */
-  'мука':{p:1.71,fam:'mass'}, 'сахар':{p:3.06,fam:'mass'}, 'соль':{p:0.80,fam:'mass'},
-  'крахмал':{p:4.00,fam:'mass'}, 'рис':{p:3.63,fam:'mass'}, 'гречка':{p:3.01,fam:'mass'},
-  'макароны':{p:3.32,fam:'mass'}, 'овсянка':{p:3.50,fam:'mass'}, 'пшено':{p:2.80,fam:'mass'},
-  'манка':{p:2.50,fam:'mass'}, 'кукуруза':{p:8.50,fam:'mass'}, 'горошек':{p:7.00,fam:'mass'},
-  'фасоль':{p:6.50,fam:'mass'}, 'оливки':{p:18.00,fam:'mass'}, 'маслины':{p:18.00,fam:'mass'},
-  'каперсы':{p:30.00,fam:'mass'}, 'томатная паста':{p:10.00,fam:'mass'}, 'горчица':{p:9.00,fam:'mass'},
-  'хрен':{p:8.00,fam:'mass'}, 'кетчуп':{p:7.00,fam:'mass'}, 'уксус':{p:3.00,fam:'mass'},
-  'майонез':{p:7.50,fam:'mass'}, 'мед':{p:25.00,fam:'mass'}, 'варенье':{p:12.00,fam:'mass'},
-  'джем':{p:14.00,fam:'mass'}, 'сгущенка':{p:12.00,fam:'mass'}, 'дрожжи':{p:25.00,fam:'mass'},
-  'разрыхлитель':{p:15.00,fam:'mass'}, 'ванильный сахар':{p:20.00,fam:'mass'}, 'сода':{p:3.00,fam:'mass'},
-  'желатин':{p:25.00,fam:'mass'}, 'чай черный':{p:250.00,fam:'mass'}, 'чай зеленый':{p:300.00,fam:'mass'},
-  'кофе':{p:40.00,fam:'mass'}, 'какао':{p:25.00,fam:'mass'},
-  /* масла, напитки, хлеб, штучное */
-  'масло растительное':{p:6.50,fam:'volume'}, 'масло оливковое':{p:20.00,fam:'volume'},
-  'вода':{p:0.70,fam:'volume'}, 'сок':{p:3.00,fam:'volume'}, 'морс':{p:3.00,fam:'volume'},
-  'соевый соус':{p:12.00,fam:'volume'},
-  'хлеб':{p:5.00,fam:'mass'}, 'печенье':{p:8.00,fam:'mass'}, 'вафли':{p:10.00,fam:'mass'},
-  'чеснок':{p:0.45,fam:'count'}, 'лимон':{p:0.90,fam:'count'}, 'багет':{p:1.80,fam:'count'},
-  'батон':{p:2.00,fam:'count'}, 'лаваш':{p:2.20,fam:'count'}, 'шампанское':{p:12.00,fam:'count'},
-  'вино':{p:15.00,fam:'count'}, 'пиво':{p:3.00,fam:'count'}, 'кола':{p:3.50,fam:'count'},
-  'лимонад':{p:2.50,fam:'count'},
-};
-const PRICE_NOTE = 'Цены ориентировочные · Минск, декабрь 2026 · Евроопт/Green. Не оферта.';
-/* Свои цены: localStorage, ключ общий для всех комнат. */
-const PRICE_KEY = 'nymenu:prices';
-let priceOverrides = {};
-let pricesRev = 0; // когда цены правились в последний раз
-function loadPrices(){
-  try{
-    const raw = localStorage.getItem(PRICE_KEY);
-    const obj = raw ? JSON.parse(raw) : null;
-    priceOverrides = (obj && typeof obj === 'object') ? obj : {};
-  }catch(e){ priceOverrides = {}; }
-  return priceOverrides;
-}
-function savePrices(){
-  try{ localStorage.setItem(PRICE_KEY, JSON.stringify(priceOverrides)); return true; }
-  catch(e){ showToast('Не удалось сохранить цены: '+e.message); return false; }
-}
-/* Цены едут вместе с меню: ссылка, menu.json, комнаты. */
-function pushPricesToState(){
-  if(!state) return;
-  state.prices = Object.assign({}, priceOverrides);
-  state.priceRev = pricesRev || Date.now();
-  saveRoom(state);
-}
-function adoptPricesFromState(){
-  if(!state) return;
-  const rev = Number(state.priceRev)||0;
-  if(rev > pricesRev){
-    priceOverrides = Object.assign({}, state.prices||{});
-    pricesRev = rev;
-    savePrices();
-    return;
-  }
-  if(rev === 0){
-    // в меню цен ещё нет — переносим свои
-    pricesRev = Date.now();
-  } else {
-    pricesRev = rev;
-  }
-  state.prices = Object.assign({}, priceOverrides);
-  state.priceRev = pricesRev;
-}
-function unitLabel(fam){ return fam==='mass'?'кг':fam==='volume'?'л':'шт'; }
-function customPrice(name){
-  if(!Object.prototype.hasOwnProperty.call(priceOverrides, name)) return null;
-  const v = Number(priceOverrides[name]);
-  return (isFinite(v) && v > 0) ? v : null;
-}
-function fmtMoney(v){ return (Math.round(v*100)/100).toFixed(2).replace('.',','); }
-function priceFor(g){
-  const base = PRICE_CATALOG[g.name];
-  const own = customPrice(g.name);
-  if(own == null && base && base.fam !== g.family) return null;
-  const p = own != null ? own : (base ? base.p : null);
-  if(p == null) return null;
-  const cost = (g.family === 'count') ? g.baseQty * p : (g.baseQty/1000) * p;
-  if(!isFinite(cost) || cost <= 0) return null;
-  return { cost, unit: unitLabel(g.family), own: own != null };
-}
-function openPriceModal(focusName){
-  if(!state){ openEntryModal(); return; }
-  loadPrices();
-  const agg = aggregate();
-  const mine = Array.from(agg.groups.values()).sort((a,b)=> a.name.localeCompare(b.name,'ru'));
-  const inList = new Set(mine.map(g=>g.name));
-  const others = Object.keys(PRICE_CATALOG).filter(n=>!inList.has(n)).sort((a,b)=> a.localeCompare(b,'ru'));
-  function row(name, fam){
-    const b = PRICE_CATALOG[name];
-    const cur = customPrice(name);
-    const val = cur != null ? cur : (b ? b.p : null);
-    return `<div class="price-row" data-name="${escapeHtml(name)}">
-      <span class="price-row-name">${escapeHtml(name)}${cur!=null?' <span style="color:var(--cranberry)">·</span>':''}</span>
-      <input class="price-input" data-name="${escapeHtml(name)}" type="text" inputmode="decimal" value="${val!=null?String(val).replace('.',','):''}" placeholder="—">
-      <span class="price-unit">руб./${unitLabel(fam)}</span>
-    </div>`;
-  }
-  showModal(`
-    <h3 class="serif">Цены продуктов</h3>
-    <p>Цена за 1 кг, 1 л или 1 шт. Правки сохраняются в этом браузере и сразу меняют чек. Пустое поле — вернуть стандартную цену.</p>
-    <input id="priceSearch" class="price-search" type="text" placeholder="Найти продукт">
-    <div class="price-scroll">
-      ${mine.length ? '<div class="price-group">В вашем списке</div>' + mine.map(g=>row(g.name, g.family)).join('') : '<div class="price-group">Продуктов пока нет</div>'}
-      <div class="price-group">Другие продукты</div>
-      ${others.map(n=>row(n, PRICE_CATALOG[n].fam)).join('')}
-    </div>
-    <div class="row">
-      <button class="btn ghost" id="pr_reset">Сбросить всё</button>
-      <button class="btn ghost" id="pr_cancel">Отмена</button>
-      <button class="btn primary" id="pr_save">Сохранить</button>
-    </div>
-    <p style="font-size:10px;margin-top:10px">${escapeHtml(PRICE_NOTE)}</p>
-  `);
-  const search = document.getElementById('priceSearch');
-  if(search){
-    search.addEventListener('input', ()=>{
-      const q = String(search.value).trim().toLowerCase().replace(/ё/g,'е');
-      document.querySelectorAll('.modal .price-row').forEach(r=>{
-        r.style.display = (!q || (r.dataset.name||'').indexOf(q) !== -1) ? '' : 'none';
-      });
-    });
-  }
-  const inputs = Array.from(document.querySelectorAll('.modal .price-input'));
-  if(focusName){
-    const f = inputs.find(i=> i.dataset.name === focusName);
-    if(f) setTimeout(()=>{ try{ f.focus(); f.select(); }catch(e){} }, 50);
-  }
-  document.getElementById('pr_save').addEventListener('click', ()=>{
-    let changed = 0;
-    inputs.forEach(inp=>{
-      const name = inp.dataset.name;
-      const raw = inp.value.trim().replace(',','.');
-      const cat = PRICE_CATALOG[name];
-      const orig = cat ? cat.p : null;
-      const had = Object.prototype.hasOwnProperty.call(priceOverrides, name);
-      if(raw === ''){
-        if(had){ delete priceOverrides[name]; changed++; }
-        return;
-      }
-      const v = Math.round(Number(raw)*100)/100;
-      if(!isFinite(v) || v <= 0) return;
-      // цена равна стандартной — не храним лишнюю запись
-      if(orig != null && Math.abs(v - orig) < 0.001){
-        if(had){ delete priceOverrides[name]; changed++; }
-        return;
-      }
-      if(customPrice(name) !== v){ priceOverrides[name] = v; changed++; }
-    });
-    savePrices(); pricesRev = Date.now(); pushPricesToState(); closeModal(); renderShopping();
-    showToast(changed ? 'Цены сохранены: '+changed : 'Цены не изменились');
-  });
-  document.getElementById('pr_reset').addEventListener('click', ()=>{
-    priceOverrides = {}; savePrices(); pricesRev = Date.now(); pushPricesToState(); closeModal(); renderShopping();
-    showToast('Вернули стандартные цены');
-  });
-  document.getElementById('pr_cancel').addEventListener('click', closeModal);
-}
-
 /* ============================== state ============================== */
 let state = null;        // current room doc
 let me = null;           // {id,name,color,emoji}
@@ -636,6 +503,10 @@ let currentRoomCode = null;
 let openDishId = null;
 let activeTab = 'menu';
 let editingIngredient = null;
+
+// пресеты записаны с другими id категорий — приводим к CATEGORIES, иначе блюдо не видно в меню
+const PRESET_CAT_FIX = { snacks:'appetizers', hot:'mains', dessert:'desserts' };
+PRESETS.forEach(p=>{ p.category = PRESET_CAT_FIX[p.category] || p.category; });
 
 function uid(prefix='x'){ return prefix+'_'+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3); }
 
@@ -654,8 +525,6 @@ function defaultRoom(code, title){
     participants:[],
     dishes:[],
     purchased:{},
-    prices:{},
-    priceRev:0,
     aliases:{},
     log:[],
     meta:{ rev:0, updatedAt:Date.now(), updatedBy: me?me.id:'system' },
@@ -678,22 +547,25 @@ function loadRoom(code){
       });
     }
     if(!Array.isArray(doc.log)) doc.log=[];
-    // цены
-    if(!doc.prices || typeof doc.prices !== 'object' || Array.isArray(doc.prices)) doc.prices={};
-    Object.keys(doc.prices).forEach(k=>{
-      const v = Number(doc.prices[k]);
-      if(!isFinite(v) || v<=0) delete doc.prices[k]; else doc.prices[k]=Math.round(v*100)/100;
-    });
-    if(typeof doc.priceRev !== 'number') doc.priceRev=0;
-    // старые категории пресетов
-    const legacy = {snacks:'appetizers', hot:'mains', dessert:'desserts'};
-    (doc.dishes||[]).forEach(d=>{ if(d && legacy[d.category]) d.category = legacy[d.category]; });
+    migrateDishes(doc);
     return doc;
   }catch(e){ return null; }
+}
+// время правки полей блюда отдельно от правок ингредиентов (старые записи — по времени блюда)
+function migrateDishes(doc){
+  (doc.dishes||[]).forEach(d=>{ if(d && !d.fieldsAt) d.fieldsAt = d.updatedAt||0; });
+  // отметки «куплено» под старыми ключами (до новых синонимов) переносим на новые
+  const pur = doc.purchased;
+  if(pur && typeof pur === 'object') Object.keys(pur).forEach(k=>{
+    const i = k.lastIndexOf('|'); if(i<0) return;
+    const nk = normalizeName(k.slice(0,i)) + k.slice(i);
+    if(nk!==k){ if(!(nk in pur)) pur[nk]=pur[k]; delete pur[k]; }
+  });
 }
 function saveRoom(doc){
   try{ localStorage.setItem(storageKey(doc.room.code), JSON.stringify(doc)); }
   catch(e){ showToast('Не удалось сохранить: '+e.message); }
+  if(doc === state) cloudSchedulePush();
 }
 
 /* ============================== merge (LWW by dish) ============================== */
@@ -701,29 +573,26 @@ function mergeRooms(local, incoming){
   // returns merged doc
   const base = local || incoming;
   const out = JSON.parse(JSON.stringify(base));
-  // room meta: take higher rev
-  if(incoming.room) out.room = (incoming.meta.rev||0) > (local?local.meta.rev||0:0) ? incoming.room : out.room;
-  // participants union by id
+  // комната (название, дата, гости): побеждает более поздняя правка; код комнаты остаётся своим
+  if(incoming.room && local){
+    const lt = local.room.updatedAt||0, it = incoming.room.updatedAt||0;
+    const takeIn = (lt||it) ? it > lt : (incoming.meta.rev||0) > (local.meta.rev||0);
+    if(takeIn) out.room = Object.assign({}, incoming.room, { code: local.room.code });
+  }
+  // участники: имя/цвет/удаление — по времени правки, «был в сети» — максимум
   const pmap = {};
   (out.participants||[]).forEach(p=>pmap[p.id]=p);
-  (incoming.participants||[]).forEach(p=>{ if(!pmap[p.id] || (p.lastSeen||0)>(pmap[p.id].lastSeen||0)) pmap[p.id]=p; });
+  (incoming.participants||[]).forEach(p=>{
+    const cur = pmap[p.id];
+    if(!cur){ pmap[p.id]=p; return; }
+    const newer = (p.updatedAt||0) > (cur.updatedAt||0) ? p : cur;
+    pmap[p.id] = Object.assign({}, newer, { lastSeen: Math.max(p.lastSeen||0, cur.lastSeen||0) });
+  });
   out.participants = Object.values(pmap);
-  // dishes: LWW by id, tombstones win
+  // блюда: поля блюда и каждый ингредиент сливаются отдельно, чтобы правки разных людей не терялись
   const dmap = {};
   (out.dishes||[]).forEach(d=>dmap[d.id]=d);
-  (incoming.dishes||[]).forEach(d=>{
-    const cur = dmap[d.id];
-    if(!cur){ dmap[d.id]=d; return; }
-    const curT = cur.updatedAt||0, incT = d.updatedAt||0;
-    // tombstone wins when timestamps are close
-    if(cur.deleted && !d.deleted && curT >= incT){ /* keep cur */ }
-    else if(d.deleted && !cur.deleted && incT >= curT){ dmap[d.id]=d; }
-    else if(incT > curT){ dmap[d.id]=d; }
-    else if(incT === curT){
-      if((d.updatedBy||'') > (cur.updatedBy||'')) dmap[d.id]=d;
-      else if((d.updatedBy||'') === (cur.updatedBy||'') && d.deleted && !cur.deleted) dmap[d.id]=d;
-    }
-  });
+  (incoming.dishes||[]).forEach(d=>{ dmap[d.id] = dmap[d.id] ? mergeDish(dmap[d.id], d) : d; });
   out.dishes = Object.values(dmap);
   // purchased merge per key: later timestamp wins (tombstone-friendly)
   const pkeys = new Set(Object.keys(out.purchased||{}).concat(Object.keys(incoming.purchased||{})));
@@ -738,6 +607,11 @@ function mergeRooms(local, incoming){
     else { mergedP[k] = (in_.t||0) >= (ln.t||0) ? in_ : ln; }
   });
   out.purchased = mergedP;
+  // свои цены: по каждому продукту побеждает более поздняя правка
+  const prKeys = new Set(Object.keys(out.prices||{}).concat(Object.keys(incoming.prices||{})));
+  const mergedPr = {};
+  prKeys.forEach(k=>{ const l=(out.prices||{})[k], i=(incoming.prices||{})[k]; mergedPr[k] = !l ? i : !i ? l : ((i.t||0) >= (l.t||0) ? i : l); });
+  out.prices = mergedPr;
   // log merge (union by t, cap 50)
   const logKeys = new Set();
   const mergedLog = [];
@@ -751,18 +625,6 @@ function mergeRooms(local, incoming){
   out.log = mergedLog.slice(0,50);
   // aliases union
   out.aliases = Object.assign({}, out.aliases||{}, incoming.aliases||{});
-  // цены: побеждает более свежая правка
-  out.prices = Object.assign({}, out.prices||{});
-  const lpRev = Number(out.priceRev)||0, ipRev = Number(incoming.priceRev)||0;
-  if(ipRev > lpRev){
-    out.prices = Object.assign({}, incoming.prices||{});
-    out.priceRev = ipRev;
-  } else if(lpRev === 0 && ipRev === 0 && !Object.keys(out.prices).length && incoming.prices && Object.keys(incoming.prices).length){
-    // старые файлы без priceRev
-    out.prices = Object.assign({}, incoming.prices||{});
-    out.priceRev = 0;
-  }
-  if(typeof out.priceRev !== 'number') out.priceRev = 0;
   // meta
   const lrev = local?local.meta.rev||0:0, irev = incoming.meta.rev||0;
   out.meta = (irev>lrev)? incoming.meta : (local?local.meta:incoming.meta);
@@ -770,8 +632,43 @@ function mergeRooms(local, incoming){
   return out;
 }
 
+function newerOf(a, b, ta, tb){
+  // при равном времени выигрывает удаление, затем — больший id автора (одинаково на всех устройствах)
+  if(ta !== tb) return tb > ta ? b : a;
+  if(!!a.deleted !== !!b.deleted) return a.deleted ? a : b;
+  return (b.updatedBy||'') > (a.updatedBy||'') ? b : a;
+}
+function mergeDish(cur, inc){
+  const cf = cur.fieldsAt||cur.updatedAt||0, inf = inc.fieldsAt||inc.updatedAt||0;
+  const base = newerOf(cur, inc, cf, inf);
+  const out = JSON.parse(JSON.stringify(base));
+  // у ингредиента своё время правки; у старых записей его нет — тогда решает время блюда
+  const imap = new Map();
+  const add = (list, dishT)=> (list||[]).forEach(i=>{
+    if(!i || !i.id) return;
+    const e = { i, t:i.updatedAt||0, dt:dishT };
+    const prev = imap.get(i.id);
+    if(!prev){ imap.set(i.id, e); return; }
+    let win;
+    if(e.t !== prev.t) win = e.t > prev.t ? e : prev;
+    else if(!e.t && e.dt !== prev.dt) win = e.dt > prev.dt ? e : prev;
+    else win = newerOf(prev.i, e.i, 0, 0) === e.i ? e : prev;
+    imap.set(i.id, win);
+  });
+  add(cur.ingredients, cur.updatedAt||0);
+  add(inc.ingredients, inc.updatedAt||0);
+  out.ingredients = Array.from(imap.values()).map(e=>Object.assign({}, e.i));
+  const later = (inc.updatedAt||0) > (cur.updatedAt||0) ? inc : cur;
+  out.updatedAt = later.updatedAt||0; out.updatedBy = later.updatedBy;
+  out.fieldsAt = Math.max(cf, inf);
+  return out;
+}
+
 /* ============================== commit ============================== */
-function touch(dish){ if(dish){ dish.updatedAt = Date.now(); dish.updatedBy = me?me.id:'system'; } }
+// touch — правка самого блюда (название, категория, статус, удаление); touchIng — правка одного ингредиента
+function touch(dish){ if(dish){ dish.updatedAt = dish.fieldsAt = Date.now(); dish.updatedBy = me?me.id:'system'; } }
+function touchIng(dish, ing){ const t = Date.now(); if(ing){ ing.updatedAt = t; ing.updatedBy = me?me.id:'system'; } if(dish){ dish.updatedAt = t; dish.updatedBy = me?me.id:'system'; } }
+function liveIngs(d){ return (d.ingredients||[]).filter(i=>i && !i.deleted); }
 function logAction(s, action, target){
   if(!s) return;
   if(!Array.isArray(s.log)) s.log=[];
@@ -790,6 +687,43 @@ function commit(mutator){
 }
 
 /* ============================== normalize ============================== */
+/* ============================== отделы магазина ============================== */
+const DEPARTMENTS = [
+  { id:'veg',     name:'Овощи, фрукты, зелень', icon:'🥕' },
+  { id:'meat',    name:'Мясо и птица',          icon:'🍖' },
+  { id:'fish',    name:'Рыба и икра',           icon:'🐟' },
+  { id:'dairy',   name:'Молочное, сыр, яйца',   icon:'🧀' },
+  { id:'bread',   name:'Хлеб и выпечка',        icon:'🍞' },
+  { id:'cans',    name:'Консервы и соусы',      icon:'🥫' },
+  { id:'grocery', name:'Бакалея и специи',      icon:'🫙' },
+  { id:'drinks',  name:'Напитки',               icon:'🍾' },
+  { id:'other',   name:'Прочее',                icon:'🛒' },
+];
+// Порядок важен: побеждает первое совпадение. Основа с пробелом ищется как фраза,
+// без пробела — как начало любого слова в названии (имя уже нормализовано: ё→е, нижний регистр).
+const DEPT_RULES = [
+  ['dairy',   ['масло слив']],
+  ['grocery', ['масло','перец черн','перец молот','перец душ','курага','чернослив','изюм']],
+  ['bread',   ['печенье','хлеб','багет','батон','лаваш','тарталет','корж','булк','сухар']],
+  ['fish',    ['сельд','лосос','семг','форел','скумбр','треск','икр','кревет','кальмар','краб','мидии']], // до «солен»: сельдь солёная — рыба
+  ['cans',    ['консерв','горошек','кукуруз','солен','маринов','оливк','маслин','майонез','кетчуп','горчиц','соус','хрен','шпрот','ананасы конс']],
+  ['fish',    ['рыб','тунец']], // после «консерв»: консервы рыбные — консервы
+  ['meat',    ['свинин','говядин','баранин','телятин','фарш','кур','утк','утка','индейк','гус','колбас','ветчин','сервелат','бекон','грудинк','сосиск','буженин','окорок','печень','язык','шей']],
+  ['dairy',   ['молок','сливк','сметан','творог','кефир','йогурт','сыр','ряженк','яйц','яйца']],
+  ['veg',     ['картоф','морков','свекл','лук','чеснок','огурц','помидор','томат','перец','капуст','кабач','баклажан','зелен','укроп','петрушк','кинз','салат','шпинат','гриб','шампиньон','яблок','груш','мандарин','апельсин','лимон','лайм','виноград','гранат','банан','киви','клюкв','брусник','ягод','авокадо','редис','сельдер','тыкв','ананас','имбир']],
+  ['grocery', ['мук','сахар','соль','специ','лавров','крахмал','рис','греч','макарон','уксус','мед','орех','какао','шоколад','разрыхл','сода','желатин','чай','кофе','ванил','корица','дрожж']],
+  ['drinks',  ['шампан','вино','вина','водк','вода','сок','морс','коньяк','пиво','лимонад','минерал','тоник','компот','ликер','виски','ром']],
+];
+function departmentOf(normName){
+  const words = normName.split(/[\s,()-]+/).filter(Boolean);
+  for(const [dep, stems] of DEPT_RULES){
+    for(const st of stems){
+      if(st.includes(' ') ? normName.includes(st) : words.some(w=>w.startsWith(st))) return dep;
+    }
+  }
+  return 'other';
+}
+
 function normalizeName(name){
   if(!name) return '';
   let s = String(name).trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ');
@@ -804,7 +738,7 @@ function toBase(qty, unit){
 function fmtQty(val, family){
   if(family==='mass'){
     if(val>=1000){ const kg=val/1000; return (kg>=10?Math.ceil(kg): (Math.ceil(kg*100)/100))+' кг'; }
-    return Math.ceil(val/10)*10+' г';
+    return Math.ceil(val/50)*50+' г';
   }
   if(family==='volume'){
     if(val>=1000){ const l=val/1000; return (l>=10?Math.ceil(l): (Math.ceil(l*100)/100))+' л'; }
@@ -818,35 +752,120 @@ function isBought(key){
   if(typeof v === 'boolean') return v;
   return !!(v && v.bought);
 }
+// сколько не хватает, если после отметки «куплено» количество в меню выросло (0 — всё куплено)
+function shortfall(g){
+  const v = state && state.purchased ? state.purchased[g.key] : undefined;
+  if(!v || !v.bought || typeof v.qty !== 'number') return 0;
+  const d = g.baseQty - v.qty;
+  return d > g.baseQty*0.001 + 1e-9 ? d : 0;
+}
+function isDone(g){ return isBought(g.key) && !shortfall(g); }
 function guestFactor(){
   const g = state.room.guests||1;
   // per-dish servings handled in aggregate
   return g;
 }
 
+/* ============================== цены ============================== */
+const PRICE_DB = window.NY_PRICES || null;
+let PRICE_INDEX = null;
+function priceIndex(){
+  if(PRICE_INDEX) return PRICE_INDEX;
+  PRICE_INDEX = {};
+  if(PRICE_DB){
+    Object.keys(PRICE_DB.items).forEach(k=>{ PRICE_INDEX[normalizeName(k)] = { key:k, e:PRICE_DB.items[k], g:PRICE_DB.pcsGrams[k]||null }; });
+    Object.keys(PRICE_DB.missing||{}).forEach(k=>{ const n=normalizeName(k); if(!PRICE_INDEX[n]) PRICE_INDEX[n] = { key:k, missing:PRICE_DB.missing[k] }; });
+    (PRICE_DB.free||[]).forEach(k=>{ const n=normalizeName(k); if(!PRICE_INDEX[n]) PRICE_INDEX[n] = { key:k, free:true }; });
+  }
+  return PRICE_INDEX;
+}
+function userPrice(nkey){ const v = state && state.prices ? state.prices[nkey] : null; return (v && !v.deleted && v.p>0) ? v : null; }
+// стоимость количества продукта; base — граммы, мл или штуки (по family)
+function costFor(nkey, family, base){
+  const up = userPrice(nkey);
+  const ix = priceIndex()[nkey];
+  const gPcs = ix && ix.g;
+  if(up){
+    if(up.per==='pcs') return family==='count' ? { sum: base*up.p, src:'user' } : null;
+    if(family==='mass' || family==='volume') return { sum: base/1000*up.p, src:'user' };
+    if(family==='count' && gPcs) return { sum: base*gPcs/1000*up.p, src:'user' };
+    return null;
+  }
+  if(ix && ix.free) return { sum:0, src:'free' };
+  if(!ix || !ix.e) return null;
+  const price = ix.e[2], amt = ix.e[4], u = ix.e[5];
+  const unitP = price/amt;
+  if(u==='pcs') return family==='count' ? { sum: base*unitP, src:'store' } : null;
+  if(family==='mass' || family==='volume') return { sum: base*unitP, src:'store' };
+  if(family==='count' && gPcs) return { sum: base*gPcs*unitP, src:'store' };
+  return null;
+}
+function fmtMoney(v){ return (Math.round(v*100)/100).toFixed(2).replace('.',',')+' р.'; }
+// стоимость блюда по количествам рецепта (без пересчёта на гостей)
+function dishCost(ings){
+  let sum=0, miss=0;
+  (ings||[]).forEach(i=>{
+    if(i.deleted || i.unit==='taste') return;
+    const q = Number(String(i.qty).replace(',','.')); const u = UNITS[i.unit];
+    if(!u || !(q>0)){ miss++; return; }
+    const n0 = normalizeName(i.name); const al = (state && state.aliases) || {}; const nk = al[n0] || n0;
+    const c = costFor(nk, u.family, q*u.k);
+    if(c) sum+=c.sum; else miss++;
+  });
+  return { sum, miss };
+}
+function openPriceModal(g){
+  const ix = priceIndex()[g.name]; const up = userPrice(g.name);
+  const perOpts = g.family==='count' ? [['pcs','за 1 шт'],['kg','за 1 кг']] : g.family==='volume' ? [['kg','за 1 л']] : [['kg','за 1 кг']];
+  let storeHtml;
+  if(ix && ix.e){
+    const [id,name,price,promo,amt,u] = ix.e;
+    const pack = u==='pcs' ? amt+' шт' : (amt===1000 ? (u==='g'?'за 1 кг':'за 1 л') : amt+(u==='g'?' г':' мл'));
+    storeHtml = `<div class="price-src"><div class="ps-h">Цена из базы · ${escapeHtml(PRICE_DB.source)}, ${PRICE_DB.date.split('-').reverse().join('.')}</div><b>${escapeHtml(name)}</b><div>${fmtMoney(price)} · ${pack}${promo?` · по акции ${fmtMoney(promo)}`:''}</div><a href="${PRICE_DB.url(id)}" target="_blank" rel="noopener">Открыть товар в E-доставке ↗</a></div>`;
+  } else {
+    storeHtml = `<div class="price-src">В базе цен этого продукта нет${ix&&ix.missing?' — '+escapeHtml(ix.missing):''}. Впишите цену сами — её увидят все.</div>`;
+  }
+  const c = costFor(g.name, g.family, g.baseQty);
+  showModal(`<h3 class="serif">${escapeHtml(g.name)}</h3>
+    <p>Нужно: ${fmtQty(g.baseQty,g.family)}${c?' · примерно '+fmtMoney(c.sum):''}</p>
+    ${storeHtml}
+    <label for="pm_p">Своя цена, р.</label>
+    <div style="display:flex;gap:8px"><input id="pm_p" type="number" min="0" step="0.01" inputmode="decimal" value="${up?up.p:''}" placeholder="например 4.50" style="flex:1"><select id="pm_per" style="width:auto">${perOpts.map(([v,t])=>`<option value="${v}" ${up&&up.per===v?'selected':''}>${t}</option>`).join('')}</select></div>
+    <p style="margin-top:6px">Своя цена заменяет цену из базы для всех участников стола.</p>
+    <div class="row">${up?'<button class="btn ghost" id="pm_reset">Вернуть цену из базы</button>':''}<button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn primary" id="pm_save">Сохранить</button></div>`);
+  document.getElementById('pm_save').addEventListener('click',()=>{
+    const v = Number(String(document.getElementById('pm_p').value).replace(',','.'));
+    if(!(v>0)){ showToast('Цена — число больше нуля'); return; }
+    const per = document.getElementById('pm_per').value;
+    commit(s=>{ s.prices = s.prices||{}; s.prices[g.name] = { p:v, per, t:Date.now(), by: me?me.id:'' }; logAction(s,'указала цену', g.name); });
+    closeModal();
+  });
+  const r = document.getElementById('pm_reset');
+  if(r) r.addEventListener('click',()=>{ commit(s=>{ s.prices = s.prices||{}; s.prices[g.name] = { deleted:true, t:Date.now(), by: me?me.id:'' }; }); closeModal(); });
+}
+
 /* ============================== aggregate shopping ============================== */
 function aggregate(){
   // returns { groups: Map key-> {name,family,baseQty,items:[{dish,qty,unit}], conflict:bool}, taste:[], unknown:[] }
   const groups = new Map();
-  const taste = [];
-  const unknown = [];
+  const tasteMap = new Map(), unknownMap = new Map();
+  // одинаковые продукты «по вкусу» и «без количества» собираем в одну строку со списком блюд
+  const pushNamed = (map, n, name, dish)=>{
+    if(!map.has(n)) map.set(n, { name, dishes:[] });
+    const x = map.get(n); if(!x.dishes.includes(dish)) x.dishes.push(dish);
+  };
   (state.dishes||[]).filter(d=>!d.deleted).forEach(d=>{
-    (d.ingredients||[]).forEach(ing=>{
+    liveIngs(d).forEach(ing=>{
       const name = (ing.name||'').trim();
       if(!name) return;
       const qty = (ing.qty===''||ing.qty==null) ? null : Number(String(ing.qty).replace(',','.'));
-      const unit = ing.unit||'g';
+      const unit = UNITS[ing.unit] ? ing.unit : 'g';
       const u = UNITS[unit];
-      if(unit==='taste'){
-        taste.push({dish:d.name, name, qty, unit});
-        return;
-      }
-      if(qty==null || isNaN(qty) || qty===0){
-        unknown.push({dish:d.name, name});
-        return;
-      }
-      if(isNaN(qty)){ unknown.push({dish:d.name,name}); return; }
-      const servings = d.servings||state.room.guests||1;
+      const n0 = normalizeName(name);
+      const nk = (state.aliases||{})[n0] || n0;
+      if(unit==='taste'){ pushNamed(tasteMap, nk, nk, d.name||'Без названия'); return; }
+      if(qty==null || isNaN(qty) || qty<=0){ pushNamed(unknownMap, nk, nk, d.name||'Без названия'); return; }
+      const servings = Math.max(1, Number(d.servings)||state.room.guests||1);
       const factor = (state.room.guests||1)/servings;
       const amount = qty*factor;
       const family = u.family;
@@ -855,7 +874,7 @@ function aggregate(){
       const aliasKey = (state.aliases||{})[n] || n;
       const key = aliasKey+'|'+family;
       if(!groups.has(key)){
-        groups.set(key,{ key, name:aliasKey, family, baseQty:0, items:[], conflict:false, units:new Set() });
+        groups.set(key,{ key, name:aliasKey, family, dept:departmentOf(aliasKey), baseQty:0, items:[], conflict:false, units:new Set() });
       }
       const g = groups.get(key);
       g.baseQty += base;
@@ -869,6 +888,8 @@ function aggregate(){
   Object.values(byName).forEach(arr=>{
     if(arr.length>1){ arr.forEach(g=>g.conflict=true); }
   });
+  const taste = Array.from(tasteMap.values()).map(x=>({ name:x.name, dish:x.dishes.join(', '), dishes:x.dishes }));
+  const unknown = Array.from(unknownMap.values()).map(x=>({ name:x.name, dish:x.dishes.join(', '), dishes:x.dishes }));
   return { groups, taste, unknown };
 }
 
@@ -888,7 +909,9 @@ function renderHeader(){
   const av = document.getElementById('avatars');
   av.innerHTML='';
   const now = Date.now();
-  (state.participants||[]).forEach(p=>{
+  const people = (state.participants||[]).filter(p=>!p.deleted);
+  // в шапке — до 4 кружков, остальные «+N»; нажатие открывает окно «Наш стол»
+  people.slice(0, people.length>4 ? 3 : 4).forEach(p=>{
     const online = (now - (p.lastSeen||0)) < 45000;
     const el = document.createElement('div');
     el.className='av';
@@ -896,8 +919,15 @@ function renderHeader(){
     el.textContent = p.emoji || '🙂';
     el.title = p.name + (online?' (онлайн)':'');
     if(!online) el.style.opacity='.4';
+    el.style.cursor='pointer';
+    el.addEventListener('click', openRoomModal);
     av.appendChild(el);
   });
+  if(people.length>4){
+    const m = document.createElement('div'); m.className='av more'; m.textContent = '+'+(people.length-3);
+    m.title = people.slice(3).map(p=>p.name).join(', ');
+    m.addEventListener('click', openRoomModal); av.appendChild(m);
+  }
   // guests input
   const gi = document.getElementById('guestsInput');
   if(gi && document.activeElement!==gi) gi.value = state.room.guests;
@@ -928,6 +958,8 @@ function renderTable(){
   const slot = document.getElementById('tableSlot');
   if(!slot || !state) return;
   const dishes = (state.dishes||[]).filter(d=>!d.deleted);
+  // живой 3D-стол; если WebGL нет — остаётся плоский овал ниже
+  if(window.Table3D && Table3D.supported && Table3D.mount(slot)){ Table3D.sync(dishes, state); return; }
   if(dishes.length===0){
     slot.innerHTML = `<div class="table-wrap"><div class="table-oval"><div class="table-empty">Пустой стол — добавьте блюда,<br>и они появятся здесь</div></div></div>`;
     return;
@@ -971,7 +1003,7 @@ function renderMenu(){
     addBtn.addEventListener('click',()=> openDishEditor(null, c.id));
     sec.appendChild(addBtn);
     const presetBtn = document.createElement('button');
-    presetBtn.className='add-dish'; presetBtn.textContent='★ Из пресета';
+    presetBtn.className='add-dish'; presetBtn.textContent='★ Из каталога: готовые блюда с ценой';
     presetBtn.style.marginTop='6px';
     presetBtn.addEventListener('click',()=> openPresetPicker(c.id));
     sec.appendChild(presetBtn);
@@ -991,7 +1023,9 @@ function renderDish(d){
   const meta = document.createElement('div'); meta.className='meta';
   meta.innerHTML = '';
   const mtxt = document.createElement('span');
-  mtxt.textContent = (assignee? assignee.emoji+' '+assignee.name : 'без исполнителя') + ' · ' + (d.servings||state.room.guests)+' порц.';
+  const dc = dishCost(liveIngs(d)); const dServ = Math.max(1, Number(d.servings)||state.room.guests||1);
+  mtxt.textContent = (assignee? assignee.emoji+' '+assignee.name : 'без исполнителя') + ' · ' + (d.servings||state.room.guests)+' порц.'
+    + (dc.sum>0 ? ' · ≈ '+fmtMoney(dc.sum*(state.room.guests||1)/dServ)+' на стол' : '');
   meta.appendChild(mtxt);
   const st = document.createElement('span'); st.className='status'+(d.status==='done'?' done':''); st.textContent=statusText;
   st.addEventListener('click',()=> commit(s=>{ const x=s.dishes.find(y=>y.id===d.id); if(x){ const was=x.status; x.status = x.status==='done'?'planned':'done'; touch(x); logAction(s, x.status==='done'?'отметила готовым':'вернула в план', x.name); } }));
@@ -1001,7 +1035,7 @@ function renderDish(d){
   const actions = document.createElement('div'); actions.className='actions';
   const editBtn = document.createElement('button'); editBtn.className='btn-sm'; editBtn.textContent='Редактировать';
   editBtn.addEventListener('click',()=> openDishEditor(d.id));
-  const ingToggle = document.createElement('button'); ingToggle.className='btn-sm'; ingToggle.textContent='Ингредиенты ('+(d.ingredients||[]).length+')';
+  const ingToggle = document.createElement('button'); ingToggle.className='btn-sm'; ingToggle.textContent='Ингредиенты ('+liveIngs(d).length+')';
   ingToggle.addEventListener('click',()=>{ openDishId = openDishId===d.id?null:d.id; renderMenu(); });
   const delBtn = document.createElement('button'); delBtn.className='btn-sm danger'; delBtn.textContent='Удалить';
   delBtn.addEventListener('click',()=> confirmDeleteDish(d.id));
@@ -1010,25 +1044,27 @@ function renderDish(d){
 
   // ingredients
   const ings = document.createElement('div'); ings.className='ingredients';
-  (d.ingredients||[]).forEach(ing=>{
+  liveIngs(d).forEach(ing=>{
     const r = document.createElement('div'); r.className='ing-row';
     const ni = document.createElement('input'); ni.type='text'; ni.value=ing.name||''; ni.placeholder='Ингредиент';
-    ni.addEventListener('change', e=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.name=e.target.value; touch(dd); logAction(s, 'изменила ингредиент', dd.name); } }));
+    ni.addEventListener('change', e=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.name=e.target.value; touchIng(dd, ii); logAction(s, 'изменила ингредиент', dd.name); } }));
     const qi = document.createElement('input'); qi.type='text'; qi.inputMode='decimal'; qi.value=ing.qty==null?'':ing.qty; qi.placeholder='кол-во';
     qi.addEventListener('change', e=>{
       const v=e.target.value.trim().replace(',','.');
-      commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.qty = v===''?null:(isNaN(Number(v))?null:Number(v)); touch(dd); logAction(s, 'изменила количество', dd.name); } });
+      const num = Number(v);
+      if(v!=='' && (isNaN(num) || num<=0)){ showToast('Количество — число больше нуля'); e.target.value = ing.qty==null?'':ing.qty; return; }
+      commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.qty = v===''?null:num; touchIng(dd, ii); logAction(s, 'изменила количество', dd.name); } });
     });
     const sel = document.createElement('select');
     UNIT_ORDER.forEach(u=>{ const o=document.createElement('option'); o.value=u; o.textContent=UNITS[u].label; if(u===ing.unit) o.selected=true; sel.appendChild(o); });
-    sel.addEventListener('change', e=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.unit=e.target.value; touch(dd); logAction(s, 'изменила единицу', dd.name); } }));
+    sel.addEventListener('change', e=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.unit=e.target.value; touchIng(dd, ii); logAction(s, 'изменила единицу', dd.name); } }));
     const del = document.createElement('button'); del.className='del'; del.textContent='×';
-    del.addEventListener('click',()=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); dd.ingredients = dd.ingredients.filter(x=>x.id!==ing.id); touch(dd); logAction(s, 'удалила ингредиент', dd.name); }));
+    del.addEventListener('click',()=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.deleted=true; touchIng(dd, ii); logAction(s, 'удалила ингредиент', (ii.name||'')+' · '+dd.name); } }));
     r.appendChild(ni); r.appendChild(qi); r.appendChild(sel); r.appendChild(del);
     ings.appendChild(r);
   });
   const addIng = document.createElement('button'); addIng.className='add-ing'; addIng.textContent='+ ингредиент';
-  addIng.addEventListener('click',()=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); dd.ingredients.push({id:uid('i'),name:'',qty:null,unit:'g'}); touch(dd); logAction(s, 'добавила ингредиент', dd.name); }));
+  addIng.addEventListener('click',()=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ni={id:uid('i'),name:'',qty:null,unit:'g'}; dd.ingredients.push(ni); touchIng(dd, ni); logAction(s, 'добавила ингредиент', dd.name); }));
   ings.appendChild(addIng);
   if(d.notes){
     const n = document.createElement('div'); n.className='meta'; n.style.marginTop='6px'; n.textContent='📝 '+d.notes; ings.appendChild(n);
@@ -1051,42 +1087,46 @@ function renderShopping(){
   const groups = Array.from(agg.groups.values()).sort((a,b)=> a.name.localeCompare(b.name,'ru'));
   if(groups.length===0 && agg.taste.length===0){
     const e = document.createElement('div'); e.className='empty-cat'; e.style.color='var(--muted)'; e.textContent='Добавьте блюда — здесь появится список покупок.'; body.appendChild(e);
-    const pe = document.createElement('button'); pe.className='btn-sm'; pe.style.marginTop='10px'; pe.textContent='Цены';
-    pe.addEventListener('click', ()=> openPriceModal());
-    body.appendChild(pe);
     updateReceiptClass(false);
     return;
   }
-  // group by family sections
-  const families = ['mass','volume','count'];
-  families.forEach(fam=>{
-    const gs = groups.filter(g=>g.family===fam);
+  let moneyTotal = 0, moneyMiss = 0;
+  // разделы по отделам магазина, внутри — по алфавиту
+  DEPARTMENTS.forEach(dep=>{
+    const gs = groups.filter(g=>g.dept===dep.id).sort((a,b)=>a.name.localeCompare(b.name,'ru') || a.family.localeCompare(b.family));
     if(gs.length===0) return;
-    const sec = document.createElement('div'); sec.className='section';
+    const doneN = gs.filter(isDone).length;
+    let secSum = 0;
+    const sec = document.createElement('div'); sec.className='section'+(doneN===gs.length?' done':'');
     const t = document.createElement('div'); t.className='section-title';
-    t.textContent = fam==='mass'?'Вес':fam==='volume'?'Объём':'Штуки';
+    const ico = document.createElement('span'); ico.className='ico'; ico.textContent = dep.icon;
+    const tn = document.createElement('span'); tn.textContent = dep.name;
+    const cnt = document.createElement('span'); cnt.className='cnt'; cnt.textContent = doneN+'/'+gs.length;
+    const ssum = document.createElement('span'); ssum.className='ssum';
+    t.appendChild(ico); t.appendChild(tn); t.appendChild(cnt); t.appendChild(ssum);
     sec.appendChild(t);
     gs.forEach(g=>{
       const line = document.createElement('div');
-      const bought = isBought(g.key);
+      const bought = isDone(g);
+      const short = shortfall(g);
       line.className='line'+(bought?' bought':'');
       const nm = document.createElement('span'); nm.className='name'; nm.textContent = g.name;
       if(g.conflict){ const b=document.createElement('span'); b.className='pill'; b.textContent='⚠ единицы'; nm.appendChild(b); }
+      if(short){ const b=document.createElement('span'); b.className='pill more'; b.textContent='докупить '+fmtQty(short, g.family); nm.appendChild(b); }
       const q = document.createElement('span'); q.className='qty'; q.textContent = fmtQty(g.baseQty, g.family);
+      const cst = costFor(g.name, g.family, g.baseQty);
+      if(cst){ secSum += cst.sum; moneyTotal += cst.sum; } else moneyMiss++;
+      const pr = document.createElement('button'); pr.type='button';
+      pr.className = 'price' + (cst ? (cst.src==='user'?' user':'') : ' none');
+      pr.textContent = cst ? (cst.src==='free' ? 'бесплатно' : fmtMoney(cst.sum)) : 'цена?';
+      pr.title = cst ? (cst.src==='user' ? 'Своя цена — нажмите, чтобы изменить' : 'Цена из базы Евроопта — нажмите, чтобы посмотреть товар или вписать свою') : 'Нет цены — нажмите, чтобы вписать';
+      pr.addEventListener('click', ()=> openPriceModal(g));
       const cb = document.createElement('input'); cb.type='checkbox'; cb.checked=bought; cb.style.marginLeft='6px';
-      cb.addEventListener('change',()=> commit(s=>{ s.purchased[g.key] = { bought: cb.checked, t: Date.now() }; logAction(s, cb.checked?'купила':'сняла отметку', g.name); }));
+      cb.addEventListener('change',()=> commit(s=>{ s.purchased[g.key] = { bought: cb.checked, t: Date.now(), qty: cb.checked ? g.baseQty : undefined }; logAction(s, cb.checked?'купила':'сняла отметку', g.name); }));
       const left = document.createElement('span'); left.style.display='flex'; left.style.alignItems='center'; left.style.gap='6px'; left.style.flex='1'; left.style.minWidth='0';
       left.appendChild(nm);
       const right = document.createElement('span'); right.style.display='flex'; right.style.alignItems='center'; right.style.gap='6px';
-            const pr = priceFor(g);
-      const ps = document.createElement('button');
-      ps.type = 'button';
-      ps.className = 'price-btn';
-      ps.title = 'Изменить цену';
-      ps.textContent = pr ? ('≈ '+fmtMoney(pr.cost)+' руб.'+(pr.own?' ✎':'')) : '＋ цена';
-      ps.addEventListener('click', ()=> openPriceModal(g.name));
-      right.appendChild(ps);
-      right.appendChild(q); right.appendChild(cb);
+      right.appendChild(q); right.appendChild(pr); right.appendChild(cb);
       line.appendChild(left); line.appendChild(right);
       // expand details
       const det = document.createElement('div'); det.className='from';
@@ -1097,6 +1137,7 @@ function renderShopping(){
         const c = document.createElement('div'); c.className='conflict'; c.textContent='⚠ разные единицы для одного продукта — проверьте вручную'; sec.appendChild(c);
       }
     });
+    if(secSum>0) ssum.textContent = fmtMoney(secSum);
     body.appendChild(sec);
   });
   // taste
@@ -1127,34 +1168,29 @@ function renderShopping(){
   }
   // total
   const total = document.createElement('div'); total.className='total';
-  const npos = groups.length + agg.taste.length + agg.unknown.length;
-  const boughtCount = groups.filter(g=>isBought(g.key)).length;
-  let totalCost = 0, pricedCount = 0;
-  groups.forEach(g=>{ const pr = priceFor(g); if(pr){ totalCost += pr.cost; pricedCount++; } });
-  total.innerHTML = `<span>Позиций: ${npos}</span><span>Куплено: ${boughtCount}</span>`+
-    (pricedCount ? `<span style="color:var(--cranberry);font-weight:600">≈ ${fmtMoney(totalCost)} руб.</span>` : '');
+  // «по вкусу» и «уточнить» не отмечаются, поэтому в счёт покупок не входят
+  const npos = groups.length;
+  const boughtCount = groups.filter(isDone).length;
+  total.innerHTML = `<span>Купить: ${npos}</span><span>Куплено: ${boughtCount} из ${npos}</span>`;
   body.appendChild(total);
-  if(pricedCount){
-    const ownCount = groups.filter(g=>{ const pr = priceFor(g); return pr && pr.own; }).length;
-    const pn = document.createElement('div');
-    pn.style.fontSize='10px'; pn.style.color='var(--muted)'; pn.style.marginTop='4px'; pn.style.lineHeight='1.3';
-    pn.textContent = PRICE_NOTE + (ownCount ? ' Своих цен: '+ownCount+'.' : '');
-    body.appendChild(pn);
-  }
+  // деньги
+  const money = document.createElement('div'); money.className='money';
+  money.innerHTML = `<div class="m-row"><span>Примерно на всё</span><b>${fmtMoney(moneyTotal)}</b></div>`
+    + (moneyMiss ? `<div class="m-miss">Без цены: ${moneyMiss} поз. — нажмите «цена?» в строке</div>` : '')
+    + (PRICE_DB ? `<div class="m-src">Цены: ${escapeHtml(PRICE_DB.source)}, ${PRICE_DB.date.split('-').reverse().join('.')}. Считаем по нужному количеству, без остатков упаковок.</div>` : '');
+  body.appendChild(money);
   // actions
   const act = document.createElement('div'); act.className='actions';
   const copyBtn = document.createElement('button'); copyBtn.className='btn-sm'; copyBtn.textContent='Скопировать списком';
   copyBtn.addEventListener('click', copyShoppingList);
-  const priceBtn = document.createElement('button'); priceBtn.className='btn-sm'; priceBtn.textContent='Цены';
-  priceBtn.addEventListener('click', ()=> openPriceModal());
   const clearBtn = document.createElement('button'); clearBtn.className='btn-sm'; clearBtn.textContent='Сбросить отметки';
   clearBtn.addEventListener('click',()=> commit(s=>{
     Object.keys(s.purchased||{}).forEach(k=>{ s.purchased[k] = { bought:false, t: Date.now() }; });
   }));
-  act.appendChild(copyBtn); act.appendChild(priceBtn); act.appendChild(clearBtn);
+  act.appendChild(copyBtn); act.appendChild(clearBtn);
   body.appendChild(act);
   // stamp
-  const allBought = groups.length>0 && groups.every(g=>isBought(g.key));
+  const allBought = groups.length>0 && groups.every(isDone);
   const receipt = document.getElementById('receipt');
   receipt.classList.toggle('allbought', allBought);
   updateReceiptClass(allBought);
@@ -1176,14 +1212,18 @@ function updateBanner(){
 function copyShoppingList(){
   const agg = aggregate();
   const lines = [];
-  Array.from(agg.groups.values()).sort((a,b)=>a.name.localeCompare(b.name,'ru')).forEach(g=>{
-    const pr = priceFor(g);
-    lines.push(`${g.name.toUpperCase()} — ${fmtQty(g.baseQty,g.family)}${pr?' ≈ '+fmtMoney(pr.cost)+' руб.':''}${isBought(g.key)?' (куплено)':''}`);
+  const all = Array.from(agg.groups.values());
+  let sumAll = 0;
+  DEPARTMENTS.forEach(dep=>{
+    const gs = all.filter(g=>g.dept===dep.id).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+    if(!gs.length) return;
+    lines.push('', dep.icon+' '+dep.name.toUpperCase());
+    gs.forEach(g=>{ const sh=shortfall(g); const c=costFor(g.name,g.family,g.baseQty); if(c) sumAll+=c.sum; lines.push(`${g.name} — ${fmtQty(g.baseQty,g.family)}${c?' · ≈'+fmtMoney(c.sum):''}${sh?' (докупить '+fmtQty(sh,g.family)+')':isDone(g)?' (куплено)':''}`); });
   });
-  agg.taste.forEach(x=> lines.push(`${x.name.toUpperCase()} — по вкусу`));
-  agg.unknown.forEach(x=> lines.push(`${x.name.toUpperCase()} — ? уточнить`));
-  let tc = 0; Array.from(agg.groups.values()).forEach(g=>{ const pr = priceFor(g); if(pr) tc += pr.cost; });
-  if(tc > 0){ lines.push(''); lines.push('ИТОГО ≈ '+fmtMoney(tc)+' руб. (ориентировочно, Минск дек 2026; свои цены — в приложении)'); }
+  if(agg.taste.length || agg.unknown.length) lines.push('');
+  agg.taste.forEach(x=> lines.push(`${x.name} — по вкусу`));
+  agg.unknown.forEach(x=> lines.push(`${x.name} — ? уточнить (${x.dish})`));
+  if(sumAll>0) lines.push('', 'ИТОГО примерно: '+fmtMoney(sumAll)+(PRICE_DB?' (цены '+PRICE_DB.source+', '+PRICE_DB.date.split('-').reverse().join('.')+')':''));
   const txt = 'СПИСОК ПОКУПОК · '+state.room.title+'\n'+lines.join('\n');
   if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>showToast('Скопировано'));
   else { const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Скопировано'); }
@@ -1201,7 +1241,7 @@ function openEntryModal(){
   const rooms = listRooms();
   showModal(`
     <h3 class="serif">Войти в комнату</h3>
-    <p>Введите имя и код комнаты. Без регистрации — данные хранятся в этом браузере.</p>
+    <p>${CLOUD.db ? 'Введите имя. Код — это название общего стола: оставьте <b>OLIVIER-27</b>, чтобы сесть за общий стол, или введите код, который дали друзья.' : 'Введите имя и код комнаты. Без регистрации — данные хранятся в этом браузере.'}</p>
     <label>Ваше имя</label>
     <input id="m_name" value="${me?escapeHtml(me.name):''}" placeholder="Маша">
     <p style="margin:6px 0 2px;font-size:12px;color:var(--muted)">Быстрый выбор:</p>
@@ -1244,18 +1284,25 @@ function listRooms(){
 
 function enterRoom(name, code){
   loadMe();
-  if(!me){ me = { id:uid('p'), name, color:COLORS[Math.floor(Math.random()*COLORS.length)], emoji:EMOJI_LIST[Math.floor(Math.random()*EMOJI_LIST.length)] }; }
-  else { me.name=name; }
+  if(!me){ me = { id:uid('p'), name, color:COLORS[Math.floor(Math.random()*COLORS.length)], emoji:EMOJI_LIST[Math.floor(Math.random()*EMOJI_LIST.length)], updatedAt:Date.now() }; }
+  else if(me.name!==name){ me.name=name; me.updatedAt=Date.now(); }
   saveMe();
   currentRoomCode = code;
   let doc = loadRoom(code);
   if(!doc){ doc = defaultRoom(code, 'Ламповая посиделка'); }
   // ensure participant
-  if(!doc.participants.find(p=>p.id===me.id)) doc.participants.push({id:me.id,name:me.name,color:me.color,emoji:me.emoji,lastSeen:Date.now()});
-  else { const p=doc.participants.find(x=>x.id===me.id); p.name=me.name; p.color=me.color; p.emoji=me.emoji; p.lastSeen=Date.now(); }
+  if(!doc.participants.find(p=>p.id===me.id)) doc.participants.push({id:me.id,name:me.name,color:me.color,emoji:me.emoji,lastSeen:Date.now(),updatedAt:Date.now()});
+  else {
+    const p=doc.participants.find(x=>x.id===me.id);
+    // кто правил позже — я на этом устройстве или кто-то в окне «Наш стол»
+    if((me.updatedAt||0) >= (p.updatedAt||0)){ if(p.name!==me.name || p.deleted){ p.updatedAt=Math.max(me.updatedAt||0, Date.now()); } p.name=me.name; p.color=me.color; p.emoji=me.emoji; }
+    else { me.name=p.name; me.color=p.color||me.color; me.emoji=p.emoji||me.emoji; me.updatedAt=p.updatedAt; saveMe(); }
+    if(p.deleted){ p.deleted=false; p.updatedAt=Date.now(); }
+    p.lastSeen=Date.now();
+  }
   state = doc;
-  adoptPricesFromState();
   saveRoom(state);
+  cloudJoin(code);
   // presence heartbeat (avoid stacking intervals)
   if(window.__hb){ clearInterval(window.__hb); }
   window.__hb = setInterval(()=>{ if(state){ const p=state.participants.find(x=>x.id===me.id); if(p){ p.lastSeen=Date.now(); saveRoom(state); } } },15000);
@@ -1269,7 +1316,9 @@ function openShareModal(){
   const json = JSON.stringify(state);
   showModal(`
     <h3 class="serif">Поделиться меню</h3>
-    <p>Код комнаты <b>${escapeHtml(state.room.code)}</b> сам по себе не связывает устройства — передайте меню ссылкой или файлом.${Object.keys(priceOverrides).length ? ' Свои цены ('+Object.keys(priceOverrides).length+') идут вместе с меню.' : ''}</p>
+    ${CLOUD.db
+      ? `<p><b>Стол уже общий.</b> Меню хранится на сервере: все, кому открыт этот сайт, видят его и могут править. Отправьте друзьям ссылку на эту страницу и попросите войти с кодом <b>${escapeHtml(state.room.code)}</b>.</p>`
+      : `<p>Код комнаты <b>${escapeHtml(state.room.code)}</b> сам по себе не связывает устройства — передайте меню ссылкой или файлом.</p>`}
     <div class="tabs">
       <div class="tab active" data-t="link">Ссылка</div>
       <div class="tab" data-t="file">Файл JSON</div>
@@ -1372,23 +1421,11 @@ function validateIncoming(incoming){
       if(ing.qty !== null && ing.qty !== undefined && (typeof ing.qty !== 'number' || isNaN(ing.qty))) ing.qty=null;
     });
   });
+  migrateDishes(incoming);
   if(!incoming.purchased || typeof incoming.purchased !== 'object') incoming.purchased={};
   Object.keys(incoming.purchased).forEach(k=>{
     const v = incoming.purchased[k];
     if(typeof v === 'boolean') incoming.purchased[k] = { bought: v, t: 0 };
-  });
-  if(!incoming.prices || typeof incoming.prices !== 'object' || Array.isArray(incoming.prices)) incoming.prices={};
-  Object.keys(incoming.prices).forEach(k=>{
-    const v = Number(incoming.prices[k]);
-    if(!isFinite(v) || v<=0) delete incoming.prices[k]; else incoming.prices[k]=Math.round(v*100)/100;
-  });
-  if(typeof incoming.priceRev !== 'number') incoming.priceRev = 0;
-  const legacyCats = {snacks:'appetizers', hot:'mains', dessert:'desserts'};
-  const validCats = new Set(CATEGORIES.map(c=>c.id));
-  incoming.dishes.forEach(d=>{
-    if(!d) return;
-    if(legacyCats[d.category]) d.category = legacyCats[d.category];
-    if(!validCats.has(d.category)) d.category = 'mains';
   });
   return true;
 }
@@ -1407,19 +1444,13 @@ function handleIncoming(incoming){
   document.getElementById('imp_cancel').addEventListener('click', closeModal);
   document.getElementById('imp_replace').addEventListener('click', ()=>{
     state = incoming; currentRoomCode = incoming.room.code;
-    priceOverrides = Object.assign({}, incoming.prices||{});
-    pricesRev = incoming.priceRev || Date.now();
-    state.prices = Object.assign({}, priceOverrides);
-    state.priceRev = pricesRev;
-    savePrices();
-    saveRoom(state); closeModal(); renderAll(); showToast('Меню заменено');
+    saveRoom(state); cloudJoin(currentRoomCode); closeModal(); renderAll(); showToast('Меню заменено');
     if(!me) openEntryModal();
   });
   document.getElementById('imp_merge').addEventListener('click', ()=>{
     if(!state){ state = incoming; currentRoomCode=incoming.room.code; }
     else { state = mergeRooms(state, incoming); currentRoomCode = state.room.code; }
-    adoptPricesFromState();
-    saveRoom(state); closeModal(); renderAll(); showToast('Меню объединено');
+    syncMe(); saveRoom(state); closeModal(); renderAll(); showToast('Меню объединено');
     if(!me) openEntryModal();
   });
 }
@@ -1428,7 +1459,7 @@ function handleIncoming(incoming){
 function openDishEditor(dishId, category){
   const d = dishId ? state.dishes.find(x=>x.id===dishId) : null;
   const cats = CATEGORIES.map(c=>`<option value="${c.id}" ${d&&d.category===c.id||(!d&&category===c.id)?'selected':''}>${c.icon} ${c.name}</option>`).join('');
-     const participants = state.participants.map(p=>`<option value="${escapeHtml(p.id)}" ${d&&d.assignee===p.id?'selected':''}>${escapeHtml(p.emoji)} ${escapeHtml(p.name)}</option>`).join('');
+     const participants = state.participants.filter(p=>!p.deleted || (d && d.assignee===p.id)).map(p=>`<option value="${escapeHtml(p.id)}" ${d&&d.assignee===p.id?'selected':''}>${escapeHtml(p.emoji)} ${escapeHtml(p.name)}</option>`).join('');
   showModal(`
     <h3 class="serif">${d?'Редактировать блюдо':'Новое блюдо'}</h3>
     <label>Название</label>
@@ -1436,7 +1467,8 @@ function openDishEditor(dishId, category){
     <label>Категория</label>
     <select id="de_cat">${cats}</select>
     <label>Кто готовит</label>
-    <select id="de_assign"><option value="">— не выбрано —</option>${participants}</select>
+    <select id="de_assign"><option value="">— не выбрано —</option>${participants}<option value="__new">＋ другой человек…</option></select>
+    <input id="de_newp" placeholder="Имя, например «Бабушка»" style="display:none;margin-top:6px">
     <label>Порций (в рецепте)</label>
     <input id="de_serv" type="number" min="1" value="${escapeHtml(String(d?d.servings||state.room.guests:state.room.guests))}">
     <label>Заметка</label>
@@ -1446,20 +1478,25 @@ function openDishEditor(dishId, category){
       <button class="btn primary" id="de_save">Сохранить</button>
     </div>
   `);
+  const asel = document.getElementById('de_assign'), newp = document.getElementById('de_newp');
+  asel.addEventListener('change', ()=>{ newp.style.display = asel.value==='__new' ? '' : 'none'; if(asel.value==='__new') newp.focus(); });
   document.getElementById('de_save').addEventListener('click',()=>{
     const name = document.getElementById('de_name').value.trim();
     if(!name){ showToast('Введите название'); return; }
     const cat = document.getElementById('de_cat').value;
-    const assign = document.getElementById('de_assign').value;
-    const serv = Number(document.getElementById('de_serv').value)||state.room.guests;
+    let assign = asel.value;
+    const newName = newp.value.trim();
+    if(assign==='__new' && !newName){ showToast('Впишите имя'); newp.focus(); return; }
+    const serv = Math.max(1, Math.min(200, Math.round(Number(document.getElementById('de_serv').value)||state.room.guests)));
     const notes = document.getElementById('de_notes').value.trim();
     commit(s=>{
+      if(assign==='__new'){ const p = addParticipant(s, newName); assign = p.id; }
       if(d){
         const x = s.dishes.find(y=>y.id===dishId);
         x.name=name; x.category=cat; x.assignee=assign||null; x.servings=serv; x.notes=notes; touch(x);
         logAction(s, 'изменила блюдо', name);
       } else {
-        s.dishes.push({ id:uid('d'), category:cat, name, assignee:assign||null, status:'planned', servings:serv, notes, ingredients:[], updatedAt:Date.now(), updatedBy:me?me.id:'system', deleted:false });
+        s.dishes.push({ id:uid('d'), category:cat, name, assignee:assign||null, status:'planned', servings:serv, notes, ingredients:[], updatedAt:Date.now(), fieldsAt:Date.now(), updatedBy:me?me.id:'system', deleted:false });
         logAction(s, 'добавила блюдо', name);
       }
     });
@@ -1467,34 +1504,90 @@ function openDishEditor(dishId, category){
   });
 }
 
-function openPresetPicker(category){
-  const list = PRESETS.filter(p=>!category || p.category===category);
-  const opts = (list.length?list:PRESETS).map((p,i)=>`
-    <button class="btn ghost" style="width:100%;text-align:left;margin-bottom:6px" data-idx="${i}">
-      <b>${escapeHtml(p.name)}</b> <span style="color:var(--muted);font-size:12px">· ${escapeHtml((CATEGORIES.find(c=>c.id===p.category)||{}).name||p.category)} · ${p.servings} порц.</span>
-    </button>`).join('');
-  showModal(`
-    <h3 class="serif">Добавить из пресета</h3>
-    <p style="font-size:13px;color:var(--muted)">Выберите готовое блюдо — ингредиенты подставятся автоматически.</p>
-    <div style="max-height:320px;overflow:auto">${opts||'<p>Нет пресетов для этой категории</p>'}</div>
-    <div class="row"><button class="btn ghost" onclick="closeModal()">Отмена</button></div>
-  `);
-  document.querySelectorAll('[data-idx]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const p = (list.length?list:PRESETS)[Number(btn.dataset.idx)];
-      commit(s=>{
-        s.dishes.push({
-          id:uid('d'), category:p.category, name:p.name, assignee:null, status:'planned',
-          servings:p.servings, notes:p.notes||'',
-          ingredients:(p.ingredients||[]).map(i=>({id:uid('i'),name:i.name,qty:i.qty,unit:i.unit})),
-          updatedAt:Date.now(), updatedBy:me?me.id:'system', deleted:false
-        });
-        logAction(s, 'добавила блюдо из пресета', p.name);
-      });
-      closeModal();
-      showToast('Добавлено: '+p.name);
-    });
+function addPresetDish(s, p){
+  s.dishes.push({
+    id:uid('d'), category:p.category, name:p.name, assignee:null, status:'planned',
+    servings:p.servings, notes:p.notes||'',
+    ingredients:(p.ingredients||[]).map(i=>({id:uid('i'),name:i.name,qty:i.qty,unit:i.unit,updatedAt:Date.now()})),
+    updatedAt:Date.now(), fieldsAt:Date.now(), updatedBy:me?me.id:'system', deleted:false
   });
+}
+function openPresetPicker(category){
+  const SETS = window.NY_SETS || [];
+  let cat = category || 'all', q = '';
+  const guests = Math.max(1, state.room.guests||1);
+  const norm = x=>String(x||'').toLowerCase().replace(/ё/g,'е');
+  const inMenu = ()=> new Set((state.dishes||[]).filter(d=>!d.deleted).map(d=>norm(d.name)));
+  const costP = p=>{ const c = dishCost(p.ingredients); return { all: c.sum*guests/Math.max(1,p.servings), per: c.sum/Math.max(1,p.servings), miss:c.miss }; };
+  const chips = [['all','Все','🍽']].concat(CATEGORIES.map(c=>[c.id,c.name,c.icon])).concat(SETS.length?[['sets','Готовые наборы','🎁']]:[]);
+  showModal(`
+    <div class="pc-head">
+      <div><h3 class="serif">Каталог блюд</h3>
+      <p>${PRESETS.length} новогодних блюд с составом. Цена — на ${guests} ${guests%10===1&&guests%100!==11?'гостя':'гостей'} по ценам ${PRICE_DB?escapeHtml(PRICE_DB.source)+' на '+PRICE_DB.date.split('-').reverse().join('.'):'—'}.</p></div>
+      <button class="btn ghost pc-x" onclick="closeModal()" aria-label="Закрыть">✕</button>
+    </div>
+    <input id="pc_q" type="search" placeholder="Поиск: блюдо или продукт — например, «сёмга»">
+    <div class="pc-chips" id="pc_chips">${chips.map(([id,n,ic])=>`<button type="button" data-cat="${id}" class="${id===cat?'on':''}">${ic} ${escapeHtml(n)}</button>`).join('')}</div>
+    <div class="pc-grid" id="pc_grid"></div>
+  `);
+  document.querySelector('#modalSlot .modal').classList.add('wide');
+  const grid = document.getElementById('pc_grid');
+  function draw(){
+    const have = inMenu();
+    const qq = norm(q).trim();
+    if(cat==='sets'){
+      const list = SETS.filter(st=> !qq || norm(st.name+' '+st.note+' '+st.dishes.join(' ')).includes(qq));
+      grid.innerHTML = list.map((st,i)=>{
+        const ps = st.dishes.map(n=>PRESETS.find(p=>p.name===n)).filter(Boolean);
+        const sum = ps.reduce((a,p)=>a+costP(p).all,0);
+        const fresh = ps.filter(p=>!have.has(norm(p.name))).length;
+        return `<article class="pc-card set">
+          <div class="pc-top"><span class="pc-cat">🎁 Набор · ${ps.length} блюд</span><span class="pc-price">≈ ${fmtMoney(sum)}</span></div>
+          <h4>${escapeHtml(st.name)}</h4>
+          <div class="pc-meta">${escapeHtml(st.note)}</div>
+          <ul class="pc-ings">${ps.map(p=>`<li>${have.has(norm(p.name))?'✓ ':''}${escapeHtml(p.name)}</li>`).join('')}</ul>
+          <button class="btn primary pc-add" data-set="${SETS.indexOf(st)}" ${fresh?'':'disabled'}>${fresh?(fresh===ps.length?'Добавить весь набор':'Добавить недостающие ('+fresh+')'):'Всё уже в меню'}</button>
+        </article>`;
+      }).join('') || '<p class="pc-empty">Ничего не нашлось</p>';
+    } else {
+      const list = PRESETS.filter(p=> (cat==='all' || p.category===cat) && (!qq || norm(p.name+' '+(p.notes||'')+' '+p.ingredients.map(i=>i.name).join(' ')).includes(qq)));
+      grid.innerHTML = list.map(p=>{
+        const c = CATEGORIES.find(x=>x.id===p.category)||{name:p.category,icon:'',color:'#999'};
+        const cp = costP(p);
+        const already = have.has(norm(p.name));
+        const ingList = p.ingredients.map(i=>`<li><span>${escapeHtml(i.name)}</span><span>${i.unit==='taste'?'по вкусу':escapeHtml(String(i.qty).replace('.',','))+' '+UNITS[i.unit].label}</span></li>`).join('');
+        return `<article class="pc-card" style="--cat-color:${c.color}">
+          <div class="pc-top"><span class="pc-cat">${c.icon} ${escapeHtml(c.name)}</span><span class="pc-price">${cp.all>0?'≈ '+fmtMoney(cp.all):'—'}</span></div>
+          <h4>${escapeHtml(p.name)}</h4>
+          <div class="pc-meta">рецепт на ${p.servings} порц.${cp.per>0?' · ≈ '+fmtMoney(cp.per)+' за порцию':''}${cp.miss?' · без цены: '+cp.miss:''}</div>
+          ${p.notes?`<div class="pc-notes">${escapeHtml(p.notes)}</div>`:''}
+          <details><summary>Состав · ${p.ingredients.length}</summary><ul class="pc-ings">${ingList}</ul></details>
+          <button class="btn ${already?'ghost':'primary'} pc-add" data-name="${escapeHtml(p.name)}">${already?'✓ Уже в меню · ещё раз':'Добавить в меню'}</button>
+        </article>`;
+      }).join('') || '<p class="pc-empty">Ничего не нашлось — попробуйте другое слово</p>';
+    }
+    grid.querySelectorAll('.pc-add').forEach(b=> b.addEventListener('click', ()=>{
+      if(b.dataset.set!=null){
+        const st = SETS[Number(b.dataset.set)]; const have2 = inMenu();
+        const ps = st.dishes.map(n=>PRESETS.find(p=>p.name===n)).filter(p=>p && !have2.has(norm(p.name)));
+        commit(s=>{ ps.forEach(p=>addPresetDish(s,p)); logAction(s,'добавила набор', st.name); });
+        showToast('Добавлено блюд: '+ps.length);
+      } else {
+        const p = PRESETS.find(x=>x.name===b.dataset.name);
+        commit(s=>{ addPresetDish(s,p); logAction(s,'добавила блюдо из каталога', p.name); });
+        showToast('Добавлено: '+p.name);
+      }
+      draw();
+    }));
+  }
+  document.getElementById('pc_q').addEventListener('input', e=>{ q = e.target.value; draw(); });
+  document.getElementById('pc_chips').addEventListener('click', e=>{
+    const b = e.target.closest('[data-cat]'); if(!b) return;
+    cat = b.dataset.cat;
+    document.querySelectorAll('#pc_chips button').forEach(x=>x.classList.toggle('on', x===b));
+    draw();
+  });
+  draw();
 }
 
 function confirmDeleteDish(id){
@@ -1513,6 +1606,85 @@ function confirmDeleteDish(id){
   document.getElementById('del_yes').addEventListener('click', closeModal, {once:true});
 }
 
+// после слияния: если меня переименовали на другом устройстве — запомнить новое имя
+function syncMe(){
+  if(!me || !state) return;
+  const p = state.participants.find(x=>x.id===me.id);
+  if(p && !p.deleted && (p.updatedAt||0) > (me.updatedAt||0)){ me.name=p.name; me.color=p.color||me.color; me.emoji=p.emoji||me.emoji; me.updatedAt=p.updatedAt; saveMe(); }
+}
+function addParticipant(s, name){
+  const exist = s.participants.find(p=>!p.deleted && p.name.trim().toLowerCase()===name.trim().toLowerCase());
+  if(exist) return exist;
+  const p = { id:uid('p'), name:name.trim().slice(0,40), color:COLORS[s.participants.length % COLORS.length], emoji:EMOJI_LIST[s.participants.length % EMOJI_LIST.length], lastSeen:0, updatedAt:Date.now(), invited:true };
+  s.participants.push(p);
+  logAction(s, 'добавила участника', p.name);
+  return p;
+}
+function openRoomModal(){
+  if(!state){ openEntryModal(); return; }
+  const r = state.room;
+  const people = state.participants.filter(p=>!p.deleted);
+  showModal(`
+    <h3 class="serif">Наш стол</h3>
+    <p style="font-size:12px;color:var(--muted)">Это может менять любой участник. Код комнаты: <b>${escapeHtml(r.code)}</b> <button class="btn-sm" id="rm_copy" style="margin:0 0 0 4px">скопировать</button></p>
+    <label>Название</label>
+    <input id="rm_title" value="${escapeHtml(r.title||'')}" maxlength="60">
+    <label>Гостей за столом</label>
+    <input id="rm_guests" type="number" min="1" max="99" value="${escapeHtml(String(r.guests||8))}">
+    <label>Участники</label>
+    <div id="rm_people">${people.map(p=>`<div class="rm-p" style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
+      <span style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:${escapeHtml(p.color||'#888')}">${escapeHtml(p.emoji||'🙂')}</span>
+      <input data-pid="${escapeHtml(p.id)}" value="${escapeHtml(p.name)}" maxlength="40" style="flex:1;margin:0">
+      ${me && p.id===me.id ? '<span style="font-size:11px;color:var(--muted)">это вы</span>' : `<button class="btn-sm danger" data-pdel="${escapeHtml(p.id)}" style="margin:0" title="Убрать">×</button>`}
+    </div>`).join('')}</div>
+    <div style="display:flex;gap:6px;margin-top:4px"><input id="rm_newp" placeholder="Добавить человека (например, Бабушка)" style="flex:1;margin:0"><button class="btn-sm" id="rm_add" style="margin:0">Добавить</button></div>
+    <div class="row">
+      <button class="btn ghost" onclick="closeModal()">Отмена</button>
+      <button class="btn primary" id="rm_save">Сохранить</button>
+    </div>
+  `);
+  const removed = new Set();
+  document.getElementById('rm_copy').addEventListener('click', ()=>{ navigator.clipboard && navigator.clipboard.writeText(r.code); showToast('Код скопирован'); });
+  document.querySelectorAll('[data-pdel]').forEach(b=> b.addEventListener('click', ()=>{ removed.add(b.dataset.pdel); b.closest('.rm-p').remove(); }));
+  const addNew = ()=>{
+    const inp = document.getElementById('rm_newp'); const v = inp.value.trim(); if(!v) return;
+    if(state.participants.some(p=>!p.deleted && p.name.trim().toLowerCase()===v.toLowerCase())){ showToast('Такой участник уже есть'); return; }
+    // новый человек сохраняется вместе с остальным по кнопке «Сохранить»; пока — строка в списке
+    const row = document.createElement('div'); row.className='rm-p'; row.style.cssText='display:flex;gap:6px;align-items:center;margin-bottom:6px';
+    const nm = document.createElement('input'); nm.value=v; nm.maxLength=40; nm.dataset.newp='1'; nm.style.cssText='flex:1;margin:0';
+    const x = document.createElement('button'); x.className='btn-sm danger'; x.textContent='×'; x.style.margin='0'; x.addEventListener('click', ()=>row.remove());
+    row.append(nm, x); document.getElementById('rm_people').appendChild(row);
+    inp.value=''; inp.focus();
+  };
+  document.getElementById('rm_add').addEventListener('click', addNew);
+  document.getElementById('rm_newp').addEventListener('keydown', e=>{ if(e.key==='Enter') addNew(); });
+  document.getElementById('rm_save').addEventListener('click', ()=>{
+    const title = document.getElementById('rm_title').value.trim() || 'Новый год';
+    const guests = Math.max(1, Math.min(99, Math.round(Number(document.getElementById('rm_guests').value)||1)));
+    const names = {}; document.querySelectorAll('[data-pid]').forEach(i=>{ const v=i.value.trim(); if(v) names[i.dataset.pid]=v; });
+    const pending = [document.getElementById('rm_newp').value.trim()].concat([...document.querySelectorAll('[data-newp]')].map(i=>i.value.trim())).filter(Boolean);
+    commit(s=>{
+      const t = Date.now();
+      if(s.room.title!==title || s.room.guests!==guests){
+        s.room.title = title; s.room.guests = guests; s.room.updatedAt = t;
+        logAction(s, 'изменила стол', title+' · гостей: '+guests);
+      }
+      s.participants.forEach(p=>{
+        if(removed.has(p.id) && !p.deleted){
+          p.deleted = true; p.updatedAt = t; logAction(s, 'убрала участника', p.name);
+          s.dishes.forEach(d=>{ if(d.assignee===p.id){ d.assignee=null; touch(d); } });
+        } else if(names[p.id] && names[p.id]!==p.name){
+          logAction(s, 'переименовала участника', p.name+' → '+names[p.id]);
+          p.name = names[p.id]; p.updatedAt = t;
+          if(me && p.id===me.id){ me.name = p.name; me.updatedAt = t; saveMe(); }
+        }
+      });
+      pending.forEach(n=> addParticipant(s, n));
+    });
+    closeModal(); showToast('Сохранено');
+  });
+}
+
 function openLogModal(){
   if(!state){ openEntryModal(); return; }
   const items = (state.log||[]).slice(0,50);
@@ -1523,7 +1695,7 @@ function openLogModal(){
     </div>`).join('') : '<p style="color:var(--muted)">Пока нет записей.</p>';
   showModal(`
     <h3 class="serif">Журнал изменений</h3>
-    <p style="font-size:12px;color:var(--muted)">Данные хранятся в этом браузере (localStorage). Для передачи другим — «Поделиться».</p>
+    <p style="font-size:12px;color:var(--muted)">${CLOUD.db ? 'Стол общий: меню хранится на сервере, правки всех участников видны сразу.' : 'Данные хранятся в этом браузере (localStorage). Для передачи другим — «Поделиться».'}</p>
     <div style="max-height:360px;overflow:auto">${rows}</div>
     <div class="row"><button class="btn ghost" onclick="closeModal()">Закрыть</button></div>
   `);
@@ -1540,19 +1712,21 @@ function showToast(msg){
 
 /* ============================== storage sync ============================== */
 window.addEventListener('storage', e=>{
-  if(e.key === PRICE_KEY){ loadPrices(); renderShopping(); return; }
   if(!e.key || !e.key.startsWith('nymenu:room:')) return;
   const code = e.key.replace('nymenu:room:','');
   if(code !== currentRoomCode) return;
   if(!e.newValue) return;
   let incoming; try{ incoming=JSON.parse(e.newValue);}catch(err){return;}
+  applyIncoming(incoming);
+});
+function applyIncoming(incoming){
   if(!state){ state=incoming; renderAll(); return; }
   // snapshot before merge
   const beforeMap = new Map((state.dishes||[]).map(d=>[d.id,{u:d.updatedAt,del:!!d.deleted}]));
   const beforeIds = new Set((state.dishes||[]).map(d=>d.id));
   const openBefore = openDishId ? (state.dishes.find(d=>d.id===openDishId)||{}).updatedAt : null;
   state = mergeRooms(state, incoming);
-  adoptPricesFromState();
+  syncMe();
   const openAfter = openDishId ? (state.dishes.find(d=>d.id===openDishId)||{}) : null;
   const dishChanged = !!openAfter && openBefore !== openAfter.updatedAt;
   // detect structural changes (added/removed/deleted/restored/updated other dishes)
@@ -1575,7 +1749,148 @@ window.addEventListener('storage', e=>{
     showToast('Блюдо изменено другим участником');
   }
   // если редактор открыт и его блюдо не менялось — не перерисовываем меню, сохраняем фокус
-});
+}
+
+/* ============================== общий стол (база артефакта) ==============================
+   Когда сайт открыт как артефакт Claude, стол хранится на сервере: каждое блюдо — свой документ
+   rooms/<код>/dishes/<id>, остальное (название, гости, участники, «куплено», цены, журнал) —
+   rooms/<код>/parts/meta. Правки сливаются тем же mergeRooms: блюда удаляются «надгробием»,
+   поэтому ничего не пропадает. Вне артефакта (локально) всё работает через localStorage. */
+const CLOUD = { db:null, code:null, unsubs:[], ready:{meta:false,dishes:false}, remote:{meta:null,dishes:{}},
+  known:{meta:null,dishes:{}}, readOnly:false, pushTimer:null, pushing:false, again:false, loadTimer:null, status:'' };
+function cloudSeg(x){ return String(x).replace(/[^A-Za-z0-9_-]/g, c=>'~'+c.charCodeAt(0).toString(16)); }
+function cloudMetaOf(s){ return { schema:1, room:s.room, participants:s.participants||[], purchased:s.purchased||{}, prices:s.prices||{}, aliases:s.aliases||{}, log:s.log||[], meta:s.meta||{rev:0} }; }
+// подпись без «был в сети» и счётчика правок: из-за них одних в базу не пишем
+function cloudMetaSig(m){ return JSON.stringify(Object.assign({}, m, { meta:null, participants:(m.participants||[]).map(p=>Object.assign({}, p, { lastSeen:0 })) })); }
+function cloudSetStatus(st){
+  CLOUD.status = st;
+  let el = document.getElementById('cloudPill');
+  if(st==='off'){ if(el) el.remove(); return; }
+  if(!el){
+    el = document.createElement('span'); el.id='cloudPill'; el.className='cloud-pill';
+    const btn = document.getElementById('roomCodeBtn'); btn.insertAdjacentElement('afterend', el);
+  }
+  const T = {
+    wait:['☁ Подключаюсь…','Загружаю общий стол'],
+    slow:['☁ Нет связи','Сервер пока не ответил. Правки сохраняются в этом браузере и уйдут, когда связь появится'],
+    ok:['☁ Общий стол','Меню хранится на сервере: его видят и правят все, кому открыт этот сайт'],
+    save:['☁ Сохраняю…','Отправляю правки на сервер'],
+    ro:['👁 Только просмотр','У вас нет права менять общий стол — ваши правки видны только вам. Попросите владельца дать доступ «Редактор»'],
+    full:['☁ Место закончилось','Общая база заполнена — новые блюда не сохраняются на сервере'],
+    err:['☁ Повторю','Не удалось сохранить на сервер, повторю попытку'],
+  }[st] || ['',''];
+  el.textContent = T[0]; el.title = T[1]; el.dataset.st = st;
+}
+function loadScript(src){ return new Promise((res,rej)=>{ const el=document.createElement('script'); el.src=src; el.onload=res; el.onerror=()=>rej(new Error('не загрузился '+src)); document.head.appendChild(el); }); }
+// Firebase (сайт на GitHub Pages): тот же интерфейс doc/collection/onSnapshot/set, что у базы артефакта
+async function firebaseDb(){
+  try{
+    const V = '10.12.2';
+    if(!window.firebase) await loadScript('https://www.gstatic.com/firebasejs/'+V+'/firebase-app-compat.js');
+    if(!window.firebase.firestore) await loadScript('https://www.gstatic.com/firebasejs/'+V+'/firebase-firestore-compat.js');
+    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(window.NY_FIREBASE);
+    return app.firestore();
+  }catch(e){ console.warn('Firebase недоступен:', e); return null; }
+}
+async function cloudStart(){
+  let db = null;
+  if(window.claude && typeof window.claude.use === 'function'){ try{ db = await window.claude.use('db'); }catch(e){ db = null; } }
+  if(!db && window.NY_FIREBASE && window.NY_FIREBASE.apiKey) db = await firebaseDb();
+  if(!db) return;
+  CLOUD.db = db;
+  document.body.classList.add('cloud-on');
+  { const it=document.getElementById('introText'); if(it) it.textContent='Собираем стол вместе: добавляйте блюда, расписывайте ингредиенты с граммовками. Меню общее и хранится на сервере — правки всех видны сразу и никуда не пропадают.'; }
+  if(currentRoomCode) cloudJoin(currentRoomCode);
+}
+function cloudJoin(code){
+  if(!CLOUD.db || !code || CLOUD.code===code) return;
+  CLOUD.unsubs.forEach(u=>{ try{ u(); }catch(e){} });
+  CLOUD.unsubs = [];
+  CLOUD.code = code;
+  CLOUD.ready = { meta:false, dishes:false };
+  CLOUD.remote = { meta:null, dishes:{} };
+  CLOUD.known = { meta:null, dishes:{} };
+  const base = 'rooms/'+cloudSeg(code);
+  cloudSetStatus('wait');
+  clearTimeout(CLOUD.loadTimer);
+  CLOUD.loadTimer = setTimeout(()=>{ if(!(CLOUD.ready.meta && CLOUD.ready.dishes)) cloudSetStatus('slow'); }, 10000);
+  const onErr = e=>{
+    clearTimeout(CLOUD.loadTimer);
+    cloudSetStatus((e && e.code==='revoked') ? 'off' : 'slow');
+  };
+  try{
+    CLOUD.unsubs.push(CLOUD.db.doc(base+'/parts/meta').onSnapshot(snap=>{
+      if(CLOUD.code!==code) return;
+      if(snap.exists){
+        const v = (snap.data()||{}).v;
+        if(typeof v==='string'){ try{ CLOUD.remote.meta = JSON.parse(v); CLOUD.known.meta = cloudMetaSig(CLOUD.remote.meta); }catch(e){} }
+      }
+      if(!snap.metadata.fromCache) CLOUD.ready.meta = true;
+      cloudApply();
+    }, onErr));
+    CLOUD.unsubs.push(CLOUD.db.collection(base+'/dishes').onSnapshot(snap=>{
+      if(CLOUD.code!==code) return;
+      snap.docs.forEach(d=>{ const v = (d.data()||{}).v; if(typeof v==='string'){ CLOUD.remote.dishes[d.id] = v; CLOUD.known.dishes[d.id] = v; } });
+      if(!snap.metadata.fromCache) CLOUD.ready.dishes = true;
+      cloudApply();
+    }, onErr));
+  }catch(e){ cloudSetStatus('slow'); }
+}
+function cloudApply(){
+  if(!state || !CLOUD.ready.meta || !CLOUD.ready.dishes) return;
+  clearTimeout(CLOUD.loadTimer);
+  const dishes = Object.values(CLOUD.remote.dishes).map(v=>{ try{ return JSON.parse(v); }catch(e){ return null; } }).filter(d=>d && d.id);
+  const m = CLOUD.remote.meta;
+  if(m || dishes.length){
+    const incoming = Object.assign({ schema:1, participants:[], purchased:{}, prices:{}, aliases:{}, log:[] }, m||{}, { dishes });
+    if(!incoming.room) incoming.room = Object.assign({}, state.room);
+    if(!incoming.meta) incoming.meta = { rev:0 };
+    applyIncoming(incoming);
+    try{ localStorage.setItem(storageKey(state.room.code), JSON.stringify(state)); }catch(e){}
+  }
+  if(!CLOUD.readOnly && CLOUD.status!=='save' && CLOUD.status!=='full') cloudSetStatus('ok');
+  cloudSchedulePush();
+}
+// правки отправляются пачкой через полсекунды после последнего изменения; пишутся только изменённые документы
+function cloudSchedulePush(){
+  if(!CLOUD.db) return;
+  clearTimeout(CLOUD.pushTimer);
+  CLOUD.pushTimer = setTimeout(cloudPush, 500);
+}
+async function cloudPush(){
+  if(!CLOUD.db || !state || CLOUD.readOnly || !CLOUD.ready.meta || !CLOUD.ready.dishes) return;
+  if(state.room.code !== CLOUD.code) return;
+  if(CLOUD.pushing){ CLOUD.again = true; return; }
+  CLOUD.pushing = true;
+  const code = CLOUD.code, base = 'rooms/'+cloudSeg(code);
+  const jobs = [];
+  (state.dishes||[]).forEach(d=>{
+    if(!d || !d.id) return;
+    const id = cloudSeg(d.id), j = JSON.stringify(d);
+    if(CLOUD.known.dishes[id] !== j) jobs.push({ path:base+'/dishes/'+id, v:j, done:()=>{ CLOUD.known.dishes[id] = j; } });
+  });
+  const mo = cloudMetaOf(state), sig = cloudMetaSig(mo);
+  if(CLOUD.known.meta !== sig){ const v = JSON.stringify(mo); jobs.push({ path:base+'/parts/meta', v, done:()=>{ CLOUD.known.meta = sig; } }); }
+  if(jobs.length) cloudSetStatus('save');
+  let failed = false;
+  for(const job of jobs){
+    if(CLOUD.code !== code) break;
+    try{ await CLOUD.db.doc(job.path).set({ v:job.v }); job.done(); }
+    catch(e){
+      const c = e && e.code;
+      failed = true;
+      if(c==='invalid_argument' || c==='not_granted' || c==='permission-denied'){ CLOUD.readOnly = true; cloudSetStatus('ro'); break; }
+      if(c==='quota_exceeded' || c==='resource-exhausted'){ cloudSetStatus('full'); continue; }
+      if(c==='revoked' || c==='capability_disabled' || c==='capability_removed'){ cloudSetStatus('off'); CLOUD.db = null; break; }
+      cloudSetStatus('err');
+      setTimeout(cloudSchedulePush, 3000 + Math.random()*3000);
+      break;
+    }
+  }
+  CLOUD.pushing = false;
+  if(!failed && jobs.length) cloudSetStatus('ok');
+  if(CLOUD.again){ CLOUD.again = false; cloudSchedulePush(); }
+}
 
 /* ============================== share link on load ============================== */
 function checkShareLink(){
@@ -1604,6 +1919,8 @@ function setupTabs(){
       document.querySelectorAll('#tabbar button').forEach(x=>x.classList.remove('active'));
       b.classList.add('active');
       activeTab = b.dataset.tab;
+      setView(activeTab==='fun' ? 'fun' : 'table');
+      if(activeTab==='fun') return;
       const menu = document.getElementById('menuBoard');
       const receipt = document.getElementById('receipt');
       if(activeTab==='menu'){ menu.style.display=''; receipt.style.display='none'; }
@@ -1615,6 +1932,20 @@ function setupTabs(){
   });
   // initial
   if(window.innerWidth<1024){ document.getElementById('receipt').style.display='none'; }
+}
+
+/* ============================== виды: стол / развлечения ============================== */
+function setView(v){
+  const fun = v==='fun';
+  document.body.classList.toggle('view-fun', fun);
+  document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
+  document.querySelectorAll('#tabbar button').forEach(b=>{
+    if(fun) b.classList.toggle('active', b.dataset.tab==='fun');
+    else if(b.dataset.tab==='fun' && b.classList.contains('active')){ b.classList.remove('active'); const m=document.querySelector('#tabbar [data-tab="menu"]'); m && m.classList.add('active'); }
+  });
+  try{ sessionStorage.setItem('nymenu:view', v); }catch(e){}
+  if(fun){ window.Fun && Fun.show(); window.scrollTo(0,0); }
+  else { window.Fun && Fun.hide(); window.Table3D && Table3D.mounted && Table3D.renderOnce(); }
 }
 
 /* ============================== snow ============================== */
@@ -1643,17 +1974,6 @@ function selfTest(){
     console.assert(5 + 3 === 8, 'count sum');
     // guests factor
     console.assert((8/4) === 2, 'factor');
-    // price override (сохраняем загруженные свои цены)
-    const savedPrices = priceOverrides;
-    priceOverrides = {'картофель': 2};
-    const ov = priceFor({name:'картофель', family:'mass', baseQty:1000});
-    console.assert(ov && Math.abs(ov.cost-2) < 1e-9 && ov.own === true, 'price override');
-    const ov2 = priceFor({name:'картофель', family:'mass', baseQty:500});
-    console.assert(ov2 && Math.abs(ov2.cost-1) < 1e-9, 'price override half kg');
-    const ov3 = priceFor({name:'мандарины', family:'volume', baseQty:1000});
-    console.assert(ov3 === null, 'family mismatch without override');
-    priceOverrides = savedPrices;
-    console.assert(priceFor({name:'неизвестное', family:'mass', baseQty:1000}) === null, 'unknown price');
     // normalize
     console.assert(normalizeName('  Томаты  ') === 'помидоры', 'synonym');
     console.assert(normalizeName('Картошка') === 'картофель', 'synonym2');
@@ -1676,6 +1996,52 @@ function selfTest(){
     for(let i=0;i<bin2.length;i++) bytes2[i]=bin2.charCodeAt(i);
     const dec = JSON.parse(new TextDecoder().decode(bytes2));
     console.assert(dec.a === 'Оливье 🎄', 'roundtrip emoji');
+    // отделы магазина
+    const depCases = {
+      'сельдь соленая':'fish','консервы рыбные':'cans','огурцы соленые':'cans','масло сливочное':'dairy',
+      'масло растительное':'grocery','перец черный молотый':'grocery','перец болгарский':'veg','курага':'grocery',
+      'курица':'meat','икра красная':'fish','горошек':'cans','колбаса вареная':'meat','виноград':'veg',
+      'шампанское':'drinks','вода':'drinks','яйца':'dairy','сыр твердый':'dairy','мед':'grocery','багет':'bread','печенье':'bread'
+    };
+    Object.entries(depCases).forEach(([n,d])=> console.assert(departmentOf(n)===d, 'dept '+n+' → '+departmentOf(n)+', ждали '+d));
+    // правки разных ингредиентов одного блюда с двух устройств не теряются
+    const base = {schema:1, room:{code:'T',title:'t',guests:8}, participants:[], purchased:{}, aliases:{}, meta:{rev:1,updatedAt:100,updatedBy:'x'},
+      dishes:[{id:'d1',name:'A',updatedAt:100,fieldsAt:100,deleted:false,ingredients:[{id:'i1',name:'соль',qty:1,unit:'g'},{id:'i2',name:'сахар',qty:1,unit:'g'}]}]};
+    const ua = JSON.parse(JSON.stringify(base)); ua.dishes[0].ingredients[0].qty=5; ua.dishes[0].ingredients[0].updatedAt=200; ua.dishes[0].updatedAt=200;
+    const ub = JSON.parse(JSON.stringify(base)); ub.dishes[0].ingredients[1].deleted=true; ub.dishes[0].ingredients[1].updatedAt=300; ub.dishes[0].updatedAt=300;
+    ub.dishes[0].ingredients.push({id:'i3',name:'мука',qty:2,unit:'g',updatedAt:300});
+    const mab = mergeRooms(ua, ub), mba = mergeRooms(ub, ua);
+    [mab, mba].forEach((mm, k)=>{
+      const ii = mm.dishes[0].ingredients; const by = id=>ii.find(x=>x.id===id);
+      console.assert(by('i1').qty===5 && by('i2').deleted===true && by('i3') && mm.dishes[0].name==='A', 'merge ingredients '+k);
+    });
+    // гости, изменённые позже, не откатываются старым счётчиком rev
+    const g1 = JSON.parse(JSON.stringify(base)); g1.meta.rev=50; g1.room.updatedAt=100;
+    const g2 = JSON.parse(JSON.stringify(base)); g2.meta.rev=2; g2.room.guests=12; g2.room.updatedAt=500;
+    console.assert(mergeRooms(g1, g2).room.guests===12 && mergeRooms(g2, g1).room.guests===12, 'merge room by time');
+    // правка ингредиента после удаления блюда не воскрешает блюдо
+    const del = JSON.parse(JSON.stringify(base)); del.dishes[0].deleted=true; del.dishes[0].updatedAt=del.dishes[0].fieldsAt=400;
+    const ed = JSON.parse(JSON.stringify(base)); ed.dishes[0].ingredients[0].qty=9; ed.dishes[0].ingredients[0].updatedAt=500; ed.dishes[0].updatedAt=500;
+    console.assert(mergeRooms(ed, del).dishes[0].deleted===true && mergeRooms(del, ed).dishes[0].deleted===true, 'tombstone vs ingredient edit');
+    // синонимы с ё
+    console.assert(normalizeName('Перец чёрный')==='перец черный молотый' && normalizeName('Зелёный горошек')==='горошек', 'synonym yo');
+    // цены
+    if(PRICE_DB){
+      const near = (a,b)=> Math.abs(a-b) < 0.005;
+      const saveS = state; state = { prices:{}, aliases:{} };
+      console.assert(near(costFor('картофель','mass',1000).sum, 1.11), 'price kg');
+      console.assert(near(costFor('яйца','count',10).sum, 3.69), 'price pcs pack');
+      console.assert(near(costFor('лимон','count',1).sum, 0.13*6.64), 'price pcs by weight');
+      console.assert(near(costFor('майонез','mass',100).sum, 0.875), 'price pack g');
+      console.assert(costFor('шампанское','count',2)===null, 'no price');
+      state.prices['шампанское'] = { p:20, per:'pcs', t:1 };
+      console.assert(near(costFor('шампанское','count',2).sum, 40), 'user price');
+      state = saveS;
+      const pa = JSON.parse(JSON.stringify(base)); pa.prices = { 'сахар':{p:3,per:'kg',t:100} };
+      const pb = JSON.parse(JSON.stringify(base)); pb.prices = { 'сахар':{p:4,per:'kg',t:200}, 'мука':{p:2,per:'kg',t:50} };
+      [mergeRooms(pa,pb), mergeRooms(pb,pa)].forEach((mm,k)=> console.assert(mm.prices['сахар'].p===4 && mm.prices['мука'].p===2, 'merge prices '+k));
+      PRESETS.forEach(p=> p.ingredients.forEach(i=>{ if(i.unit==='taste') return; const n=normalizeName(i.name); const ix=priceIndex()[n]; console.assert(ix, 'preset ingredient without price entry: '+i.name); }));
+    }
     console.log('[self-test] ok');
   }catch(e){ console.warn('[self-test]', e); }
 }
@@ -1683,21 +2049,18 @@ function selfTest(){
 /* ============================== init ============================== */
 function init(){
   loadMe();
-  loadPrices();
   makeSnow();
   setupTabs();
   // bind
-  document.getElementById('roomCodeBtn').addEventListener('click', ()=>{
-    if(!state) return;
-    navigator.clipboard && navigator.clipboard.writeText(state.room.code);
-    showToast('Код скопирован');
-  });
+  document.getElementById('roomCodeBtn').addEventListener('click', openRoomModal);
+  document.getElementById('catalogBtn').addEventListener('click', ()=>{ if(state) openPresetPicker(); });
   document.getElementById('shareBtn').addEventListener('click', openShareModal);
+  document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click', ()=>setView(b.dataset.view)));
   document.getElementById('logBtn').addEventListener('click', openLogModal);
   document.getElementById('entryBtn').addEventListener('click', openEntryModal);
   document.getElementById('guestsInput').addEventListener('change', e=>{
     const v = Number(e.target.value)||1;
-    if(state) commit(s=>{ s.room.guests = Math.max(1,Math.min(99,v)); logAction(s, 'изменила число гостей', String(s.room.guests)); });
+    if(state) commit(s=>{ s.room.guests = Math.max(1,Math.min(99,Math.round(v))); s.room.updatedAt = Date.now(); logAction(s, 'изменила число гостей', String(s.room.guests)); });
   });
   // open entry modal if no me/room
   if(!me || !currentRoomCode){
@@ -1708,9 +2071,13 @@ function init(){
   }
   checkShareLink();
   selfTest();
+  { const cs=document.getElementById('catalogSub'); if(cs) cs.textContent = 'Блюд с составом: '+PRESETS.length+' · готовых наборов: '+((window.NY_SETS||[]).length)+' · цены Евроопта'; }
+  cloudStart();
+  try{ if(sessionStorage.getItem('nymenu:view')==='fun') setView('fun'); }catch(e){}
 }
 
 init();
+
 </script>
 </body>
 </html>
