@@ -247,6 +247,15 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 .pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .pc-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--cat-color,var(--mandarin));border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .pc-card.set{--cat-color:var(--pine)}
+.pc-card.has-photo{padding-top:0;overflow:hidden}
+.pc-photo{margin:0 -14px 4px;position:relative;aspect-ratio:16/10;background:var(--paper-2)}
+.pc-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.pc-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 8px 4px;font-size:10px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pc-photo figcaption a{color:#fff}
+.dish-photo{width:64px;height:64px;flex:0 0 64px;object-fit:cover;border-radius:8px;background:var(--paper-2);order:-1}
+.photo-credit{font-size:11px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+.photo-credit a{color:inherit}
+@media (max-width:560px){ .dish-photo{width:52px;height:52px;flex-basis:52px} .dish.has-photo .name{flex:1 1 calc(100% - 70px)} }
 .pc-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
 .pc-price{font-weight:700;color:var(--ink);font-size:13px;white-space:nowrap}
 .pc-card h4{margin:0;font-family:Georgia,serif;font-size:18px;line-height:1.2;overflow-wrap:break-word}
@@ -427,6 +436,7 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 <script src="prices.js"></script>
 <script src="presets.js"></script>
 <script src="recipes.js"></script>
+<script src="photos.js"></script>
 <script src="firebase-config.js"></script>
 <script src="fun.js"></script>
 <script>
@@ -475,6 +485,17 @@ function recipeFor(name){
   const k = String(name).toLowerCase().replace(/ё/g,'е').replace(/[«»"]/g,'').trim();
   for(const n in R){ if(n.toLowerCase().replace(/ё/g,'е').replace(/[«»"]/g,'').trim()===k) return R[n]; }
   return null;
+}
+function photoFor(name){
+  const P = window.NY_PHOTOS || {};
+  if(!name) return null;
+  if(P[name]) return P[name];
+  const k = String(name).toLowerCase().replace(/ё/g,'е').replace(/[«»"]/g,'').trim();
+  for(const n in P){ if(n.toLowerCase().replace(/ё/g,'е').replace(/[«»"]/g,'').trim()===k) return P[n]; }
+  return null;
+}
+function photoCredit(ph){
+  return `Фото: <a href="${escapeHtml(ph.page)}" target="_blank" rel="noopener">${escapeHtml(ph.author)}</a>, ${escapeHtml(ph.license)}, Wikimedia Commons`;
 }
 function recipeHtml(r){ return `<ol class="recipe-steps">${r.steps.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ol>`; }
 const PRESETS = (window.NY_PRESETS && window.NY_PRESETS.length) ? window.NY_PRESETS : [
@@ -1043,7 +1064,9 @@ function renderDish(d){
     + (dc.sum>0 ? ' · ≈ '+fmtMoney(dc.sum*(state.room.guests||1)/dServ)+' на стол' : '');
   meta.appendChild(mtxt);
   const st = document.createElement('span'); st.className='status'+(d.status==='done'?' done':''); st.textContent=statusText;
-  st.addEventListener('click',()=> commit(s=>{ const x=s.dishes.find(y=>y.id===d.id); if(x){ const was=x.status; x.status = x.status==='done'?'planned':'done'; touch(x); logAction(s, x.status==='done'?'отметила готовым':'вернула в план', x.name); } }));
+  st.addEventListener('click',()=> commit(s=>{ const x=s.dishes.find(y=>y.id===d.id); if(x){ const was=x.status; x.status = x.status==='done'?'planned':'done'; touch(x); logAction(s, x.status==='done'?'отметил(а) готовым':'вернул(а) в план', x.name); } }));
+  const ph = photoFor(d.name);
+  if(ph){ const im = document.createElement('img'); im.className='dish-photo'; im.src=ph.src; im.alt=''; im.loading='lazy'; im.width=64; im.height=64; row.appendChild(im); div.classList.add('has-photo'); }
   row.appendChild(nm); row.appendChild(st);
   div.appendChild(row);
   div.appendChild(meta);
@@ -1062,24 +1085,24 @@ function renderDish(d){
   liveIngs(d).forEach(ing=>{
     const r = document.createElement('div'); r.className='ing-row';
     const ni = document.createElement('input'); ni.type='text'; ni.value=ing.name||''; ni.placeholder='Ингредиент';
-    ni.addEventListener('change', e=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.name=e.target.value; touchIng(dd, ii); logAction(s, 'изменила ингредиент', dd.name); } }));
+    ni.addEventListener('change', e=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.name=e.target.value; touchIng(dd, ii); logAction(s, 'изменил(а) ингредиент', dd.name); } }));
     const qi = document.createElement('input'); qi.type='text'; qi.inputMode='decimal'; qi.value=ing.qty==null?'':ing.qty; qi.placeholder='кол-во';
     qi.addEventListener('change', e=>{
       const v=e.target.value.trim().replace(',','.');
       const num = Number(v);
       if(v!=='' && (isNaN(num) || num<=0)){ showToast('Количество — число больше нуля'); e.target.value = ing.qty==null?'':ing.qty; return; }
-      commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.qty = v===''?null:num; touchIng(dd, ii); logAction(s, 'изменила количество', dd.name); } });
+      commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.qty = v===''?null:num; touchIng(dd, ii); logAction(s, 'изменил(а) количество', dd.name); } });
     });
     const sel = document.createElement('select');
     UNIT_ORDER.forEach(u=>{ const o=document.createElement('option'); o.value=u; o.textContent=UNITS[u].label; if(u===ing.unit) o.selected=true; sel.appendChild(o); });
-    sel.addEventListener('change', e=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.unit=e.target.value; touchIng(dd, ii); logAction(s, 'изменила единицу', dd.name); } }));
+    sel.addEventListener('change', e=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.unit=e.target.value; touchIng(dd, ii); logAction(s, 'изменил(а) единицу', dd.name); } }));
     const del = document.createElement('button'); del.className='del'; del.textContent='×';
-    del.addEventListener('click',()=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.deleted=true; touchIng(dd, ii); logAction(s, 'удалила ингредиент', (ii.name||'')+' · '+dd.name); } }));
+    del.addEventListener('click',()=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ii=dd.ingredients.find(x=>x.id===ing.id); if(ii){ ii.deleted=true; touchIng(dd, ii); logAction(s, 'удалил(а) ингредиент', (ii.name||'')+' · '+dd.name); } }));
     r.appendChild(ni); r.appendChild(qi); r.appendChild(sel); r.appendChild(del);
     ings.appendChild(r);
   });
   const addIng = document.createElement('button'); addIng.className='add-ing'; addIng.textContent='+ ингредиент';
-  addIng.addEventListener('click',()=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ni={id:uid('i'),name:'',qty:null,unit:'g'}; dd.ingredients.push(ni); touchIng(dd, ni); logAction(s, 'добавила ингредиент', dd.name); }));
+  addIng.addEventListener('click',()=> commit(s=>{ const dd=s.dishes.find(x=>x.id===d.id); const ni={id:uid('i'),name:'',qty:null,unit:'g'}; dd.ingredients.push(ni); touchIng(dd, ni); logAction(s, 'добавил(а) ингредиент', dd.name); }));
   ings.appendChild(addIng);
   if(d.notes){
     const n = document.createElement('div'); n.className='meta'; n.style.marginTop='6px'; n.textContent='📝 '+d.notes; ings.appendChild(n);
@@ -1088,6 +1111,7 @@ function renderDish(d){
     if(r){ const det = document.createElement('details'); det.className='dish-recipe';
       det.innerHTML = `<summary>👩‍🍳 Как готовить · ${escapeHtml(r.time)}</summary>${recipeHtml(r)}`;
       ings.appendChild(det); } }
+  if(ph){ const cr = document.createElement('div'); cr.className='photo-credit'; cr.innerHTML = photoCredit(ph); ings.appendChild(cr); }
   const upd = document.createElement('div'); upd.className='meta'; upd.style.marginTop='4px'; upd.style.fontSize='11px';
   const updWho = (state.participants||[]).find(p=>p.id===d.updatedBy);
   upd.textContent = 'обновлено: ' + (updWho?updWho.name:(d.updatedBy||'система')) + ' · ' + new Date(d.updatedAt||0).toLocaleString('ru-RU');
@@ -1141,7 +1165,7 @@ function renderShopping(){
       pr.title = cst ? (cst.src==='user' ? 'Своя цена — нажмите, чтобы изменить' : 'Цена из базы Евроопта — нажмите, чтобы посмотреть товар или вписать свою') : 'Нет цены — нажмите, чтобы вписать';
       pr.addEventListener('click', ()=> openPriceModal(g));
       const cb = document.createElement('input'); cb.type='checkbox'; cb.checked=bought; cb.style.marginLeft='6px';
-      cb.addEventListener('change',()=> commit(s=>{ s.purchased[g.key] = { bought: cb.checked, t: Date.now(), qty: cb.checked ? g.baseQty : undefined }; logAction(s, cb.checked?'купила':'сняла отметку', g.name); }));
+      cb.addEventListener('change',()=> commit(s=>{ s.purchased[g.key] = { bought: cb.checked, t: Date.now(), qty: cb.checked ? g.baseQty : undefined }; logAction(s, cb.checked?'купил(а)':'снял(а) отметку', g.name); }));
       const left = document.createElement('span'); left.style.display='flex'; left.style.alignItems='center'; left.style.gap='6px'; left.style.flex='1'; left.style.minWidth='0';
       left.appendChild(nm);
       const right = document.createElement('span'); right.style.display='flex'; right.style.alignItems='center'; right.style.gap='6px';
@@ -1457,13 +1481,13 @@ function handleIncoming(incoming){
   document.getElementById('imp_replace').addEventListener('click', ()=>{
     incoming.room = Object.assign({}, incoming.room, { code:TABLE_CODE }); state = incoming; currentRoomCode = TABLE_CODE;
     saveRoom(state); cloudJoin(currentRoomCode); closeModal(); renderAll(); showToast('Меню заменено');
-    if(!me) openEntryModal();
+    if(!me || me.name==='Гость') openEntryModal();
   });
   document.getElementById('imp_merge').addEventListener('click', ()=>{
     if(!state){ incoming.room = Object.assign({}, incoming.room, { code:TABLE_CODE }); state = incoming; currentRoomCode=TABLE_CODE; }
     else { state = mergeRooms(state, incoming); currentRoomCode = state.room.code; }
     syncMe(); saveRoom(state); closeModal(); renderAll(); showToast('Меню объединено');
-    if(!me) openEntryModal();
+    if(!me || me.name==='Гость') openEntryModal();
   });
 }
 
@@ -1506,10 +1530,10 @@ function openDishEditor(dishId, category){
       if(d){
         const x = s.dishes.find(y=>y.id===dishId);
         x.name=name; x.category=cat; x.assignee=assign||null; x.servings=serv; x.notes=notes; touch(x);
-        logAction(s, 'изменила блюдо', name);
+        logAction(s, 'изменил(а) блюдо', name);
       } else {
         s.dishes.push({ id:uid('d'), category:cat, name, assignee:assign||null, status:'planned', servings:serv, notes, ingredients:[], updatedAt:Date.now(), fieldsAt:Date.now(), updatedBy:me?me.id:'system', deleted:false });
-        logAction(s, 'добавила блюдо', name);
+        logAction(s, 'добавил(а) блюдо', name);
       }
     });
     closeModal();
@@ -1568,7 +1592,9 @@ function openPresetPicker(category){
         const cp = costP(p);
         const already = have.has(norm(p.name));
         const ingList = p.ingredients.map(i=>`<li><span>${escapeHtml(i.name)}</span><span>${i.unit==='taste'?'по вкусу':escapeHtml(String(i.qty).replace('.',','))+' '+UNITS[i.unit].label}</span></li>`).join('');
-        return `<article class="pc-card" style="--cat-color:${c.color}">
+        const ph = photoFor(p.name);
+        return `<article class="pc-card${ph?' has-photo':''}" style="--cat-color:${c.color}">
+          ${ph?`<figure class="pc-photo"><img src="${escapeHtml(ph.src)}" alt="" loading="lazy" width="400" height="250"><figcaption>${photoCredit(ph)}</figcaption></figure>`:''}
           <div class="pc-top"><span class="pc-cat">${c.icon} ${escapeHtml(c.name)}</span><span class="pc-price">${cp.all>0?'≈ '+fmtMoney(cp.all):'—'}</span></div>
           <h4>${escapeHtml(p.name)}</h4>
           <div class="pc-meta">рецепт на ${p.servings} порц.${cp.per>0?' · ≈ '+fmtMoney(cp.per)+' за порцию':''}${cp.miss?' · без цены: '+cp.miss:''}</div>
@@ -1583,11 +1609,11 @@ function openPresetPicker(category){
       if(b.dataset.set!=null){
         const st = SETS[Number(b.dataset.set)]; const have2 = inMenu();
         const ps = st.dishes.map(n=>PRESETS.find(p=>p.name===n)).filter(p=>p && !have2.has(norm(p.name)));
-        commit(s=>{ ps.forEach(p=>addPresetDish(s,p)); logAction(s,'добавила набор', st.name); });
+        commit(s=>{ ps.forEach(p=>addPresetDish(s,p)); logAction(s,'добавил(а) набор', st.name); });
         showToast('Добавлено блюд: '+ps.length);
       } else {
         const p = PRESETS.find(x=>x.name===b.dataset.name);
-        commit(s=>{ addPresetDish(s,p); logAction(s,'добавила блюдо из каталога', p.name); });
+        commit(s=>{ addPresetDish(s,p); logAction(s,'добавил(а) блюдо из каталога', p.name); });
         showToast('Добавлено: '+p.name);
       }
       draw();
@@ -1614,7 +1640,7 @@ function confirmDeleteDish(id){
   `);
   document.getElementById('del_yes').addEventListener('click',()=> commit(s=>{
     const x = s.dishes.find(y=>y.id===id);
-    if(x){ const nm=x.name; x.deleted=true; touch(x); logAction(s, 'удалила блюдо', nm); }
+    if(x){ const nm=x.name; x.deleted=true; touch(x); logAction(s, 'удалил(а) блюдо', nm); }
   }) || closeModal());
   document.getElementById('del_yes').addEventListener('click', closeModal, {once:true});
 }
@@ -1630,7 +1656,7 @@ function addParticipant(s, name){
   if(exist) return exist;
   const p = { id:uid('p'), name:name.trim().slice(0,40), color:COLORS[s.participants.length % COLORS.length], emoji:EMOJI_LIST[s.participants.length % EMOJI_LIST.length], lastSeen:0, updatedAt:Date.now(), invited:true };
   s.participants.push(p);
-  logAction(s, 'добавила участника', p.name);
+  logAction(s, 'добавил(а) участника', p.name);
   return p;
 }
 function openRoomModal(){
@@ -1679,7 +1705,7 @@ function openRoomModal(){
       const t = Date.now();
       if(s.room.title!==title || s.room.guests!==guests){
         s.room.title = title; s.room.guests = guests; s.room.updatedAt = t;
-        logAction(s, 'изменила стол', title+' · гостей: '+guests);
+        logAction(s, 'изменил(а) стол', title+' · гостей: '+guests);
       }
       s.participants.forEach(p=>{
         if(removed.has(p.id) && !p.deleted){
@@ -2072,7 +2098,7 @@ function init(){
   document.getElementById('entryBtn').addEventListener('click', openEntryModal);
   document.getElementById('guestsInput').addEventListener('change', e=>{
     const v = Number(e.target.value)||1;
-    if(state) commit(s=>{ s.room.guests = Math.max(1,Math.min(99,Math.round(v))); s.room.updatedAt = Date.now(); logAction(s, 'изменила число гостей', String(s.room.guests)); });
+    if(state) commit(s=>{ s.room.guests = Math.max(1,Math.min(99,Math.round(v))); s.room.updatedAt = Date.now(); logAction(s, 'изменил(а) число гостей', String(s.room.guests)); });
   });
   // open entry modal if no me/room
   if(!me || !currentRoomCode){
