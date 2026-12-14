@@ -257,6 +257,10 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 .pc-ings{list-style:none;margin:6px 0 0;padding:0;font-size:12px}
 .pc-ings li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dotted var(--line)}
 .pc-card .pc-add{margin-top:auto;width:100%}
+.recipe-steps{margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.45}
+.recipe-steps li{margin-bottom:4px}
+.dish-recipe{margin-top:8px;font-size:13px}
+.dish-recipe summary{cursor:pointer;color:#9A3D12;font-weight:600}
 .pc-card .pc-add[disabled]{opacity:.5;cursor:default}
 .pc-empty{grid-column:1/-1;color:var(--muted)}
 @media (max-width:560px){.modal.wide{padding:16px}.pc-grid{grid-template-columns:1fr}.catalog-cta .cc-go{display:none}}
@@ -422,6 +426,7 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 120px;display:grid;grid-te
 <script src="table3d.js"></script>
 <script src="prices.js"></script>
 <script src="presets.js"></script>
+<script src="recipes.js"></script>
 <script src="firebase-config.js"></script>
 <script src="fun.js"></script>
 <script>
@@ -463,6 +468,15 @@ Object.keys(SYNONYMS).forEach(k=>{ const v=SYNONYMS[k].replace(/ё/g,'е'); dele
 const COLORS = ['#C6403C','#F2762E','#D9B45B','#5A8F4A','#6B8FB0','#8E6BAF','#C97A9B'];
 const EMOJI_LIST = ['🦌','🎄','❄️','⭐','🎅','🎁','🕯️','🥂'];
 const PRESET_NAMES = ['Аня','Таня','Евгений','Алексей'];
+function recipeFor(name){
+  const R = window.NY_RECIPES || {};
+  if(!name) return null;
+  if(R[name]) return R[name];
+  const k = String(name).toLowerCase().replace(/ё/g,'е').replace(/[«»"]/g,'').trim();
+  for(const n in R){ if(n.toLowerCase().replace(/ё/g,'е').replace(/[«»"]/g,'').trim()===k) return R[n]; }
+  return null;
+}
+function recipeHtml(r){ return `<ol class="recipe-steps">${r.steps.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ol>`; }
 const PRESETS = (window.NY_PRESETS && window.NY_PRESETS.length) ? window.NY_PRESETS : [
   {name:'Оливье', category:'salads', servings:8, notes:'Классика новогоднего стола', ingredients:[
     {name:'Картофель',qty:400,unit:'g'},{name:'Яйца',qty:5,unit:'pcs'},{name:'Морковь',qty:2,unit:'pcs'},{name:'Колбаса варёная',qty:300,unit:'g'},{name:'Горошек консервированный',qty:200,unit:'g'},{name:'Майонез',qty:200,unit:'g'},{name:'Соль',qty:null,unit:'taste'}]},
@@ -1070,6 +1084,10 @@ function renderDish(d){
   if(d.notes){
     const n = document.createElement('div'); n.className='meta'; n.style.marginTop='6px'; n.textContent='📝 '+d.notes; ings.appendChild(n);
   }
+  { const r = recipeFor(d.name);
+    if(r){ const det = document.createElement('details'); det.className='dish-recipe';
+      det.innerHTML = `<summary>👩‍🍳 Как готовить · ${escapeHtml(r.time)}</summary>${recipeHtml(r)}`;
+      ings.appendChild(det); } }
   const upd = document.createElement('div'); upd.className='meta'; upd.style.marginTop='4px'; upd.style.fontSize='11px';
   const updWho = (state.participants||[]).find(p=>p.id===d.updatedBy);
   upd.textContent = 'обновлено: ' + (updWho?updWho.name:(d.updatedBy||'система')) + ' · ' + new Date(d.updatedAt||0).toLocaleString('ru-RU');
@@ -1556,6 +1574,7 @@ function openPresetPicker(category){
           <div class="pc-meta">рецепт на ${p.servings} порц.${cp.per>0?' · ≈ '+fmtMoney(cp.per)+' за порцию':''}${cp.miss?' · без цены: '+cp.miss:''}</div>
           ${p.notes?`<div class="pc-notes">${escapeHtml(p.notes)}</div>`:''}
           <details><summary>Состав · ${p.ingredients.length}</summary><ul class="pc-ings">${ingList}</ul></details>
+          ${(r=>r?`<details><summary>Как готовить · ${escapeHtml(r.time)}</summary>${recipeHtml(r)}</details>`:'')(recipeFor(p.name))}
           <button class="btn ${already?'ghost':'primary'} pc-add" data-name="${escapeHtml(p.name)}">${already?'✓ Уже в меню · ещё раз':'Добавить в меню'}</button>
         </article>`;
       }).join('') || '<p class="pc-empty">Ничего не нашлось — попробуйте другое слово</p>';
